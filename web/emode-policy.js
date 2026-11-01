@@ -753,7 +753,7 @@ export function autoAllocateEmode(homeLevel, maxWatts, activeProducingCounts = n
     let remainingWatts = maxWatts;
     const allocated = {};
 
-    if (homeLevel === 18 || homeLevel === 19) {
+    if (homeLevel >= 18 && homeLevel <= 21) {
         for (const name of ['Chimney Kiln', 'Woodworking Bench']) {
             const tiers = facilities[name] || [];
             const top = tiers.reduce((best, tier) => !best || tier.level > best.level ? tier : best, null);
@@ -765,10 +765,10 @@ export function autoAllocateEmode(homeLevel, maxWatts, activeProducingCounts = n
         }
     }
 
-    // During RV12-19 LevelUp, Mine and Well use spare wattage before optional
+    // During RV12-21 LevelUp, Mine and Well use spare wattage before optional
     // processors: at 1.2x their 25-minute electric cycle matches ordinary Lv.3.
-    // RV20 keeps its own existing end-game order.
-    const allocationOrder = homeLevel >= 12 && homeLevel <= 19
+    // RV22 keeps its own existing end-game order.
+    const allocationOrder = homeLevel >= 12 && homeLevel <= 21
         ? ['Well', 'Mine', ...EMODE_PRIORITY.filter(name => name !== 'Well' && name !== 'Mine')]
         : EMODE_PRIORITY;
     for (const name of allocationOrder) {
@@ -781,9 +781,9 @@ export function autoAllocateEmode(homeLevel, maxWatts, activeProducingCounts = n
         let availableUnits = name === 'Mine'
             ? emodeMineUnits(homeLevel, facilities[name])
             : (facilities[name] || []).reduce((sum, t) => sum + t.count, 0);
-        if (homeLevel >= 12 && homeLevel <= 19 && name === 'Mine') {
+        if (homeLevel >= 12 && homeLevel <= 21 && name === 'Mine') {
             availableUnits = Math.max(0, availableUnits - ((options.specialist_quotas?.earth_4p_mines) || 0));
-        } else if (homeLevel >= 12 && homeLevel <= 19 && name === 'Well') {
+        } else if (homeLevel >= 12 && homeLevel <= 21 && name === 'Well') {
             availableUnits = Math.max(0, availableUnits - ((options.specialist_quotas?.water_4f_wells) || 0));
         }
         if (activeProducingCounts && typeof activeProducingCounts[name] === 'number') {

@@ -13,13 +13,13 @@ use super::{
     aniimo_setup_from, empty_production_plan, partition, timing, validation, JsPlanInput,
 };
 
-/// Enforces highest-tier crop rule ONLY for Woodland (to maximize Wood Blocks for level-up) at RV < 20.
+/// Enforces highest-tier crop rule ONLY for Woodland (to maximize Wood Blocks for level-up) at RV < 22.
 fn filter_woodland_for_rv(
     input: &JsPlanInput,
     facility_counts: &FacilityCounts,
     items: &mut Vec<ProductionItem>,
 ) {
-    if input.home_level.unwrap_or(1) < 20 {
+    if input.home_level.unwrap_or(1) < 22 {
         let max_woodland = facility_counts.get_level("Woodland");
         items.retain(|item| {
             if item.season.is_some() {

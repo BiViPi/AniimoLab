@@ -17,7 +17,7 @@ export function createPlanInputBuilder(deps) {
         };
         const keepAppleForSeason = deps.isSeasonActive() && (deps.selectedSeasonDishes.has('umbral_pickle') || deps.selectedSeasonDishes.has('wonder_pickled_platter'));
 
-        if (homeLevel < 20) {
+        if (homeLevel < 22) {
             for (const [level, crops] of Object.entries(woodlandCropsByLevel)) {
                 if (Number(level) >= woodlandTier) continue;
                 for (const crop of crops) {

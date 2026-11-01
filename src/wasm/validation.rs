@@ -19,8 +19,8 @@ pub(crate) fn validate_strategy_policy(input: &JsPlanInput) -> Result<(), String
             "Validation error: LevelUp policy cannot include Endgame priorities",
         )),
         Some("level_up") => Ok(()),
-        Some("endgame") if input.home_level != Some(20) => Err(validation_err(
-            "Validation error: Endgame policy is only valid at RV20",
+        Some("endgame") if input.home_level != Some(22) => Err(validation_err(
+            "Validation error: Endgame policy is only valid at RV22",
         )),
         Some("endgame") if input.level_up.is_some() => Err(validation_err(
             "Validation error: Endgame policy cannot include a LevelUp target",
@@ -285,16 +285,18 @@ mod strategy_policy_tests {
     }
 
     #[test]
-    fn endgame_policy_is_rv20_only_and_excludes_levelup_floors() {
+    fn endgame_policy_is_rv22_only_and_excludes_levelup_floors() {
         for json in [
             r#"{"home_level":19,"strategy_policy":"endgame","prioritize_byproducts":false}"#,
-            r#"{"home_level":20,"strategy_policy":"endgame","level_up":{"cost":[],"stock":[]},"prioritize_byproducts":false}"#,
-            r#"{"home_level":20,"strategy_policy":"endgame","prioritize_byproducts":true}"#,
+            r#"{"home_level":20,"strategy_policy":"endgame","prioritize_byproducts":false}"#,
+            r#"{"home_level":21,"strategy_policy":"endgame","prioritize_byproducts":false}"#,
+            r#"{"home_level":22,"strategy_policy":"endgame","level_up":{"cost":[],"stock":[]},"prioritize_byproducts":false}"#,
+            r#"{"home_level":22,"strategy_policy":"endgame","prioritize_byproducts":true}"#,
         ] {
             assert!(validate_strategy_policy(&input(json)).is_err(), "accepted {json}");
         }
         assert!(validate_strategy_policy(&input(
-            r#"{"home_level":20,"strategy_policy":"endgame","prioritize_byproducts":false}"#,
+            r#"{"home_level":22,"strategy_policy":"endgame","prioritize_byproducts":false}"#,
         )).is_ok());
     }
 

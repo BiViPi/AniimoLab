@@ -64,6 +64,10 @@ export function buildProfitBreakdownViewModel(plan, options) {
     }
     if (!grouped.size) return { visible: false, html: '' };
     const isVi = options.isVietnamese;
+    const pa = plan.pipeline_analysis;
+    const rawBreakdown = pa?.effective_10h?.sold_breakdown;
+    const pa10 = pa?.effective_10h?.sold_map 
+        || (Array.isArray(rawBreakdown) ? Object.fromEntries(rawBreakdown.map(i => [i.item_name, i])) : rawBreakdown);
     const streams = [...grouped.values()];
     const total = streams.reduce((sum, stream) => sum + stream.rate_per_second, 0);
     const target = options.target || '';
@@ -71,12 +75,25 @@ export function buildProfitBreakdownViewModel(plan, options) {
         const labels = isVi
             ? ['Sản phẩm', 'Cơ sở', 'Bán / giờ', 'Lợi nhuận / giờ', 'Tỷ lệ']
             : ['Product', 'Facility', 'Sold per hour', 'Profit per hour', 'Share'];
-        const profitUntil = report ? `<td data-label="${isVi ? `Lợi nhuận đến RV ${target}` : `Profit until RV ${target}`}">${options.formatNumber(Math.floor(stream.rate_per_second * report.seconds))}</td>` : '';
+        const paItem = pa10 ? pa10[stream.item_name] : null;
+
+        const soldCell = paItem
+            ? `<div class="profit-dual-cell"><span class="nominal-val">${options.perHour(stream.units_per_second)}</span><span class="pipeline-val" title="${isVi ? 'Sản lượng thực nhận mỗi giờ trong phiên 10h' : 'Actual units per hour in 10h'}">⚡ ~${paItem.hourly_units} (10h)</span></div>`
+            : options.perHour(stream.units_per_second);
+
+        const profitCell = paItem
+            ? `<div class="profit-dual-cell"><span class="nominal-val">${options.formatNumber(Math.round(stream.rate_per_second * 3600))}</span><span class="pipeline-val" title="${isVi ? 'Lợi nhuận ròng thực nhận mỗi giờ trong phiên 10h' : 'Actual net profit per hour in 10h'}">⚡ ~${options.formatNumber(Math.round(paItem.hourly_rate))} (10h)</span></div>`
+            : options.formatNumber(Math.round(stream.rate_per_second * 3600));
+
+        const profitUntilSub = (report && paItem)
+            ? `<div class="pipeline-val" title="${isVi ? 'Dự kiến thực nhận theo dây chuyền' : 'Pipeline expected total'}">~${options.formatNumber(Math.floor(paItem.hourly_rate * (report.seconds / 3600)))}</div>`
+            : '';
+        const profitUntil = report ? `<td data-label="${isVi ? `Lợi nhuận đến RV ${target}` : `Profit until RV ${target}`}">${options.formatNumber(Math.floor(stream.rate_per_second * report.seconds))}${profitUntilSub}</td>` : '';
         return `<tr>
                 <td data-label="${labels[0]}"><div class="item-cell">${options.renderItemIcon(stream.item_name)}<span class="item-name-text">${options.prettyItem(stream.item_name)}</span></div></td>
                 <td data-label="${labels[1]}"><div class="facility-cell">${options.renderFacilityIcon(stream.facility)}<span class="facility-name-text">${options.getFacilityDisplayName(stream.facility)}</span></div></td>
-                <td data-label="${labels[2]}">${options.perHour(stream.units_per_second)}</td>
-                <td data-label="${labels[3]}">${options.formatNumber(Math.round(stream.rate_per_second * 3600))}</td>
+                <td data-label="${labels[2]}">${soldCell}</td>
+                <td data-label="${labels[3]}">${profitCell}</td>
                 <td data-label="${labels[4]}">${total > 0 ? Math.round(stream.rate_per_second / total * 100) : 0}%</td>
                 ${profitUntil}
             </tr>`;

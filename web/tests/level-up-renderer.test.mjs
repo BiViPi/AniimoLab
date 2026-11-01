@@ -64,3 +64,30 @@ test('level-up view model renders requirement timing, slowest rows, headings, an
     assert.match(result.linesHtml, /N2 Item apple/);
     assert.deepEqual(plan, before);
 });
+
+test('level-up view model displays pipeline effective rate and lead time badges when pipeline_analysis exists', () => {
+    const plan = {
+        level_up: {
+            seconds: 3600,
+            requirements: [
+                { name: 'coins', seconds: 3600, per_second: 100, need: 360000, have: 0 },
+            ],
+            leftovers: [],
+        },
+        pipeline_analysis: {
+            lead_time_formatted: '41m',
+            efficiency_10h: 84,
+            effective_10h: {
+                effective_hourly_rate: 300000,
+            },
+            effective_24h: {
+                effective_hourly_rate: 320000,
+            },
+        },
+    };
+    const result = render(plan, { levelUp: true, target: 20 }, { isVietnamese: true });
+    assert.match(result.linesHtml, /level-up-dual-cell/);
+    assert.match(result.linesHtml, /⚡ ~R300000 \(10h\)/);
+    assert.match(result.linesHtml, /level-up-pipeline-bar/);
+    assert.match(result.linesHtml, /Trễ khởi động: 41m/);
+});

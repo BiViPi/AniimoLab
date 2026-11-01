@@ -1,5 +1,7 @@
 // Coordinates the existing E-mode solve stages while keeping worker, allocator,
 // cancellation, timing, and UI progress behavior supplied by the page.
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v1';
+
 export async function solvePlanWithEmode({
     input,
     bestSetup,
@@ -72,6 +74,7 @@ export async function solvePlanWithEmode({
             t_final_solve: 0,
             t_total: Math.round(total * 10) / 10,
         };
+        analyzePipelinePlan(basePlan, { homeLevel: currentRv, powerGridRate: chosenRate });
         return { plan: basePlan, emodeCounts: {}, input };
     }
 
@@ -115,6 +118,7 @@ export async function solvePlanWithEmode({
         emodePlan.guard_eligibility = 'unverified';
         emodePlan.allocation_diagnostics = allocatedCounts._diagnostics || [];
         emodePlan.benchmark_breakdown = benchmarkBreakdown;
+        analyzePipelinePlan(emodePlan, { homeLevel: currentRv, powerGridRate: chosenRate });
         return { plan: emodePlan, emodeCounts: allocatedCounts, input };
     }
 
@@ -127,5 +131,6 @@ export async function solvePlanWithEmode({
     basePlan.benchmark_breakdown = benchmarkBreakdown;
     input.emode_facilities = [];
     input.emode_facility_counts = {};
+    analyzePipelinePlan(basePlan, { homeLevel: currentRv, powerGridRate: chosenRate });
     return { plan: basePlan, emodeCounts: {}, input };
 }

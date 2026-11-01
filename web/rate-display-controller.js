@@ -34,10 +34,78 @@ export function createRateDisplayController({
         });
     }
 
+    function renderPipelineReality(lastPlan, isVi) {
+        const pipelineCard = document?.getElementById?.('pipeline-reality-card');
+        if (!pipelineCard) return;
+
+        const pa = lastPlan?.pipeline_analysis;
+        if (!pa || !lastPlan.success) {
+            pipelineCard.style.display = 'none';
+            return;
+        }
+
+        pipelineCard.style.display = 'block';
+
+        const leadBadge = document?.getElementById?.('pipeline-lead-badge');
+        if (leadBadge) {
+            leadBadge.textContent = isVi 
+                ? `Trễ khởi động: ${pa.lead_time_formatted || '0m'}`
+                : `Cold start: ${pa.lead_time_formatted || '0m'}`;
+        }
+
+        const formatCoins = (coins) => {
+            if (coins >= 1000000) {
+                return (coins / 1000000).toFixed(2).replace(/\.00$/, '') + (isVi ? ' triệu' : 'M');
+            }
+            return Math.round(coins).toLocaleString('vi-VN');
+        };
+
+        const rate10h = document?.getElementById?.('pipeline-rate-10h');
+        const total10h = document?.getElementById?.('pipeline-total-10h');
+        const eff10h = document?.getElementById?.('pipeline-eff-10h');
+        if (pa.effective_10h) {
+            if (rate10h) rate10h.textContent = `${Math.round(pa.effective_10h.effective_hourly_rate).toLocaleString('vi-VN')} / giờ`;
+            if (total10h) total10h.textContent = isVi 
+                ? `Tổng nhận 10h: ~${formatCoins(pa.effective_10h.net_revenue)} coins`
+                : `10h net total: ~${formatCoins(pa.effective_10h.net_revenue)} coins`;
+            if (eff10h) eff10h.textContent = isVi
+                ? `Hiệu dụng: ${pa.efficiency_10h}% lý thuyết`
+                : `Efficiency: ${pa.efficiency_10h}% of nominal`;
+        }
+
+        const rate24h = document?.getElementById?.('pipeline-rate-24h');
+        const total24h = document?.getElementById?.('pipeline-total-24h');
+        const eff24h = document?.getElementById?.('pipeline-eff-24h');
+        if (pa.effective_24h) {
+            if (rate24h) rate24h.textContent = `${Math.round(pa.effective_24h.effective_hourly_rate).toLocaleString('vi-VN')} / giờ`;
+            if (total24h) total24h.textContent = isVi 
+                ? `Tổng nhận 24h: ~${formatCoins(pa.effective_24h.net_revenue)} coins`
+                : `24h net total: ~${formatCoins(pa.effective_24h.net_revenue)} coins`;
+            if (eff24h) eff24h.textContent = isVi
+                ? `Hiệu dụng: ${pa.efficiency_24h}% lý thuyết`
+                : `Efficiency: ${pa.efficiency_24h}% of nominal`;
+        }
+
+        const wipPill = document?.getElementById?.('pipeline-wip-pill');
+        if (wipPill && pa.effective_10h) {
+            wipPill.textContent = isVi
+                ? `Hàng dở dang (WIP): ~${formatCoins(pa.effective_10h.wip_value)}`
+                : `WIP Inventory: ~${formatCoins(pa.effective_10h.wip_value)}`;
+        }
+
+        const seedPill = document?.getElementById?.('pipeline-seed-pill');
+        if (seedPill && pa.effective_10h) {
+            seedPill.textContent = isVi
+                ? `Vốn hạt giống: ~${formatCoins(pa.effective_10h.seed_cost)}`
+                : `Seed cost: ~${formatCoins(pa.effective_10h.seed_cost)}`;
+        }
+    }
+
     function updateRateDisplay(pickUnit = false) {
         const lastPlan = typeof getLastPlan === 'function' ? getLastPlan() : null;
         if (!lastPlan || !lastPlan.success) return;
 
+        const isVi = isVietnamese();
         const select = document?.getElementById?.('rate-unit');
         const planContext = typeof getPlanContext === 'function' ? getPlanContext() : null;
         const rows = planContext && !planContext.levelUp ? priorityRows(lastPlan) : null;
@@ -59,6 +127,9 @@ export function createRateDisplayController({
         const rateLine = document?.getElementById?.('rate-line');
         const table = document?.getElementById?.('priority-rates');
 
+        const theoryNominalRate = document?.getElementById?.('theory-nominal-rate');
+        const theoryNominalDesc = document?.getElementById?.('theory-nominal-desc');
+
         if (!rows) {
             if (select?.closest?.('#priority-rates') && rateLine) {
                 rateLine.appendChild(select);
@@ -67,20 +138,38 @@ export function createRateDisplayController({
             const points = lastPlan.season_points > 1e-12
                 ? ` + ${formatRate(lastPlan.season_points * multiplier)} ${seasonPointsLabel}`
                 : '';
+            const rateFormatted = `${formatRate(lastPlan.rate_per_second * multiplier)} ${label}${points}${suffix}`;
             const planRate = document?.getElementById?.('plan-rate');
             if (planRate) {
-                planRate.textContent = `${formatRate(lastPlan.rate_per_second * multiplier)} ${label}${points}${suffix}`;
+                planRate.textContent = rateFormatted;
+            }
+            if (theoryNominalRate) {
+                theoryNominalRate.textContent = rateFormatted;
+            }
+            if (theoryNominalDesc) {
+                theoryNominalDesc.textContent = isVi 
+                    ? '100% công suất lý thuyết liên tục' 
+                    : '100% continuous nominal capacity';
             }
             const rateLabel = document?.getElementById?.('rate-label');
             if (rateLabel) {
-                rateLabel.textContent = 'Your Rate';
+                rateLabel.textContent = isVi 
+                    ? (lastPlan.pipeline_analysis ? 'Tốc độ thu hoạch danh định (Lý thuyết liên tục)' : 'Tốc độ thu hoạch')
+                    : (lastPlan.pipeline_analysis ? 'Nominal Harvest Rate (Continuous Theory)' : 'Your Rate');
             }
+            renderPipelineReality(lastPlan, isVi);
             if (rateLine?.style) rateLine.style.display = '';
             if (table) table.innerHTML = '';
             return;
         }
 
-        const isVi = isVietnamese();
+        if (theoryNominalRate) {
+            theoryNominalRate.textContent = isVi ? 'Theo bảng mục tiêu bên dưới' : 'See priority targets below';
+        }
+        if (theoryNominalDesc) {
+            theoryNominalDesc.textContent = isVi ? 'Đa mục tiêu tối ưu đồng thời' : 'Multi-objective optimal allocation';
+        }
+
         const amount = formatRate;
         const body = rows.map(r => {
             const why = r.perSecond <= 1e-9 && r.missing ? `<span class="hint small">${r.missing}</span>` : '';
@@ -134,6 +223,7 @@ export function createRateDisplayController({
         if (rateLabel) {
             rateLabel.textContent = isVi ? 'Tốc độ sản xuất' : 'Your Rates';
         }
+        renderPipelineReality(lastPlan, isVi);
         if (rateLine?.style) rateLine.style.display = 'none';
     }
 

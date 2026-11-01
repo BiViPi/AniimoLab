@@ -3841,7 +3841,7 @@ pub fn find_production_plan_with_progress(
         // subset budget alone let one round spend ~17,000 LP solves (tens of seconds). Counting
         // solves keeps it deterministic (no wall clock); since groups run smallest-first and
         // subsets fewest-exclusions-first, what the cap cuts is the largest, least likely
-        // combinations. Measured on RV 9-20 setups: 3-7x faster, within ~1% of the uncapped plan.
+        // combinations. Measured on RV 9-22 setups: 3-7x faster, within ~1% of the uncapped plan.
         const MAX_DEDICATED_SEARCH_TRIALS: u32 = 3000;
         let dedicated_search_start = trial_count;
         'groups: for group in bounded_groups {

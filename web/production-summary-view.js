@@ -1,4 +1,4 @@
-import { buildSeedTableViewModel as defaultBuildSeedTableViewModel, buildProfitBreakdownViewModel as defaultBuildProfitBreakdownViewModel } from './production-summary-renderer.js?v=aniimolab_v1';
+import { buildSeedTableViewModel as defaultBuildSeedTableViewModel, buildProfitBreakdownViewModel as defaultBuildProfitBreakdownViewModel } from './production-summary-renderer.js?v=aniimolab_v2';
 import { renderProductBreakdown as defaultRenderProductBreakdownMarkup, renderSeedRequirements as defaultRenderSeedRequirements } from './goal-details-renderer.js?v=aniimolab_v1';
 
 export function createProductionSummaryViewController({

@@ -64,9 +64,10 @@ import { createRecipeTableRenderer } from './recipe-table-renderer.js?v=aniimola
 import { splitEnvironmentRowsByUnit as splitEnvironmentRowsByUnitPolicy } from './homeland-layout-view.js?v=aniimolab_v3';
 import { createHomelandUIController } from './homeland-ui-controller.js?v=aniimolab_v2';
 import { renderGoalTargetOptions } from './goal-details-renderer.js?v=aniimolab_v1';
-import { createProductionSummaryViewController } from './production-summary-view.js?v=aniimolab_v1';
+import { createProductionSummaryViewController } from './production-summary-view.js?v=aniimolab_v2';
 import { createEnvironmentRenderer } from './environment-renderer.js?v=aniimolab_v1';
-import { buildLevelUpViewModel } from './level-up-renderer.js?v=aniimolab_v1';
+import { buildLevelUpViewModel } from './level-up-renderer.js?v=aniimolab_v2';
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v3';
 import { buildSimpleSummaryViewModel } from './simple-summary-renderer.js?v=aniimolab_v1';
 import { createProgressController, trialCountToPercent, searchNote } from './progress-controller.js?v=aniimolab_v1';
 import { buildSolverResultViewModel } from './solver-result-renderer.js?v=aniimolab_v1';
@@ -233,6 +234,15 @@ function showSelectedPlan() {
     }
     pending.style.display = 'none';
     normalizePlanFacilityCounts(plan);
+    if (plan.success) {
+        const emodeSimpleOn = document.getElementById('emode-simple-on')?.checked ?? true;
+        const currentRv = selectedHomeLevel();
+        const useEmode = emodeSimpleOn && currentRv >= 12;
+        analyzePipelinePlan(plan, {
+            homeLevel: currentRv,
+            powerGridRate: useEmode ? getPowerGridRate() : 1.0,
+        });
+    }
     lastPlan = plan;
     if (plan.success) {
         lastEmodeCounts = actualEmodeCounts(plan);
@@ -350,13 +360,13 @@ export function getTargetEmodeWatts(generatorCapacity = getGeneratorCapacity(), 
 // RV 12-14: 1 pole (600W / 800W)
 // RV 15: 2 poles (1600W) - confirmed by anh Phú
 // RV 16-17: 2 poles (2000W)
-// RV 18-20: 3 poles (3600W / 4500W provisional)
+// RV 18-22: 3 poles (3600W / 4500W provisional)
 export function getPowerPoleCount(homeLevelOrCapacity = null) {
     const homeLevel = selectedHomeLevel();
     if (homeLevel < 12) return 0;
 
     if (typeof homeLevelOrCapacity === 'number') {
-        if (homeLevelOrCapacity <= 20) {
+        if (homeLevelOrCapacity <= 22) {
             return getPowerProfile(homeLevelOrCapacity).poleCount;
         }
         if (homeLevelOrCapacity >= 3600) return 3;
@@ -1471,13 +1481,13 @@ export const RV20_PRIORITY_TARGETS = [
         item: null,
         labelVi: 'Món ăn cho Aniimo',
         labelEn: 'Aniimo Food',
-        subVi: 'Nuôi dưỡng định mức tổ đội 45 Aniimo',
-        subEn: 'Sustain quota for a team of 45 Aniimo'
+        subVi: 'Nuôi dưỡng định mức tổ đội 47 Aniimo',
+        subEn: 'Sustain quota for a team of 47 Aniimo'
     }
 ];
 
 export function isRV20Endgame() {
-    return isSimpleMode() && selectedHomeLevel() === 20;
+    return isSimpleMode() && selectedHomeLevel() === 22;
 }
 
 
@@ -2048,6 +2058,7 @@ export const QUICK_RECIPE_UNLOCKS = {
     sea_salt: { quick: 'quick_sea_salt', facility: 'Tidewhisper Sandcastle', minFacilityLevel: 2, module: 'resource_detector', minModuleLevel: 2 },
     rice: { quick: 'quick_rice', facility: 'Farmland', minFacilityLevel: 6, module: 'ecological_module', minModuleLevel: 5 },
     strawberry: { quick: 'quick_strawberry', facility: 'Farmland', minFacilityLevel: 7, module: 'ecological_module', minModuleLevel: 7 },
+    agave: { quick: 'quick_agave', facility: 'Farmland', minFacilityLevel: 8, module: 'ecological_module', minModuleLevel: 9 },
     wheat: { quick: 'quick_wheat', facility: 'Farmland', minFacilityLevel: 2, module: 'ecological_module', minModuleLevel: 1 },
     potato: { quick: 'quick_potato', facility: 'Farmland', minFacilityLevel: 4, module: 'ecological_module', minModuleLevel: 3 },
     bamboo: { quick: 'quick_bamboo', facility: 'Woodland', minFacilityLevel: 3, module: 'ecological_module', minModuleLevel: 2 },
@@ -2058,9 +2069,11 @@ export const QUICK_RECIPE_UNLOCKS = {
     fresh_water: { quick: 'quick_fresh_water', facility: 'Well', minFacilityLevel: 3, module: 'resource_detector', minModuleLevel: 4 },
     deep_rock_spring_water: { quick: 'quick_deep_rock_spring_water', facility: 'Well', minFacilityLevel: 4, module: 'resource_detector', minModuleLevel: 6 },
     natural_mineral_spring_water: { quick: 'quick_natural_mineral_spring_water', facility: 'Well', minFacilityLevel: 5, module: 'resource_detector', minModuleLevel: 7 },
+    snowmelt_cold_spring: { quick: 'quick_snowmelt_cold_spring', facility: 'Well', minFacilityLevel: 6, module: 'resource_detector', minModuleLevel: 10 },
     wool: { quick: 'quick_wool', facility: 'Nimbus Bed', minFacilityLevel: 2, module: 'resource_detector', minModuleLevel: 5 },
     aromathyst: { quick: 'quick_aromathyst', facility: 'Dewy House', minFacilityLevel: 2, module: 'resource_detector', minModuleLevel: 3 },
     scales: { quick: 'quick_scales', facility: 'Floral Windmill', minFacilityLevel: 1, module: 'resource_detector', minModuleLevel: 8 },
+    pearl: { quick: 'quick_pearl', facility: 'Tidewhisper Sandcastle', minFacilityLevel: 4, module: 'resource_detector', minModuleLevel: 9 },
 };
 
 export function isQuickRecipeUnlocked(rawItem, facilities, modules) {

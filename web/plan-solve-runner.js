@@ -1,3 +1,5 @@
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v1';
+
 export async function executePlanSolve({
     input,
     bestSetup,
@@ -65,6 +67,10 @@ export async function executePlanSolve({
     if (pruningResult.cancelled || !isCurrent()) return { cancelled: true };
     plan = integrateSeasonPlan(pruningResult.plan);
     normalizePlanFacilityCounts(plan);
+    analyzePipelinePlan(plan, {
+        homeLevel: currentRv,
+        powerGridRate: useEmode && typeof getPowerGridRate === 'function' ? getPowerGridRate() : 1.0,
+    });
     emodeCounts = useEmode ? actualEmodeCounts(plan) : {};
 
     return { plan, emodeCounts };

@@ -1,3 +1,5 @@
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v1';
+
 export function createFastResolveController(deps) {
     async function runFastReSolve(fixedLayout = false) {
         try {
@@ -39,6 +41,11 @@ export function createFastResolveController(deps) {
             plan.elapsed_ms = elapsed;
             plan = deps.integrateSeasonPlan(plan);
             deps.normalizePlanFacilityCounts(plan);
+            analyzePipelinePlan(plan, {
+                homeLevel: deps.getCurrentRv ? deps.getCurrentRv() : 20,
+                powerGridRate: deps.getPowerGridRate ? deps.getPowerGridRate() : 1.2,
+                recipeMap: deps.getRecipeMap ? deps.getRecipeMap() : null,
+            });
 
             if (fixedLayout) {
                 const expected = lineTotals(fixedLines);

@@ -275,6 +275,23 @@ export function createInsightsRenderer({
             calculatePowerWatts,
         });
 
+        // CARD 6: Pipeline Latency & Discrete Reality (if pipeline analysis exists)
+        let cardPipelineHtml = '';
+        if (plan.pipeline_analysis) {
+            const pa = plan.pipeline_analysis;
+            const titlePipeline = isVi ? '⏱ Độ trễ dây chuyền & Thời gian máy nhàn rỗi' : '⏱ Pipeline Latency & Machine Idle';
+            const rate10hStr = pa.effective_10h ? Math.round(pa.effective_10h.effective_hourly_rate).toLocaleString('vi-VN') : '-';
+            const descPipeline = isVi 
+                ? `Thời gian khởi động chuỗi sản xuất mất <strong>${pa.lead_time_formatted || '0m'}</strong> để mẻ thành phẩm đầu tiên xuất xưởng. Sau 10 giờ offline thực tế, doanh thu đạt <strong>${rate10hStr} coins/h</strong> (hiệu dụng <strong>${pa.efficiency_10h || 100}%</strong> so với lý thuyết liên tục). Lượng hàng dở dang (WIP) và chi phí hạt giống được khấu trừ chuẩn xác.`
+                : `Pipeline cold-start takes <strong>${pa.lead_time_formatted || '0m'}</strong> before the first finished product emerges. Over an actual 10-hour offline session, cash revenue yields <strong>${rate10hStr} coins/h</strong> (<strong>${pa.efficiency_10h || 100}%</strong> of theoretical continuous rate). Work-in-progress (WIP) and seed capital are fully accounted for.`;
+            
+            cardPipelineHtml = `
+            <div class="insight-item insight-pipeline" style="border-left: 3px solid #38bdf8;">
+                <div class="insight-label">${titlePipeline}</div>
+                <div class="insight-desc">${descPipeline}</div>
+            </div>`;
+        }
+
         container.innerHTML = `
         <div class="insight-item insight-selected">
             <div class="insight-label">${titleProfit}</div>
@@ -285,6 +302,7 @@ export function createInsightsRenderer({
             <div class="insight-desc">${descFarm}</div>
         </div>
         ${cardLevelUpHtml}
+        ${cardPipelineHtml}
         <div class="insight-item insight-logistics">
             <div class="insight-label">${titleLogistics}</div>
             <div class="insight-desc">${descLogistics}</div>

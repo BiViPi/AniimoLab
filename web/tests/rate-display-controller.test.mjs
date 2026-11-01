@@ -84,6 +84,85 @@ test('rate-display-controller: updateRateDisplay renders coins rate when no prio
     assert.equal(priorityRatesTable.innerHTML, '');
 });
 
+test('rate-display-controller: updateRateDisplay renders pipeline reality card when pipeline_analysis is present', () => {
+    const rateUnitSelect = createMockElement('rate-unit', { value: 'hour' });
+    const rateLine = createMockElement('rate-line');
+    const planRate = createMockElement('plan-rate');
+    const rateLabel = createMockElement('rate-label');
+    const priorityRatesTable = createMockElement('priority-rates');
+    const pipelineCard = createMockElement('pipeline-reality-card', { style: { display: 'none' } });
+    const leadBadge = createMockElement('pipeline-lead-badge');
+    const rate10h = createMockElement('pipeline-rate-10h');
+    const total10h = createMockElement('pipeline-total-10h');
+    const eff10h = createMockElement('pipeline-eff-10h');
+    const rate24h = createMockElement('pipeline-rate-24h');
+    const total24h = createMockElement('pipeline-total-24h');
+    const eff24h = createMockElement('pipeline-eff-24h');
+    const wipPill = createMockElement('pipeline-wip-pill');
+    const seedPill = createMockElement('pipeline-seed-pill');
+
+    const doc = createMockDocument({
+        'rate-unit': rateUnitSelect,
+        'rate-line': rateLine,
+        'plan-rate': planRate,
+        'rate-label': rateLabel,
+        'priority-rates': priorityRatesTable,
+        'pipeline-reality-card': pipelineCard,
+        'pipeline-lead-badge': leadBadge,
+        'pipeline-rate-10h': rate10h,
+        'pipeline-total-10h': total10h,
+        'pipeline-eff-10h': eff10h,
+        'pipeline-rate-24h': rate24h,
+        'pipeline-total-24h': total24h,
+        'pipeline-eff-24h': eff24h,
+        'pipeline-wip-pill': wipPill,
+        'pipeline-seed-pill': seedPill,
+    });
+
+    const mockPlan = {
+        success: true,
+        currency: 'coins',
+        rate_per_second: 464000 / 3600,
+        season_points: 0,
+        pipeline_analysis: {
+            lead_time_formatted: '41p 15s',
+            efficiency_10h: 83.7,
+            efficiency_24h: 88.8,
+            effective_10h: {
+                effective_hourly_rate: 388500,
+                net_revenue: 3885000,
+                wip_value: 142000,
+                seed_cost: 45000,
+            },
+            effective_24h: {
+                effective_hourly_rate: 412000,
+                net_revenue: 9888000,
+                wip_value: 142000,
+                seed_cost: 108000,
+            },
+        },
+    };
+
+    const controller = createRateDisplayController({
+        document: doc,
+        getLastPlan: () => mockPlan,
+        getPlanContext: () => ({ levelUp: true }),
+        rateUnitSeconds: { hour: { multiplier: 3600, suffix: '/h' } },
+        currencyLabels: { coins: 'Xu Gia Viên' },
+        formatRate: n => String(Math.round(n)),
+        isVietnamese: () => true,
+    });
+
+    controller.updateRateDisplay();
+    assert.equal(pipelineCard.style.display, 'block');
+    assert.ok(leadBadge.textContent.includes('41p 15s'));
+    assert.ok(rate10h.textContent.includes('388'));
+    assert.ok(eff10h.textContent.includes('83.7%'));
+    assert.ok(rate24h.textContent.includes('412'));
+    assert.ok(eff24h.textContent.includes('88.8%'));
+    assert.ok(wipPill.textContent.includes('142'));
+});
+
 test('rate-display-controller: updateRateDisplay auto steps up unit when pickUnit=true and rate is small', () => {
     const rateUnitSelect = createMockElement('rate-unit', { value: 'second' });
     const rateLine = createMockElement('rate-line');

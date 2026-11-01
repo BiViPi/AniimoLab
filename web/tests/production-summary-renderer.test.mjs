@@ -114,3 +114,36 @@ test('profit breakdown hides empty income streams and omits until-RV column with
     assert.doesNotMatch(result.html, /th><th>Profit until RV/);
     assert.match(result.html, /5 cột dữ liệu/);
 });
+
+test('profit breakdown renders discrete 10h pipeline values when pipeline_analysis is present', () => {
+    const plan = {
+        income_streams: [{ item_name: 'cranberry_chocolate', units_per_second: 19 / 3600, rate_per_second: 254506 / 3600, facility: 'Blazing Stove' }],
+        pipeline_analysis: {
+            effective_10h: {
+                sold_breakdown: {
+                    cranberry_chocolate: {
+                        units: 160,
+                        hourly_units: 16,
+                        net_revenue: 2130000,
+                        hourly_rate: 213000,
+                    }
+                }
+            }
+        }
+    };
+    const result = buildProfitBreakdownViewModel(plan, {
+        isVietnamese: true,
+        target: null,
+        formatNumber: String,
+        perHour: () => '19',
+        prettyItem: name => name,
+        getFacilityDisplayName: name => name,
+        renderItemIcon: () => '',
+        renderFacilityIcon: () => '',
+        getTableHeading: (_key, fallback) => fallback,
+    });
+    assert.equal(result.visible, true);
+    assert.match(result.html, /profit-dual-cell/);
+    assert.match(result.html, /⚡ ~16 \(10h\)/);
+    assert.match(result.html, /⚡ ~213000 \(10h\)/);
+});

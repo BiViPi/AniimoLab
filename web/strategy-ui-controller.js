@@ -7,7 +7,7 @@ export function createStrategyUIController({
     isLevelUpStrategy = () => true,
     levelUpCosts = {},
     levelUpChains = {},
-    maxHomeLevel = 20,
+    maxHomeLevel = 22,
     rateUnitSeconds = {},
     renderSeason,
     renderPriorities,
@@ -197,10 +197,24 @@ export function createStrategyUIController({
 
         if (!rendered || !rendered.visible) {
             if (card?.style) card.style.display = 'none';
+            const masterSection = document?.getElementById?.('level-up-master-section');
+            if (masterSection?.style) masterSection.style.display = 'none';
+            const seedCard = document?.getElementById?.('seed-card');
+            const defaultSeedsSlot = document?.getElementById?.('default-seeds-slot');
+            if (seedCard && defaultSeedsSlot && seedCard.parentElement !== defaultSeedsSlot) {
+                defaultSeedsSlot.appendChild(seedCard);
+            }
             return;
         }
 
         if (card?.style) card.style.display = 'block';
+        const masterSection = document?.getElementById?.('level-up-master-section');
+        if (masterSection?.style) masterSection.style.display = 'block';
+        const seedCard = document?.getElementById?.('seed-card');
+        const levelUpSeedsSlot = document?.getElementById?.('level-up-seeds-slot');
+        if (seedCard && levelUpSeedsSlot && seedCard.parentElement !== levelUpSeedsSlot) {
+            levelUpSeedsSlot.appendChild(seedCard);
+        }
         const labelEl = document?.getElementById?.('level-up-label');
         if (labelEl) labelEl.textContent = rendered.labelText;
         const timeEl = document?.getElementById?.('level-up-time');

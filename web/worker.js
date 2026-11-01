@@ -126,11 +126,11 @@ async function exactPlanJson(pkg, payload, step = () => {}, first = () => {}) {
     const { exact_byproduct_problems, exact_priority_problem, exact_level_up_problem, exact_problem, exact_plan } = pkg;
     const request = JSON.parse(payload);
     const policy = request.strategy_policy
-        || (request.level_up ? 'level_up' : (request.home_level === 20 ? 'endgame' : 'level_up'));
+        || (request.level_up ? 'level_up' : (request.home_level === 22 ? 'endgame' : 'level_up'));
     if (policy !== 'level_up' && policy !== 'endgame') {
         throw new Error(`unsupported strategy policy: ${policy}`);
     }
-    // RV20 Endgame and RV1–19 LevelUp are separate orchestration paths. Keep the exact
+    // RV22 Endgame and RV1–21 LevelUp are separate orchestration paths. Keep the exact
     // MILP engine shared, but never let persisted Endgame priorities enter a LevelUp solve.
     if (policy === 'level_up') {
         request.priorities = [];

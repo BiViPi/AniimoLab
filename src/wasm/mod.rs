@@ -482,7 +482,7 @@ pub struct JsPlanInput {
     /// highest-tier Electric Kiln and Woodworking Bench).
     #[serde(default)]
     pub required_emode_tiers: Vec<crate::exact::RequiredFacilityTier>,
-    /// RV Home level (1 to 20). When >= 20, highest-tier locks are lifted.
+    /// RV Home level (1 to 22). When >= 22, highest-tier locks are lifted.
     #[serde(default)]
     pub home_level: Option<u32>,
 }
@@ -1660,6 +1660,42 @@ mod tests {
             crate::exact::Goal::Earn { floors: &[] },
         );
         println!("problem lp len: {}", problem.lp.len());
+    }
+
+    #[test]
+    fn test_rv22_exact_solve() {
+        let json_str = r#"{
+            "home_level": 22,
+            "currency": "coins",
+            "priorities": ["aniimo_exp"],
+            "prioritize_byproducts": false,
+            "level_up": null,
+            "exclude": [],
+            "season": false,
+            "emode_facilities": [],
+            "emode_facility_counts": {},
+            "power_grid_rate": 1.2,
+            "production_aniimo_cap": 47,
+            "power_poles": 3,
+            "specialist_quotas": {
+                "earth_4p_mines": 3,
+                "water_4f_wells": 1
+            },
+            "facility_overrides": [],
+            "facilities": {"Farmland":[{"count":42,"level":8}],"Woodland":[{"count":21,"level":6}],"Mine":[{"count":10,"level":7}],"Well":[{"count":4,"level":6}],"Tidewhisper Sandcastle":[{"count":2,"level":5}],"Dewy House":[{"count":2,"level":2}],"Nimbus Bed":[{"count":2,"level":3}],"Starfall Hammock":[{"count":2,"level":2}],"Floral Windmill":[{"count":1,"level":1}],"Heat Furnace":[{"count":3,"level":1}],"Cooling Unit":[{"count":3,"level":1}],"Sunlamp":[{"count":3,"level":1}],"Carousel Mill":[{"count":2,"level":7}],"Crafting Table":[{"count":2,"level":9}],"Claw Game Cooker":[{"count":2,"level":7}],"Jukebox Dryer":[{"count":2,"level":8}],"Simmering Pot":[{"count":2,"level":7}],"Phonolfactory Table":[{"count":2,"level":7}],"Bouncy Brew Keg":[{"count":2,"level":6}],"Blazing Stove":[{"count":2,"level":6}],"Pickling Jar":[{"count":1,"level":6}],"Joy Wheel Loom":[{"count":2,"level":5}],"Dance Pad Polisher":[{"count":1,"level":3}],"Aniipod Maker":[{"count":1,"level":3}],"Woodworking Bench":[{"count":4,"level":4}],"Chimney Kiln":[{"count":4,"level":4}]},
+            "modules": {"ecological_module":9,"kitchen_module":7,"resource_detector":10,"crafting_module":8,"power_module":5,"plant_research_module":4,"incubation_reaction_module":1,"signal_emitter":3},
+            "aniimo": "best"
+        }"#;
+
+        let prepared = super::PreparedInput::from_json(json_str).expect("parse input");
+        let problem = crate::exact::write_lp(
+            &prepared.items,
+            "aniimo_exp",
+            &prepared.facility_counts,
+            &prepared.module_levels,
+            crate::exact::Goal::Earn { floors: &[] },
+        );
+        assert!(!problem.lp.is_empty());
     }
     use super::{embedded_aniimo_requirements, embedded_grower_steps, get_embedded_items};
 

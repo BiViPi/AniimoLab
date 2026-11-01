@@ -1,3 +1,5 @@
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v1';
+
 export function createPlanSolveController({
     document,
     isWasmReady,
@@ -181,7 +183,15 @@ export function createPlanSolveController({
                 .then(json => {
                     if (runId !== getPlanRunId()) return;
                     setStep('minimum', 'done');
-                    setPlanForSetup('minimum', normalizePlanFacilityCounts(integrateSeasonPlan(JSON.parse(json))));
+                    const parsed = JSON.parse(json);
+                    const minPlan = normalizePlanFacilityCounts(integrateSeasonPlan(parsed));
+                    if (minPlan.success) {
+                        analyzePipelinePlan(minPlan, {
+                            homeLevel: currentRv,
+                            powerGridRate: useEmode && typeof getPowerGridRate === 'function' ? getPowerGridRate() : 1.0,
+                        });
+                    }
+                    setPlanForSetup('minimum', minPlan);
                     if (selectedAniimoSetup() === 'minimum') showSelectedPlan();
                 })
                 .catch(error => {

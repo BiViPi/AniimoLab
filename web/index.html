@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=aniimolab_v56">
+    <link rel="stylesheet" href="style.css?v=aniimolab_v57">
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
@@ -63,7 +63,7 @@
                         <div class="input-field production-aniimo-field" id="production-aniimo-field">
                             <label for="production-aniimo-cap" data-i18n="production_aniimo_cap" data-i18n-title="production_aniimo_tooltip" title="Số Aniimo tối đa cho phép làm việc trong Vùng Sản Xuất (trồng trọt và chế biến); phần còn lại dành cho Vùng Xây Dựng.">Aniimo Vùng Sản Xuất</label>
                             <div class="input-with-cap">
-                                <input type="number" id="production-aniimo-cap" min="1" max="45" value="26">
+                                <input type="number" id="production-aniimo-cap" min="1" max="47" value="26">
                                 <span class="input-cap-max" id="production-aniimo-cap-max">/ 36 tối đa</span>
                             </div>
                         </div>
@@ -84,7 +84,7 @@
                                         <option value="1600">1600W (Lv.2: RV 15, 2 trụ)</option>
                                         <option value="2000">2000W (Lv.3: RV 16–17, 2 trụ)</option>
                                         <option value="3600">3600W (Lv.4: RV 18–19, 3 trụ)</option>
-                                        <option value="4500">4500W (Lv.5: RV 20, 3 trụ - tạm thời)</option>
+                                        <option value="4500">4500W (Lv.5: RV 20–22, 3 trụ)</option>
                                     </select>
                                 </div>
                                 <div class="input-field emode-simple-rate" id="emode-simple-rate-field">
@@ -164,14 +164,14 @@
                 </div>
             </section>
 
-            <!-- Card 2.5: End-game Priorities (RV 20 in Simple Mode) -->
+            <!-- Card 2.5: End-game Priorities (RV 22 in Simple Mode) -->
             <section class="card config-priorities-card" id="priorities-section" hidden>
                 <div class="card-head">
                     <div class="section-title-group">
                         <span class="section-star-icon" aria-hidden="true">🎯</span>
                         <h2 data-i18n="priorities_title">Chiến lược End-game: Thứ tự ưu tiên (Priorities)</h2>
                     </div>
-                    <span class="priorities-badge">RV 20</span>
+                    <span class="priorities-badge">RV 22</span>
                 </div>
                 <div id="priorities-config">
                     <p class="hint" data-i18n="priorities_hint">Kéo thả hoặc dùng mũi tên để sắp xếp thứ tự ưu tiên. Bật On/Off cho từng mục tiêu bạn muốn tối ưu. Phần công suất còn lại sẽ tự động dồn cho Xu Gia Viên.</p>
@@ -286,19 +286,55 @@
 
                 <div id="results-content">
                     <div id="plots-optimization-banner" class="card plots-opt-banner" style="display: none;"></div>
-                    <div class="results-top-banner">
-                        <div class="card rate-card">
-                        <!-- A level-up plan leads with the level-up, and its table's rate column
-                             takes over the unit select and the coin rate below. -->
-                        <div class="level-up-card" id="level-up-card" style="display: none;">
-                            <span class="summary-label" id="level-up-label" data-i18n="level_up_label">Nâng cấp RV</span>
-                            <div class="summary-value" id="level-up-time">-</div>
-                            <div id="level-up-lines"></div>
+                    <!-- KHỐI 1: KẾ HOẠCH NÂNG CẤP RV (GỘP TIẾN ĐỘ NGUYÊN LIỆU & HẠT GIỐNG GIEO TRỒNG) -->
+                    <div class="card level-up-master-card" id="level-up-master-section" style="display: none;">
+                        <div class="level-up-master-header">
+                            <div class="level-up-title-block">
+                                <span class="level-up-header-icon">🎯</span>
+                                <div>
+                                    <span class="summary-label" id="level-up-label" data-i18n="level_up_label">Nâng cấp RV</span>
+                                    <div class="summary-value" id="level-up-time">-</div>
+                                </div>
+                            </div>
                         </div>
-                        <div id="rate-block">
-                            <span class="summary-label" id="rate-label" data-i18n="your_rate_label">Tốc độ thu hoạch</span>
-                            <div class="rate-line" id="rate-line">
-                                <span class="summary-value" id="plan-rate">-</span>
+
+                        <div class="level-up-duo-grid">
+                            <!-- CỘT 1: NGUYÊN LIỆU & THỜI GIAN HOÀN THÀNH -->
+                            <div class="level-up-subcol level-up-materials-col">
+                                <div class="subcol-head">
+                                    <span class="subcol-icon">📦</span>
+                                    <h3 data-i18n="level_up_materials_title">Nguyên liệu & Thời gian hoàn thành</h3>
+                                </div>
+                                <div class="level-up-card" id="level-up-card" style="display: none;">
+                                    <div id="level-up-lines"></div>
+                                </div>
+                            </div>
+
+                            <!-- CỘT 2: HẠT GIỐNG CẦN GIEO TRỒNG CHO RV (SLOT LỒNG) -->
+                            <div class="level-up-subcol level-up-seeds-col">
+                                <div class="subcol-head">
+                                    <span class="subcol-icon">🌱</span>
+                                    <h3 data-i18n="level_up_seeds_title">Hạt giống cần gieo trồng</h3>
+                                </div>
+                                <div id="level-up-seeds-slot" class="level-up-seeds-slot">
+                                    <!-- seed-card sẽ được chuyển vào đây khi có level-up -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KHỐI 2: BẢNG THỐNG KÊ HIỆU SUẤT THU NHẬP (REVENUE DASHBOARD) -->
+                    <div class="card revenue-dashboard-card" id="revenue-dashboard-card">
+                        <div class="revenue-dashboard-header">
+                            <div class="revenue-title-group">
+                                <span class="revenue-header-icon">📊</span>
+                                <div>
+                                    <h2 class="revenue-header-title" data-i18n="revenue_dashboard_title">Thống kê Thu nhập: Lý thuyết vs Thực tế</h2>
+                                    <p class="revenue-header-subtitle" data-i18n="revenue_dashboard_subtitle">So sánh năng suất tối đa liên tục với doanh thu thực nhận trong game</p>
+                                </div>
+                            </div>
+                            <div class="revenue-unit-wrapper" id="revenue-unit-wrapper">
+                                <span class="revenue-unit-label" data-i18n="revenue_unit_label">Đơn vị:</span>
                                 <select id="rate-unit" class="rate-unit-select" aria-label="Rate unit">
                                     <option value="second" data-i18n="unit_opt_second">mỗi giây</option>
                                     <option value="minute" data-i18n="unit_opt_minute">mỗi phút</option>
@@ -306,17 +342,112 @@
                                     <option value="day" data-i18n="unit_opt_day">mỗi ngày</option>
                                 </select>
                             </div>
-                            <div id="priority-rates"></div>
                         </div>
-                        <p class="plan-proof" id="plan-explored-hint"></p>
-                        <p class="plan-unverified" id="plan-unverified" style="display: none;"></p>
-                        <p class="plan-skipped" id="plan-skipped" style="display: none;"></p>
-                        <div class="plan-solver-info" id="plan-solver-info" style="display: none;">
-                            <span class="solver-badge" id="plan-solver-badge"></span>
-                            <span class="benchmark-badge" id="fast-resolve-benchmark-badge" style="display: none;"></span>
+
+                        <div class="revenue-comparison-grid">
+                            <!-- CỘT A: THU NHẬP LÝ THUYẾT (TỐI ĐA LIÊN TỤC) -->
+                            <div class="revenue-col revenue-theory-col">
+                                <div class="revenue-col-header">
+                                    <div class="revenue-col-title-wrap">
+                                        <span class="revenue-col-icon theory-icon">⚡</span>
+                                        <div>
+                                            <span class="revenue-col-name" data-i18n="theory_income_title">Thu Nhập Lý Thuyết</span>
+                                            <span class="revenue-col-sub" data-i18n="theory_income_sub">Công suất thiết kế tối đa (100%)</span>
+                                        </div>
+                                    </div>
+                                    <span class="revenue-col-badge theory-badge">100% Danh định</span>
+                                </div>
+
+                                <div class="revenue-theory-body">
+                                    <div class="card rate-card theory-rate-card">
+                                        <div class="theory-prominent-display">
+                                            <div class="theory-prominent-val" id="theory-nominal-rate">-</div>
+                                            <div class="theory-prominent-sub" id="theory-nominal-desc">Năng suất liên tục tối đa</div>
+                                        </div>
+                                        <div id="rate-block">
+                                            <span class="summary-label" id="rate-label" data-i18n="your_rate_label">Tốc độ thu hoạch</span>
+                                            <div class="rate-line" id="rate-line">
+                                                <span class="summary-value" id="plan-rate">-</span>
+                                            </div>
+                                            <div id="priority-rates"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Giới thiệu dễ hiểu cho user mới -->
+                                    <div class="theory-explainer-box">
+                                        <div class="explainer-item">
+                                            <span class="explainer-dot">✓</span>
+                                            <span data-i18n="theory_explain_continuous">Dây chuyền hoạt động liên tục 100% không ngừng nghỉ</span>
+                                        </div>
+                                        <div class="explainer-item">
+                                            <span class="explainer-dot">✓</span>
+                                            <span data-i18n="theory_explain_instant">Bỏ qua trễ chờ mẻ đầu tiên & không có sản phẩm tồn dở dang</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CỘT B: THU NHẬP THỰC TẾ (DÂY CHUYỀN TRONG GAME) -->
+                            <div class="revenue-col revenue-reality-col">
+                                <div class="revenue-col-header">
+                                    <div class="revenue-col-title-wrap">
+                                        <span class="revenue-col-icon reality-icon">⚙️</span>
+                                        <div>
+                                            <span class="revenue-col-name" data-i18n="reality_income_title">Thu Nhập Thực Tế</span>
+                                            <span class="revenue-col-sub" data-i18n="reality_income_sub">Thực nhận trong game sau khi trừ trễ & dở dang</span>
+                                        </div>
+                                    </div>
+                                    <span class="pipeline-lead-badge" id="pipeline-lead-badge" title="Thời gian chờ từ lúc gieo hạt/đào khoáng đến khi mẻ thành phẩm đầu tiên xuất xưởng">Trễ khởi động: -</span>
+                                </div>
+
+                                <div class="pipeline-reality-card" id="pipeline-reality-card" style="display: none;">
+                                    <div class="pipeline-grid">
+                                        <div class="pipeline-stat-box pipeline-box-10h">
+                                            <div class="pipeline-stat-label">
+                                                <span class="pipeline-stat-icon">🌙</span>
+                                                <span data-i18n="pipeline_10h_label">Phiên Offline 10 giờ</span>
+                                            </div>
+                                            <div class="pipeline-stat-value" id="pipeline-rate-10h">-</div>
+                                            <div class="pipeline-stat-sub" id="pipeline-total-10h">Tổng thu hoạch: -</div>
+                                            <div class="pipeline-stat-efficiency" id="pipeline-eff-10h">Hiệu dụng: -</div>
+                                        </div>
+                                        <div class="pipeline-stat-box pipeline-box-24h">
+                                            <div class="pipeline-stat-label">
+                                                <span class="pipeline-stat-icon">☀️</span>
+                                                <span data-i18n="pipeline_24h_label">Chu kỳ Trọn vẹn 24 giờ</span>
+                                            </div>
+                                            <div class="pipeline-stat-value" id="pipeline-rate-24h">-</div>
+                                            <div class="pipeline-stat-sub" id="pipeline-total-24h">Tổng thu hoạch: -</div>
+                                            <div class="pipeline-stat-efficiency" id="pipeline-eff-24h">Hiệu dụng: -</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Giải thích minh bạch vì sao có độ hụt -->
+                                    <div class="pipeline-deductions-box">
+                                        <div class="deductions-title" data-i18n="deductions_title">🔍 Các khoản đã tự động tính trừ:</div>
+                                        <div class="pipeline-footer-info" id="pipeline-footer-info">
+                                            <span class="pipeline-wip-pill" id="pipeline-wip-pill" title="Giá trị nông sản đang lớn và bán thành phẩm đang trong máy khi hết giờ">Hàng dở dang (WIP): -</span>
+                                            <span class="pipeline-seed-pill" id="pipeline-seed-pill" title="Chi phí vốn hạt giống đã trừ thẳng">Vốn hạt giống: -</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FOOTER THUẬT TOÁN / SOLVER -->
+                        <div class="revenue-dashboard-footer">
+                            <p class="plan-proof" id="plan-explored-hint"></p>
+                            <p class="plan-unverified" id="plan-unverified" style="display: none;"></p>
+                            <p class="plan-skipped" id="plan-skipped" style="display: none;"></p>
+                            <div class="plan-solver-info" id="plan-solver-info" style="display: none;">
+                                <span class="solver-badge" id="plan-solver-badge"></span>
+                                <span class="benchmark-badge" id="fast-resolve-benchmark-badge" style="display: none;"></span>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- KHI KHÔNG Ở CHẾ ĐỘ LEVEL-UP, SEED-CARD ĐƯỢC ĐẶT Ở ĐÂY -->
+                    <div id="default-seeds-slot">
                         <div class="card seed-card" id="seed-card" style="display: none;">
                             <div class="card-head">
                                 <h2 data-i18n="seeds_to_plant_title">Hạt giống cần gieo trồng</h2>
@@ -782,7 +913,7 @@
     <script src="locales/vi.js?v=aniimolab_v58"></script>
     <script src="locales/en.js?v=aniimolab_v58"></script>
     <script src="i18n.js?v=aniimolab_v58"></script>
-    <script type="module" src="app.js?v=aniimolab_v130"></script>
+    <script type="module" src="app.js?v=aniimolab_v132"></script>
     <script>document.addEventListener("DOMContentLoaded", () => window.i18n && window.i18n.init());</script>
 </body>
 
