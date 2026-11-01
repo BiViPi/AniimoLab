@@ -8444,9 +8444,87 @@ body.light .partition-modal-footer .btn-primary:hover {
 
 .revenue-comparison-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: 1.25rem;
     align-items: stretch;
+}
+
+.revenue-hero-col {
+    border-top: 3px solid #00f5a0;
+    background: linear-gradient(180deg, rgba(0, 245, 160, 0.04), rgba(255, 255, 255, 0.015));
+    box-shadow: 0 4px 20px rgba(0, 245, 160, 0.04);
+}
+
+.hero-title {
+    color: #00f5a0 !important;
+    font-size: 1.02rem !important;
+}
+
+.hero-badge {
+    background: rgba(0, 245, 160, 0.15) !important;
+    border: 1px solid rgba(0, 245, 160, 0.4) !important;
+    color: #00f5a0 !important;
+}
+
+.hero-stat-box {
+    background: linear-gradient(145deg, rgba(0, 245, 160, 0.08), rgba(20, 24, 30, 0.95)) !important;
+    border: 1px solid rgba(0, 245, 160, 0.35) !important;
+    border-left: 4px solid #00f5a0 !important;
+}
+
+.hero-stat-val {
+    font-size: 1.55rem !important;
+    font-weight: 800 !important;
+    color: #00f5a0 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.hero-stat-sub {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: #f1f5f9 !important;
+    margin-top: 0.15rem !important;
+}
+
+.default-session-tag {
+    background: rgba(0, 245, 160, 0.2);
+    color: #00f5a0;
+    border: 1px solid rgba(0, 245, 160, 0.35);
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: auto;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.revenue-benchmark-col {
+    border-top: 3px solid rgba(148, 163, 184, 0.6) !important;
+}
+
+.revenue-benchmark-col .theory-prominent-display {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.85rem 1rem;
+}
+
+.revenue-benchmark-col .theory-prominent-val {
+    font-size: 1.45rem;
+    color: #cbd5e1;
+}
+
+.deductions-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.deductions-footnote {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    font-style: italic;
+    margin-top: 0.45rem;
 }
 
 @media (max-width: 960px) {
