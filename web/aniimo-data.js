@@ -1,4 +1,4 @@
-import { HOMELAND_MATRIX_COLUMNS, HOMELAND_ELEMENTS, HOMELAND_MATRIX_ROWS } from './aniimo-matrix-data.js?v=aniimolab_v25';
+import { HOMELAND_MATRIX_COLUMNS, HOMELAND_ELEMENTS, HOMELAND_MATRIX_ROWS } from './aniimo-matrix-data.js?v=aniimolab_v26';
 // Aniimo Data & Homeland Ability Recommendations
 // Automatically generated from Aniidex & Homeland game files
 
@@ -1906,7 +1906,7 @@ export const ANIIMO_DB = [
     "name": "Reefish",
     "slug": "/vi/aniimo/reefish/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10381.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10381.webp",
     "abilities": [
@@ -1929,7 +1929,7 @@ export const ANIIMO_DB = [
     "name": "Coraliz",
     "slug": "/vi/aniimo/coraliz/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10383.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10383.webp",
     "abilities": [
@@ -1958,7 +1958,7 @@ export const ANIIMO_DB = [
     "name": "Cheekie",
     "slug": "/vi/aniimo/cheekie/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10461.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10461.webp",
     "abilities": [
@@ -1981,7 +1981,7 @@ export const ANIIMO_DB = [
     "name": "Wavwal",
     "slug": "/vi/aniimo/wavwal/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10463.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10463.webp",
     "abilities": [
@@ -2004,7 +2004,7 @@ export const ANIIMO_DB = [
     "name": "Bubbeep",
     "slug": "/vi/aniimo/bubbeep/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10581.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10581.webp",
     "abilities": [
@@ -2027,21 +2027,27 @@ export const ANIIMO_DB = [
     "name": "Glameep",
     "slug": "/vi/aniimo/glameep/",
     "is_prismana": true,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10583.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10583.webp",
     "abilities": [
       {
-        "ability_en": "Water",
-        "ability_vi": "Thủy",
+        "ability_en": "Grass",
+        "ability_vi": "Th?o",
         "base_level": 3,
         "prismana_level": 4
       },
       {
-        "ability_en": "Grass",
-        "ability_vi": "Thảo",
-        "base_level": 3,
-        "prismana_level": 4
+        "ability_en": "Water",
+        "ability_vi": "Th?y",
+        "base_level": 2,
+        "prismana_level": 2
+      },
+      {
+        "ability_en": "Dark",
+        "ability_vi": "?m",
+        "base_level": 0,
+        "prismana_level": 3
       }
     ]
   },
@@ -2050,7 +2056,7 @@ export const ANIIMO_DB = [
     "name": "Popapus",
     "slug": "/vi/aniimo/popapus/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10621.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10621.webp",
     "abilities": [
@@ -2066,21 +2072,27 @@ export const ANIIMO_DB = [
     "number": "091",
     "name": "Gachapus",
     "slug": "/vi/aniimo/gachapus/",
-    "is_prismana": false,
-    "is_delisted": true,
+    "is_prismana": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10623.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10623.webp",
     "abilities": [
       {
         "ability_en": "Water",
-        "ability_vi": "Thủy",
+        "ability_vi": "Th?y",
         "base_level": 3,
-        "prismana_level": 3
+        "prismana_level": 4
       },
       {
         "ability_en": "Artisanship",
-        "ability_vi": "Kỹ Nghệ",
+        "ability_vi": "K? Ngh?",
         "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Dark",
+        "ability_vi": "?m",
+        "base_level": 0,
         "prismana_level": 3
       }
     ]
@@ -2090,7 +2102,7 @@ export const ANIIMO_DB = [
     "name": "Malangel",
     "slug": "/vi/aniimo/malangel/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10421.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10421.webp",
     "abilities": [
@@ -2113,7 +2125,7 @@ export const ANIIMO_DB = [
     "name": "Malevsera",
     "slug": "/vi/aniimo/malevsera/",
     "is_prismana": false,
-    "is_delisted": true,
+    "is_delisted": false,
     "pet_head": "UI_PetHead_10423.webp",
     "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10423.webp",
     "abilities": [
@@ -2308,6 +2320,451 @@ export const ANIIMO_DB = [
         "prismana_level": 3
       }
     ]
+  },
+  {
+    "number": "004",
+    "name": "Mesmerowl",
+    "slug": "/vi/aniimo/mesmerowl/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10573.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10573.webp",
+    "abilities": [
+      {
+        "ability_en": "Wind",
+        "ability_vi": "Phong",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "006",
+    "name": "Dewple",
+    "slug": "/vi/aniimo/dewple/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10653.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10653.webp",
+    "abilities": [
+      {
+        "ability_en": "Water",
+        "ability_vi": "Th?y",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "008",
+    "name": "Pouchwisp",
+    "slug": "/vi/aniimo/pouchwisp/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10633.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10633.webp",
+    "abilities": [
+      {
+        "ability_en": "Dark",
+        "ability_vi": "?m",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Leisure",
+        "ability_vi": "Gi?i Tr?",
+        "base_level": 3,
+        "prismana_level": 4
+      }
+    ]
+  },
+  {
+    "number": "014",
+    "name": "Sugarslime",
+    "slug": "/vi/aniimo/sugarslime/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10593.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10593.webp",
+    "abilities": [
+      {
+        "ability_en": "Ice",
+        "ability_vi": "B?ng",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Leisure",
+        "ability_vi": "Gi?i Tr?",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "015",
+    "name": "Sugartini",
+    "slug": "/vi/aniimo/sugartini/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10594.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10594.webp",
+    "abilities": [
+      {
+        "ability_en": "Ice",
+        "ability_vi": "B?ng",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Leisure",
+        "ability_vi": "Gi?i Tr?",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Water",
+        "ability_vi": "Th?y",
+        "base_level": 0,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "017",
+    "name": "Scrubbit",
+    "slug": "/vi/aniimo/scrubbit/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10543.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10543.webp",
+    "abilities": [
+      {
+        "ability_en": "Water",
+        "ability_vi": "Th?y",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "019",
+    "name": "Crocobask",
+    "slug": "/vi/aniimo/crocobask/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10603.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10603.webp",
+    "abilities": [
+      {
+        "ability_en": "Grass",
+        "ability_vi": "Th?o",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Water",
+        "ability_vi": "Th?y",
+        "base_level": 2,
+        "prismana_level": 2
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "021",
+    "name": "Buffby",
+    "slug": "/vi/aniimo/buffby/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10613.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10613.webp",
+    "abilities": [
+      {
+        "ability_en": "Wind",
+        "ability_vi": "Phong",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "022",
+    "name": "Royalby",
+    "slug": "/vi/aniimo/royalby/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10614.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10614.webp",
+    "abilities": [
+      {
+        "ability_en": "Wind",
+        "ability_vi": "Phong",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Light",
+        "ability_vi": "Quang",
+        "base_level": 0,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Artisanship",
+        "ability_vi": "K? Ngh?",
+        "base_level": 0,
+        "prismana_level": 4
+      }
+    ]
+  },
+  {
+    "number": "024",
+    "name": "Whirlbite",
+    "slug": "/vi/aniimo/whirlbite/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10393.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10393.webp",
+    "abilities": [
+      {
+        "ability_en": "Water",
+        "ability_vi": "Th?y",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Dark",
+        "ability_vi": "?m",
+        "base_level": 0,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "026",
+    "name": "Jabster",
+    "slug": "/vi/aniimo/jabster/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10403.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10403.webp",
+    "abilities": [
+      {
+        "ability_en": "Ice",
+        "ability_vi": "B?ng",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Dark",
+        "ability_vi": "?m",
+        "base_level": 2,
+        "prismana_level": 2
+      },
+      {
+        "ability_en": "Artisanship",
+        "ability_vi": "K? Ngh?",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Lightning",
+        "ability_vi": "L?i",
+        "base_level": 0,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "028",
+    "name": "Jeburst",
+    "slug": "/vi/aniimo/jeburst/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10693.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10693.webp",
+    "abilities": [
+      {
+        "ability_en": "Water",
+        "ability_vi": "Th?y",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Dark",
+        "ability_vi": "?m",
+        "base_level": 0,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "029",
+    "name": "Ekrim",
+    "slug": "/vi/aniimo/ekrim/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10444.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10444.webp",
+    "abilities": [
+      {
+        "ability_en": "Dark",
+        "ability_vi": "?m",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Artisanship",
+        "ability_vi": "K? Ngh?",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Fire",
+        "ability_vi": "H?a",
+        "base_level": 0,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "S1",
+    "name": "Hoptail",
+    "slug": "/vi/aniimo/hoptail/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10223.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10223.webp",
+    "abilities": [
+      {
+        "ability_en": "Lightning",
+        "ability_vi": "L?i",
+        "base_level": 2,
+        "prismana_level": 2
+      },
+      {
+        "ability_en": "Wind",
+        "ability_vi": "Phong",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Artisanship",
+        "ability_vi": "K? Ngh?",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "S1",
+    "name": "Hypnyto",
+    "slug": "/vi/aniimo/hypnyto/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10574.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10574.webp",
+    "abilities": [
+      {
+        "ability_en": "Wind",
+        "ability_vi": "Phong",
+        "base_level": 3,
+        "prismana_level": 4
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Light",
+        "ability_vi": "Quang",
+        "base_level": 0,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "S1",
+    "name": "Jaguaraun",
+    "slug": "/vi/aniimo/jaguaraun/",
+    "is_prismana": false,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_10713.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10713.webp",
+    "abilities": [
+      {
+        "ability_en": "Lightning",
+        "ability_vi": "L?i",
+        "base_level": 3,
+        "prismana_level": 3
+      },
+      {
+        "ability_en": "Hauling",
+        "ability_vi": "Khu?n V?c",
+        "base_level": 3,
+        "prismana_level": 3
+      }
+    ]
+  },
+  {
+    "number": "S1",
+    "name": "Sparkelf",
+    "slug": "/vi/aniimo/sparkelf/",
+    "is_prismana": true,
+    "is_delisted": false,
+    "pet_head": "UI_PetHead_69993.webp",
+    "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_69993.webp",
+    "abilities": [
+      {
+        "ability_en": "Fire",
+        "ability_vi": "H?a",
+        "base_level": 3,
+        "prismana_level": 4
+      }
+    ]
   }
 ];
 
@@ -2353,6 +2810,14 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_69993.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Sparkelf",
+        "number": "S1",
+        "pet_head": "UI_PetHead_69993.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_69993.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv3": [
@@ -2391,6 +2856,14 @@ export const ABILITY_WORKERS = {
       {
         "name": "Tinh Linh Nuôi Chung",
         "number": "11001",
+        "pet_head": "UI_PetHead_69993.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_69993.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Sparkelf",
+        "number": "S1",
         "pet_head": "UI_PetHead_69993.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_69993.webp",
         "base_level": 3,
@@ -2539,6 +3012,22 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10283.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Sugartini",
+        "number": "015",
+        "pet_head": "UI_PetHead_10594.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10594.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jeburst",
+        "number": "028",
+        "pet_head": "UI_PetHead_10693.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10693.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv3": [
@@ -2725,6 +3214,78 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10361.webp",
         "base_level": 3,
         "is_prismana": false
+      },
+      {
+        "name": "Mesmerowl",
+        "number": "004",
+        "pet_head": "UI_PetHead_10573.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10573.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Dewple",
+        "number": "006",
+        "pet_head": "UI_PetHead_10653.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10653.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Sugarslime",
+        "number": "014",
+        "pet_head": "UI_PetHead_10593.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10593.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Sugartini",
+        "number": "015",
+        "pet_head": "UI_PetHead_10594.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10594.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Crocobask",
+        "number": "019",
+        "pet_head": "UI_PetHead_10603.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10603.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Whirlbite",
+        "number": "024",
+        "pet_head": "UI_PetHead_10393.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10393.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jeburst",
+        "number": "028",
+        "pet_head": "UI_PetHead_10693.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10693.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Hypnyto",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10574.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10574.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jaguaraun",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10713.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10713.webp",
+        "base_level": 3,
+        "is_prismana": false
       }
     ],
     "normal_lv2": [
@@ -2865,6 +3426,30 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10431.webp",
         "base_level": 1,
         "is_prismana": false
+      },
+      {
+        "name": "Coraliz",
+        "number": "085",
+        "pet_head": "UI_PetHead_10383.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10383.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Cheekie",
+        "number": "086",
+        "pet_head": "UI_PetHead_10461.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10461.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Wavwal",
+        "number": "087",
+        "pet_head": "UI_PetHead_10463.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10463.webp",
+        "base_level": 1,
+        "is_prismana": false
       }
     ]
   },
@@ -2907,6 +3492,22 @@ export const ABILITY_WORKERS = {
         "number": "062",
         "pet_head": "UI_PetHead_10026.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10026.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Pouchwisp",
+        "number": "008",
+        "pet_head": "UI_PetHead_10633.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10633.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Ekrim",
+        "number": "029",
+        "pet_head": "UI_PetHead_10444.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10444.webp",
         "base_level": 3,
         "is_prismana": true
       }
@@ -2967,6 +3568,22 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10027.webp",
         "base_level": 3,
         "is_prismana": false
+      },
+      {
+        "name": "Pouchwisp",
+        "number": "008",
+        "pet_head": "UI_PetHead_10633.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10633.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Ekrim",
+        "number": "029",
+        "pet_head": "UI_PetHead_10444.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10444.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv2": [
@@ -2975,6 +3592,14 @@ export const ABILITY_WORKERS = {
         "number": "021",
         "pet_head": "UI_PetHead_10203.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10203.webp",
+        "base_level": 2,
+        "is_prismana": true
+      },
+      {
+        "name": "Jabster",
+        "number": "026",
+        "pet_head": "UI_PetHead_10403.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10403.webp",
         "base_level": 2,
         "is_prismana": true
       }
@@ -3079,6 +3704,22 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10213.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Pouchwisp",
+        "number": "008",
+        "pet_head": "UI_PetHead_10633.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10633.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Sugartini",
+        "number": "015",
+        "pet_head": "UI_PetHead_10594.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10594.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv3": [
@@ -3167,6 +3808,30 @@ export const ABILITY_WORKERS = {
         "number": "10001",
         "pet_head": "UI_PetHead_10213.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10213.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Pouchwisp",
+        "number": "008",
+        "pet_head": "UI_PetHead_10633.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10633.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Sugarslime",
+        "number": "014",
+        "pet_head": "UI_PetHead_10593.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10593.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Sugartini",
+        "number": "015",
+        "pet_head": "UI_PetHead_10594.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10594.webp",
         "base_level": 3,
         "is_prismana": true
       }
@@ -3273,6 +3938,22 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10233.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Royalby",
+        "number": "022",
+        "pet_head": "UI_PetHead_10614.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10614.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Hypnyto",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10574.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10574.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv3": [
@@ -3339,6 +4020,46 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10023.webp",
         "base_level": 3,
         "is_prismana": false
+      },
+      {
+        "name": "Mesmerowl",
+        "number": "004",
+        "pet_head": "UI_PetHead_10573.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10573.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Buffby",
+        "number": "021",
+        "pet_head": "UI_PetHead_10613.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10613.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Royalby",
+        "number": "022",
+        "pet_head": "UI_PetHead_10614.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10614.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Hoptail",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10223.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10223.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Hypnyto",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10574.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10574.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv2": [
@@ -3451,6 +4172,14 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10203.webp",
         "base_level": 1,
         "is_prismana": true
+      },
+      {
+        "name": "Glameep",
+        "number": "089",
+        "pet_head": "UI_PetHead_10583.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10583.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv3": [
@@ -3517,6 +4246,22 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10213.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Glameep",
+        "number": "089",
+        "pet_head": "UI_PetHead_10583.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10583.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Crocobask",
+        "number": "019",
+        "pet_head": "UI_PetHead_10603.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10603.webp",
+        "base_level": 3,
+        "is_prismana": false
       }
     ],
     "normal_lv2": [
@@ -3577,6 +4322,14 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10471.webp",
         "base_level": 1,
         "is_prismana": false
+      },
+      {
+        "name": "Bubbeep",
+        "number": "088",
+        "pet_head": "UI_PetHead_10581.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10581.webp",
+        "base_level": 1,
+        "is_prismana": false
       }
     ]
   },
@@ -3603,6 +4356,30 @@ export const ABILITY_WORKERS = {
         "number": "052",
         "pet_head": "UI_PetHead_10174.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10174.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Gachapus",
+        "number": "091",
+        "pet_head": "UI_PetHead_10623.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10623.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Whirlbite",
+        "number": "024",
+        "pet_head": "UI_PetHead_10393.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10393.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jeburst",
+        "number": "028",
+        "pet_head": "UI_PetHead_10693.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10693.webp",
         "base_level": 3,
         "is_prismana": true
       }
@@ -3647,6 +4424,54 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10483.webp",
         "base_level": 3,
         "is_prismana": false
+      },
+      {
+        "name": "Popapus",
+        "number": "090",
+        "pet_head": "UI_PetHead_10621.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10621.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Gachapus",
+        "number": "091",
+        "pet_head": "UI_PetHead_10623.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10623.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Dewple",
+        "number": "006",
+        "pet_head": "UI_PetHead_10653.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10653.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Scrubbit",
+        "number": "017",
+        "pet_head": "UI_PetHead_10543.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10543.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Whirlbite",
+        "number": "024",
+        "pet_head": "UI_PetHead_10393.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10393.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jeburst",
+        "number": "028",
+        "pet_head": "UI_PetHead_10693.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10693.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv2": [
@@ -3679,6 +4504,22 @@ export const ABILITY_WORKERS = {
         "number": "054",
         "pet_head": "UI_PetHead_10192.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10192.webp",
+        "base_level": 2,
+        "is_prismana": false
+      },
+      {
+        "name": "Glameep",
+        "number": "089",
+        "pet_head": "UI_PetHead_10583.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10583.webp",
+        "base_level": 2,
+        "is_prismana": true
+      },
+      {
+        "name": "Crocobask",
+        "number": "019",
+        "pet_head": "UI_PetHead_10603.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10603.webp",
         "base_level": 2,
         "is_prismana": false
       }
@@ -3715,6 +4556,30 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10481.webp",
         "base_level": 1,
         "is_prismana": false
+      },
+      {
+        "name": "Reefish",
+        "number": "084",
+        "pet_head": "UI_PetHead_10381.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10381.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Coraliz",
+        "number": "085",
+        "pet_head": "UI_PetHead_10383.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10383.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Bubbeep",
+        "number": "088",
+        "pet_head": "UI_PetHead_10581.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10581.webp",
+        "base_level": 1,
+        "is_prismana": false
       }
     ]
   },
@@ -3735,6 +4600,22 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10133.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Sugartini",
+        "number": "015",
+        "pet_head": "UI_PetHead_10594.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10594.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jabster",
+        "number": "026",
+        "pet_head": "UI_PetHead_10403.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10403.webp",
+        "base_level": 3,
+        "is_prismana": true
       }
     ],
     "normal_lv3": [
@@ -3751,6 +4632,46 @@ export const ABILITY_WORKERS = {
         "number": "044",
         "pet_head": "UI_PetHead_10133.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10133.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Wavwal",
+        "number": "087",
+        "pet_head": "UI_PetHead_10463.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10463.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Malevsera",
+        "number": "093",
+        "pet_head": "UI_PetHead_10423.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10423.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Sugarslime",
+        "number": "014",
+        "pet_head": "UI_PetHead_10593.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10593.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Sugartini",
+        "number": "015",
+        "pet_head": "UI_PetHead_10594.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10594.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jabster",
+        "number": "026",
+        "pet_head": "UI_PetHead_10403.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10403.webp",
         "base_level": 3,
         "is_prismana": true
       }
@@ -3779,6 +4700,22 @@ export const ABILITY_WORKERS = {
         "number": "042",
         "pet_head": "UI_PetHead_10131.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10131.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Cheekie",
+        "number": "086",
+        "pet_head": "UI_PetHead_10461.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10461.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Malangel",
+        "number": "092",
+        "pet_head": "UI_PetHead_10421.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10421.webp",
         "base_level": 1,
         "is_prismana": false
       }
@@ -3839,6 +4776,38 @@ export const ABILITY_WORKERS = {
         "number": "10003",
         "pet_head": "UI_PetHead_10033.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10033.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Gachapus",
+        "number": "091",
+        "pet_head": "UI_PetHead_10623.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10623.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Royalby",
+        "number": "022",
+        "pet_head": "UI_PetHead_10614.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10614.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Jabster",
+        "number": "026",
+        "pet_head": "UI_PetHead_10403.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10403.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Ekrim",
+        "number": "029",
+        "pet_head": "UI_PetHead_10444.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10444.webp",
         "base_level": 3,
         "is_prismana": true
       }
@@ -3915,6 +4884,46 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10033.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Gachapus",
+        "number": "091",
+        "pet_head": "UI_PetHead_10623.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10623.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Malevsera",
+        "number": "093",
+        "pet_head": "UI_PetHead_10423.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10423.webp",
+        "base_level": 3,
+        "is_prismana": false
+      },
+      {
+        "name": "Jabster",
+        "number": "026",
+        "pet_head": "UI_PetHead_10403.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10403.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Ekrim",
+        "number": "029",
+        "pet_head": "UI_PetHead_10444.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10444.webp",
+        "base_level": 3,
+        "is_prismana": true
+      },
+      {
+        "name": "Hoptail",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10223.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10223.webp",
+        "base_level": 3,
+        "is_prismana": false
       }
     ],
     "normal_lv2": [
@@ -4005,6 +5014,14 @@ export const ABILITY_WORKERS = {
         "number": "082",
         "pet_head": "UI_PetHead_10122.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10122.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Malangel",
+        "number": "092",
+        "pet_head": "UI_PetHead_10421.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10421.webp",
         "base_level": 1,
         "is_prismana": false
       }
@@ -4153,6 +5170,22 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10431.webp",
         "base_level": 1,
         "is_prismana": false
+      },
+      {
+        "name": "Reefish",
+        "number": "084",
+        "pet_head": "UI_PetHead_10381.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10381.webp",
+        "base_level": 1,
+        "is_prismana": false
+      },
+      {
+        "name": "Coraliz",
+        "number": "085",
+        "pet_head": "UI_PetHead_10383.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10383.webp",
+        "base_level": 1,
+        "is_prismana": false
       }
     ]
   },
@@ -4263,6 +5296,14 @@ export const ABILITY_WORKERS = {
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10033.webp",
         "base_level": 3,
         "is_prismana": true
+      },
+      {
+        "name": "Jaguaraun",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10713.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10713.webp",
+        "base_level": 3,
+        "is_prismana": false
       }
     ],
     "normal_lv2": [
@@ -4271,6 +5312,14 @@ export const ABILITY_WORKERS = {
         "number": "078",
         "pet_head": "UI_PetHead_10142.webp",
         "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10142.webp",
+        "base_level": 2,
+        "is_prismana": false
+      },
+      {
+        "name": "Hoptail",
+        "number": "S1",
+        "pet_head": "UI_PetHead_10223.webp",
+        "img_url": "https://aniidex.com/images/aniimo/UI_PetHead_10223.webp",
         "base_level": 2,
         "is_prismana": false
       }
@@ -4343,7 +5392,6 @@ export const ABILITY_WORKERS = {
   }
 };
 
-// Ability color scheme & icons
 export const ABILITY_THEMES = {
     Fire: { color: '#EF4444', icon: '🔥', vi: 'Hỏa', dark: false },
     Water: { color: '#3B82F6', icon: '💧', vi: 'Thủy', dark: false },
@@ -4656,8 +5704,13 @@ export function renderRosterWorkerBadge(ability, level, count = 1, tip = '', bon
         const found = ANIIMO_DB.find(a => a.name.toLowerCase() === specificName.toLowerCase());
         if (found) {
             const ab = found.abilities.find(a => a.ability_en === ability) || found.abilities[0];
-            isPrismana = found.is_prismana && ((ab?.prismana_level || 0) >= 4);
-            workerLevel = isPrismana ? (ab?.prismana_level || 4) : Math.min(3, ab?.base_level || 3);
+            if (typeof level === 'number' && level > 0) {
+                workerLevel = level;
+                isPrismana = found.is_prismana && level >= 4;
+            } else {
+                isPrismana = found.is_prismana && ((ab?.prismana_level || 0) >= 4);
+                workerLevel = isPrismana ? (ab?.prismana_level || 4) : Math.min(3, ab?.base_level || 3);
+            }
             worker = found;
         }
     }
@@ -4734,7 +5787,7 @@ function getOtherAbilitiesText(aniimoName, currentAbilityKey, isPrismanaCard = f
 /**
  * Homeland Worker Abilities Matrix (HideoutGacha Style)
  * Renders the complete 14-column matrix:
- * - Rows: 27 Prismana forms, followed by 54 Ordinary forms at Nova Stage (highest evolution)
+ * - Rows: 36 Prismana forms, followed by 74 Ordinary forms at Nova Stage (highest evolution)
  * - Columns: ANIIMO + 13 Homeland Abilities (Fire, Grass, Water, Earth, Lightning, Ice, Wind, Dark, Light, Hauling, Artisanship, Leisure, Perfumery)
  */
 

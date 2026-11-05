@@ -23,7 +23,21 @@ test('tracks special recipe checkbox selection, card styling, count and persiste
     assert.deepEqual(calls.active, [['active', true], ['active', false]]);
 });
 
-test('does not attach when the special recipe grid is absent', () => {
-    const controller = createSpecialRecipeController({ grid: null, selectedNames: new Set(), renderRecipeCount() {}, save() {} });
-    assert.doesNotThrow(() => controller.attach());
+test('removes stale status badge when special recipe card is toggled', () => {
+    const listeners = {};
+    const grid = { addEventListener: (type, handler) => { listeners[type] = handler; } };
+    const selected = new Set(['recipe_a']);
+    let badgeRemoved = false;
+    createSpecialRecipeController({
+        grid, selectedNames: selected,
+        renderRecipeCount() {},
+        save() {},
+    }).attach();
+    const mockBadge = { remove: () => { badgeRemoved = true; } };
+    const card = {
+        classList: { toggle: () => {} },
+        querySelector: sel => (sel === '.special-status-badge' ? mockBadge : null),
+    };
+    listeners.change({ target: { dataset: { special: 'recipe_a' }, checked: false, closest: () => card } });
+    assert.equal(badgeRemoved, true);
 });

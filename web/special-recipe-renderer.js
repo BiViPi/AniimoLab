@@ -14,9 +14,9 @@ export function buildSpecialRecipeViewModel(options) {
         let statusBadge = '';
         if (checked) {
             if (activeInPlan.has(recipe.name)) {
-                statusBadge = `<span class="special-status-badge in-plan" title="${isVi ? 'Đang chạy trong kế hoạch' : 'Active in production plan'}">✓ ${isVi ? 'Đã dùng' : 'In Plan'}</span>`;
+                statusBadge = `<span class="special-status-badge in-plan" title="${isVi ? 'Đang chạy trong kế hoạch sản xuất' : 'Active in production plan'}">✓ ${isVi ? 'Đã dùng' : 'In Plan'}</span>`;
             } else if (options.planSucceeded) {
-                statusBadge = `<span class="special-status-badge not-used" title="${isVi ? 'Ứng viên được chọn nhưng solver không phân bổ công suất' : 'Checked candidate but not selected by solver'}">${isVi ? '(Không chọn)' : '(Not selected)'}</span>`;
+                statusBadge = `<span class="special-status-badge not-used" title="${isVi ? 'Đã bật nhưng solver không xếp lịch (có công thức khác tối ưu hơn)' : 'Candidate enabled, but solver allocated capacity to more optimal recipes'}">${isVi ? 'Không dùng' : 'Not in Plan'}</span>`;
             }
         }
         return `

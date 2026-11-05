@@ -30,7 +30,7 @@ test('renders member row with localized column labels, theme, and injected worke
     assert.match(html, /🪨/);
     assert.match(html, /Thổ Lv\.3/);
     assert.match(html, /2×/);
-    assert.deepEqual(badgeCalls, [['Earth', 3, 2, 'Shrubclaw · Mining', false, 'Shrubclaw']]);
+    assert.deepEqual(badgeCalls, [['Earth', 3, 1, 'Shrubclaw · Mining', false, 'Shrubclaw']]);
 });
 
 test('renders ability totals, stacks member badges, and preserves the default hauling badge', () => {

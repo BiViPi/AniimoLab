@@ -20,7 +20,7 @@ const VI_LOCALE = {
 
         // Modal tiêu đề
         modal_tier_title: "🏆 Bảng kỹ năng nhân công Aniimo (Homeland Worker Abilities)",
-        modal_tier_subtitle: "Ma trận kỹ năng gia viên: gồm 27 biến thể Prismana (Cấp 4) và 54 loài cơ bản giai đoạn Tân Tinh (Nova Stage - Cấp 3/4 tiến hóa cao nhất).",
+        modal_tier_subtitle: "Ma trận kỹ năng gia viên: gồm 36 biến thể Prismana (Cấp 4) và 74 loài cơ bản giai đoạn Tân Tinh (Nova Stage - Cấp 3/4 tiến hóa cao nhất).",
         modal_facilities_title: "Công thức các cơ sở",
         modal_facilities_hint: "Toàn bộ công thức trong dữ liệu game, phân nhóm theo cơ sở sản xuất. Đây là bảng tra cứu tham khảo, không phụ thuộc vào số lượng hay cấp độ cơ sở bạn đang sở hữu.",
         modal_math_title: "Cơ chế hoạt động & Thuật toán",

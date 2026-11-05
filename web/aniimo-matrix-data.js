@@ -1,6 +1,6 @@
 // Aniimo Homeland Abilities Matrix Dataset
-// Sourced from HideoutGacha Homeland Worker Abilities
-// Includes 27 Prismana forms and 54 Ordinary forms at Nova Stage (highest evolution)
+// Sourced from Aniidex v1.1 (build 3846247) & HideoutGacha Homeland Worker Abilities
+// Includes 36 Prismana forms and 74 Ordinary forms at Nova Stage (highest evolution)
 
 export const HOMELAND_MATRIX_COLUMNS = [
   {
@@ -214,6 +214,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Ekrim",
+    "headId": "10444",
+    "element": "Dark",
+    "elementKey": "dark",
+    "elementColor": "#c084fc",
+    "isPrismana": true,
+    "values": [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      4,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Fenmane",
     "headId": "10293",
     "element": "Electric",
@@ -253,6 +276,29 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       3,
+      0,
+      4,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Gachapus",
+    "headId": "10623",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": true,
+    "values": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
       0,
       4,
       0,
@@ -375,6 +421,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Hypnyto",
+    "headId": "10574",
+    "element": "Wind",
+    "elementKey": "wind",
+    "elementColor": "#34d399",
+    "isPrismana": true,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Ignitis",
     "headId": "10032",
     "element": "Dark",
@@ -467,25 +536,48 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
-    "name": "Irisalis",
-    "headId": "10213",
-    "element": "Grass",
-    "elementKey": "grass",
-    "elementColor": "#4ade80",
-    "isPrismana": false,
+    "name": "Jabster",
+    "headId": "10403",
+    "element": "Dark",
+    "elementKey": "dark",
+    "elementColor": "#c084fc",
+    "isPrismana": true,
     "values": [
       0,
+      0,
+      0,
+      0,
+      3,
       4,
       0,
       0,
       0,
       0,
+      4,
       0,
-      0,
-      0,
+      0
+    ]
+  },
+  {
+    "name": "Jeburst",
+    "headId": "10693",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": true,
+    "values": [
       0,
       0,
       4,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      4,
+      0,
+      0,
       0
     ]
   },
@@ -559,6 +651,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Minespine",
+    "headId": "10285",
+    "element": "Rock",
+    "elementKey": "rock",
+    "elementColor": "#d6a96c",
+    "isPrismana": true,
+    "values": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Panpanta",
     "headId": "10174",
     "element": "Water",
@@ -605,6 +720,52 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Pouchwisp",
+    "headId": "10633",
+    "element": "Dark",
+    "elementKey": "dark",
+    "elementColor": "#c084fc",
+    "isPrismana": true,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0
+    ]
+  },
+  {
+    "name": "Royalby",
+    "headId": "10614",
+    "element": "Wind",
+    "elementKey": "wind",
+    "elementColor": "#34d399",
+    "isPrismana": true,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      3,
+      0,
+      4,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Scorchhowl",
     "headId": "10053",
     "element": "Fire",
@@ -644,29 +805,6 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       3,
-      0,
-      0,
-      4,
-      0
-    ]
-  },
-  {
-    "name": "Somniwing",
-    "headId": "10233",
-    "element": "Wind",
-    "elementKey": "wind",
-    "elementColor": "#5eead4",
-    "isPrismana": false,
-    "values": [
-      0,
-      4,
-      0,
-      0,
-      0,
-      0,
-      3,
-      0,
-      0,
       0,
       0,
       4,
@@ -720,6 +858,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Sugartini",
+    "headId": "10594",
+    "element": "Ice",
+    "elementKey": "ice",
+    "elementColor": "#67e8f9",
+    "isPrismana": true,
+    "values": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0,
+      4,
+      0
+    ]
+  },
+  {
     "name": "Thornblade",
     "headId": "10323",
     "element": "Grass",
@@ -738,6 +899,29 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       4,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Tuckin",
+    "headId": "10207",
+    "element": "Grass",
+    "elementKey": "grass",
+    "elementColor": "#4ade80",
+    "isPrismana": true,
+    "values": [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
       0,
       0
     ]
@@ -789,6 +973,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Whirlbite",
+    "headId": "10393",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": true,
+    "values": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Bailite",
     "headId": "10433",
     "element": "Rock",
@@ -829,7 +1036,7 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       0,
-      0,
+      1,
       0,
       0
     ]
@@ -881,6 +1088,52 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Buffby",
+    "headId": "10613",
+    "element": "Wind",
+    "elementKey": "wind",
+    "elementColor": "#34d399",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Coraliz",
+    "headId": "10383",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Cornet",
     "headId": "10185",
     "element": "Wind",
@@ -898,6 +1151,29 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Crocobask",
+    "headId": "10603",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": false,
+    "values": [
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
       0,
       0,
       0
@@ -922,6 +1198,29 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       3,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Dewple",
+    "headId": "10653",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
       0,
       0
     ]
@@ -965,6 +1264,29 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       3,
       0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Ekrim",
+    "headId": "10444",
+    "element": "Dark",
+    "elementKey": "dark",
+    "elementColor": "#c084fc",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
       0,
       0,
       3,
@@ -1020,7 +1342,7 @@ export const HOMELAND_MATRIX_ROWS = [
   },
   {
     "name": "Fennelun",
-    "headId": "",
+    "headId": "10373",
     "element": "Holy",
     "elementKey": "holy",
     "elementColor": "#fde68a",
@@ -1169,7 +1491,7 @@ export const HOMELAND_MATRIX_ROWS = [
       3,
       0,
       0,
-      0,
+      2,
       0,
       0,
       0,
@@ -1189,7 +1511,7 @@ export const HOMELAND_MATRIX_ROWS = [
     "values": [
       0,
       3,
-      0,
+      2,
       0,
       0,
       0,
@@ -1296,7 +1618,7 @@ export const HOMELAND_MATRIX_ROWS = [
   },
   {
     "name": "Helion",
-    "headId": "",
+    "headId": "10361",
     "element": "Holy",
     "elementKey": "holy",
     "elementColor": "#fde68a",
@@ -1311,6 +1633,75 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       3,
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Hexxin",
+    "headId": "10203",
+    "element": "Dark",
+    "elementKey": "dark",
+    "elementColor": "#c084fc",
+    "isPrismana": false,
+    "values": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Hoptail",
+    "headId": "10223",
+    "element": "Electric",
+    "elementKey": "electric",
+    "elementColor": "#facc15",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Hypnyto",
+    "headId": "10574",
+    "element": "Wind",
+    "elementKey": "wind",
+    "elementColor": "#34d399",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
       3,
       0,
       0,
@@ -1371,7 +1762,7 @@ export const HOMELAND_MATRIX_ROWS = [
     "elementColor": "#f97316",
     "isPrismana": false,
     "values": [
-      0,
+      2,
       0,
       0,
       0,
@@ -1410,6 +1801,98 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Irisalis",
+    "headId": "10213",
+    "element": "Grass",
+    "elementKey": "grass",
+    "elementColor": "#4ade80",
+    "isPrismana": false,
+    "values": [
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ]
+  },
+  {
+    "name": "Jabster",
+    "headId": "10403",
+    "element": "Dark",
+    "elementKey": "dark",
+    "elementColor": "#c084fc",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      0,
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Jaguaraun",
+    "headId": "10713",
+    "element": "Electric",
+    "elementKey": "electric",
+    "elementColor": "#facc15",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Jeburst",
+    "headId": "10693",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Leafy",
     "headId": "10045",
     "element": "Grass",
@@ -1419,7 +1902,7 @@ export const HOMELAND_MATRIX_ROWS = [
     "values": [
       0,
       3,
-      0,
+      2,
       0,
       0,
       0,
@@ -1489,7 +1972,7 @@ export const HOMELAND_MATRIX_ROWS = [
       3,
       0,
       0,
-      0,
+      2,
       0,
       0,
       0,
@@ -1548,20 +2031,20 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
-    "name": "Minespine",
-    "headId": "10285",
-    "element": "Rock",
-    "elementKey": "rock",
-    "elementColor": "#d6a96c",
+    "name": "Mesmerowl",
+    "headId": "10573",
+    "element": "Wind",
+    "elementKey": "wind",
+    "elementColor": "#34d399",
     "isPrismana": false,
     "values": [
       0,
       0,
       0,
+      0,
+      0,
+      0,
       3,
-      0,
-      0,
-      0,
       0,
       0,
       3,
@@ -1576,7 +2059,7 @@ export const HOMELAND_MATRIX_ROWS = [
     "element": "Rock",
     "elementKey": "rock",
     "elementColor": "#d6a96c",
-    "isPrismana": true,
+    "isPrismana": false,
     "values": [
       0,
       0,
@@ -1584,7 +2067,7 @@ export const HOMELAND_MATRIX_ROWS = [
       3,
       0,
       0,
-      3,
+      0,
       0,
       0,
       3,
@@ -1709,6 +2192,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Pouchwisp",
+    "headId": "10633",
+    "element": "Dark",
+    "elementKey": "dark",
+    "elementColor": "#c084fc",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      3,
+      0
+    ]
+  },
+  {
     "name": "Rookey",
     "headId": "10027",
     "element": "Dark",
@@ -1732,6 +2238,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Royalby",
+    "headId": "10614",
+    "element": "Wind",
+    "elementKey": "wind",
+    "elementColor": "#34d399",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Scorchhowl",
     "headId": "10053",
     "element": "Fire",
@@ -1749,6 +2278,29 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       3,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Scrubbit",
+    "headId": "10543",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0
@@ -1786,7 +2338,7 @@ export const HOMELAND_MATRIX_ROWS = [
     "isPrismana": false,
     "values": [
       0,
-      0,
+      2,
       0,
       3,
       0,
@@ -1824,6 +2376,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Somniwing",
+    "headId": "10233",
+    "element": "Wind",
+    "elementKey": "wind",
+    "elementColor": "#5eead4",
+    "isPrismana": false,
+    "values": [
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0
+    ]
+  },
+  {
     "name": "Sparkelf",
     "headId": "69993",
     "element": "Fire",
@@ -1847,6 +2422,29 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
+    "name": "Squashel",
+    "headId": "10512",
+    "element": "Fire",
+    "elementKey": "fire",
+    "elementColor": "#f87171",
+    "isPrismana": false,
+    "values": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ]
+  },
+  {
     "name": "Stellarys",
     "headId": "10012",
     "element": "Dark",
@@ -1864,6 +2462,52 @@ export const HOMELAND_MATRIX_ROWS = [
       3,
       0,
       0,
+      0,
+      3,
+      0
+    ]
+  },
+  {
+    "name": "Sugarslime",
+    "headId": "10593",
+    "element": "Ice",
+    "elementKey": "ice",
+    "elementColor": "#67e8f9",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      0
+    ]
+  },
+  {
+    "name": "Sugartini",
+    "headId": "10594",
+    "element": "Ice",
+    "elementKey": "ice",
+    "elementColor": "#67e8f9",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      3,
       0,
       3,
       0
@@ -1962,29 +2606,6 @@ export const HOMELAND_MATRIX_ROWS = [
     ]
   },
   {
-    "name": "Tuckin",
-    "headId": "10207",
-    "element": "Grass",
-    "elementKey": "grass",
-    "elementColor": "#4ade80",
-    "isPrismana": true,
-    "values": [
-      0,
-      3,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      3,
-      3,
-      0,
-      0
-    ]
-  },
-  {
     "name": "Turbo",
     "headId": "10262",
     "element": "Wind",
@@ -2019,6 +2640,52 @@ export const HOMELAND_MATRIX_ROWS = [
       0,
       0,
       3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Wavwal",
+    "headId": "10463",
+    "element": "Ice",
+    "elementKey": "ice",
+    "elementColor": "#67e8f9",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Whirlbite",
+    "headId": "10393",
+    "element": "Water",
+    "elementKey": "water",
+    "elementColor": "#60a5fa",
+    "isPrismana": false,
+    "values": [
+      0,
+      0,
+      3,
+      0,
       0,
       0,
       0,

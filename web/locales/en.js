@@ -20,7 +20,7 @@ const EN_LOCALE = {
 
         // Modal titles
         modal_tier_title: "🏆 Aniimo Homeland Worker Abilities Matrix",
-        modal_tier_subtitle: "Complete Homeland worker ability matrix: all 27 Prismana breeds (Level 4) and 54 ordinary Nova stage species (Level 3/4 highest evolution).",
+        modal_tier_subtitle: "Complete Homeland worker ability matrix: all 36 Prismana breeds (Level 4) and 74 ordinary Nova stage species (Level 3/4 highest evolution).",
         modal_facilities_title: "Facility Recipes",
         modal_facilities_hint: "Every recipe in the game data, grouped by facility. This is a reference table, not tied to your owned facility counts or levels.",
         modal_math_title: "How It Works & Math Model",

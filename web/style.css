@@ -2198,6 +2198,10 @@ details.explain p {
     white-space: nowrap;
 }
 
+.col-worker .ability-times {
+    display: none !important;
+}
+
 .ability-dot.small {
     width: 1.2rem;
     height: 1.2rem;
@@ -4636,6 +4640,12 @@ tr:hover .skip-row,
     letter-spacing: 0.02em;
 }
 
+.matrix-legend-badge.badge-lv2 {
+    background: rgba(14, 116, 144, 0.45);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
 .matrix-legend-badge.badge-lv3 {
     background: rgba(22, 101, 52, 0.55);
     color: #86efac;
@@ -5146,6 +5156,18 @@ tr:hover .skip-row,
     box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.4);
 }
 
+.matrix-val-badge.val-lv2 {
+    background: rgba(14, 116, 144, 0.4);
+    color: #7dd3fc;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.matrix-val-badge.val-lv1 {
+    background: rgba(71, 85, 105, 0.4);
+    color: #cbd5e1;
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.35);
+}
+
 .matrix-empty-dot {
     color: #334155;
     font-size: 1.1rem;
@@ -5537,6 +5559,14 @@ tr:hover .skip-row,
     text-overflow: ellipsis;
 }
 
+.special-card-badges {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.2rem;
+}
+
 .special-rv-badge {
     display: inline-flex;
     align-items: center;
@@ -5549,13 +5579,48 @@ tr:hover .skip-row,
     color: #60a5fa;
     border: 1px solid rgba(59, 130, 246, 0.3);
     width: fit-content;
-    margin-top: 0.2rem;
 }
 
 .special-rv-badge.rv-future {
     background: rgba(249, 115, 22, 0.12);
     color: #fb923c;
     border-color: rgba(249, 115, 22, 0.25);
+}
+
+.special-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    width: fit-content;
+    transition: all 0.2s ease;
+}
+
+.special-status-badge.in-plan {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.special-status-badge.not-used {
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+body.light .special-status-badge.in-plan {
+    background: #ecfdf5;
+    color: #059669;
+    border-color: #a7f3d0;
+}
+
+body.light .special-status-badge.not-used {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #cbd5e1;
 }
 
 .special-recipe-card.locked {

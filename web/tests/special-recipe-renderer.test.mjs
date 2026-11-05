@@ -36,18 +36,20 @@ test('special recipe renderer shows selected-in-plan and selected-but-not-used s
         planSucceeded: true,
     });
     assert.match(result.html, /✓ In Plan/);
-    assert.match(result.html, /\(Not selected\)/);
+    assert.match(result.html, /Not in Plan/);
     assert.doesNotMatch(result.html, /locked/);
 });
 
 test('special recipe renderer localizes unlock and usage badges', () => {
     const result = buildSpecialRecipeViewModel({
         ...options,
-        selectedNames: new Set(['rare_dish']),
+        selectedNames: new Set(['rare_dish', 'common_dish']),
         currentRv: 20,
         selectedPlanNames: ['rare_dish'],
+        planSucceeded: true,
         isVietnamese: true,
     });
     assert.match(result.html, /Mở khóa tại RV 12/);
     assert.match(result.html, /✓ Đã dùng/);
+    assert.match(result.html, /Không dùng/);
 });

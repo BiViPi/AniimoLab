@@ -20,7 +20,7 @@ export function renderAniimoSummaryMemberRow(member, options) {
     const badge = options.renderBadge(
         member.ability,
         member.level,
-        member.count,
+        1,
         `${member.worker || member.name} · ${member.desc || ''}`,
         false,
         member.specific || ''
@@ -80,6 +80,10 @@ export function renderAniimoAbilityStrip(options) {
             const tip = `${member.count > 1 ? `${member.count}× ` : ''}${member.name || member.worker} · ${member.desc || ''}`;
             return options.renderBadge(member.ability, member.level, member.count, tip, false, member.specific || '');
         });
+        if (ability.name === 'Water' && badges.length === 0 && options.members.some(member => member.specific === 'Glameep')) {
+            badges.push(options.renderBadge('Water', '·', 1,
+                options.isVi ? 'Glameep kiêm nhiệm tưới nước (Thủy Lv.2)' : 'Glameep handles watering (Water Lv.2)', false, 'Glameep'));
+        }
         if (ability.name === 'Hauling' && badges.length === 0) {
             badges.push(options.renderBadge('Hauling', '·', 1,
                 options.isVi ? 'Rookey kiêm nhiệm đưa nông sản vào kho' : 'Rookey handles warehouse hauling', false, 'Rookey'));
