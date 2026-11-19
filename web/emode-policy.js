@@ -578,9 +578,32 @@ export function allocateDynamicEmode(basePlan, homeLevel, maxWatts, options = {}
     // - RV 14-17: Cơ sở chế biến trước -> dư tải mới mở cho Mine & Well thường (sau khi trừ quota).
     // - RV 18-20: Cơ sở chế biến -> Mine & Well thường -> Dư tải mới mở cho Woodworking Bench & Chimney Kiln (tối đa 2).
     // =========================================================================
+    const hasCoinsPriority = (basePlan?.priorities || []).some(p => p.target === 'coins');
+    const baseBusyByFacility = {};
+    for (const step of basePlan?.coin_items || []) {
+        if (step.status !== 'producing') continue;
+        const baseName = normFac(step.facility);
+        if ((baseName === 'Mine' || baseName === 'Well') && (step.is_specialist || (step.facility || '').includes('(Prismana)'))) {
+            continue;
+        }
+        const busy = typeof step.busy_units === 'number' ? step.busy_units : (step.facility_count || 0);
+        baseBusyByFacility[baseName] = (baseBusyByFacility[baseName] || 0) + busy;
+    }
+
     const candidates = [];
     for (const [fac, tiers] of Object.entries(effectiveFacilities)) {
         if (!isFacilityEligibleForEmode(fac, homeLevel)) continue;
+        if (hasCoinsPriority) {
+            const facOwned = ownedCounts[fac] || 0;
+            const facQuota = fac === 'Mine' ? (quotas.earth_4p_mines || 0) : fac === 'Well' ? (quotas.water_4f_wells || 0) : 0;
+            const facAvailable = Math.max(0, facOwned - facQuota);
+            const facBusy = baseBusyByFacility[fac] || 0;
+            const isExtractorFac = fac === 'Mine' || fac === 'Well';
+            if (isExtractorFac && facAvailable > 0 && facBusy >= facAvailable) continue;
+            if (!isExtractorFac && fac !== 'Woodworking Bench' && fac !== 'Chimney Kiln' && facOwned > 0 && facBusy >= 0.45 * facOwned) {
+                continue;
+            }
+        }
 
         let quotaDeduction = 0;
         if (fac === 'Mine' && quotas.earth_4p_mines) quotaDeduction = quotas.earth_4p_mines;

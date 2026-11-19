@@ -1,4 +1,4 @@
-import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v1';
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v4';
 
 export function createPlanSolveController({
     document,
@@ -157,6 +157,7 @@ export function createPlanSolveController({
                 integrateSeasonPlan,
                 normalizePlanFacilityCounts,
                 actualEmodeCounts,
+                setLastEmodeCounts,
             });
 
             if (solveResult.cancelled) return;

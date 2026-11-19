@@ -1,6 +1,6 @@
 // Coordinates the existing E-mode solve stages while keeping worker, allocator,
 // cancellation, timing, and UI progress behavior supplied by the page.
-import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v1';
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v4';
 
 export async function solvePlanWithEmode({
     input,
@@ -78,32 +78,81 @@ export async function solvePlanWithEmode({
         return { plan: basePlan, emodeCounts: {}, input };
     }
 
+    const checkFloorViolation = (candidatePlan) => {
+        if (!candidatePlan?.success || !basePlan?.priorities || !candidatePlan.priorities) return null;
+        for (const basePriority of basePlan.priorities) {
+            const emodePriority = candidatePlan.priorities.find(priority => priority.target === basePriority.target);
+            const baseRate = basePriority.per_second || 0;
+            const emodeRate = emodePriority ? (emodePriority.per_second || 0) : 0;
+            const tolerance = 1e-4 * Math.max(1, Math.abs(baseRate));
+            if (emodeRate + tolerance < baseRate) {
+                return { target: basePriority.target, baseRate, emodeRate, tolerance };
+            }
+        }
+        return null;
+    };
+
     const t0Final = now();
     input.emode_facilities = Object.keys(allocatedCounts);
     input.emode_facility_counts = allocatedCounts;
     input.emode_tier_counts = allocatedCounts._tier_counts || [];
     input.power_grid_rate = chosenRate;
 
+    let finalCounts = allocatedCounts;
     const emodeJson = await solve('find_plan', JSON.stringify({ ...input, aniimo: bestSetup }));
     if (!isCurrent()) return { cancelled: true };
 
-    const emodePlan = JSON.parse(emodeJson);
-    const tFinal = now() - t0Final;
-    const total = now() - t0Total;
-    const emodeViable = emodePlan && emodePlan.success;
-    let violatesFloor = false;
-    if (emodeViable && basePlan && basePlan.priorities && emodePlan.priorities) {
-        for (const basePriority of basePlan.priorities) {
-            const emodePriority = emodePlan.priorities.find(priority => priority.target === basePriority.target);
-            const baseRate = basePriority.per_second || 0;
-            const emodeRate = emodePriority ? (emodePriority.per_second || 0) : 0;
-            const tolerance = 1e-4 * Math.max(1, Math.abs(baseRate));
-            if (emodeRate + tolerance < baseRate) {
-                violatesFloor = true;
-                warn(`[E-mode Invariant] Priority ${basePriority.target} dropped from ${baseRate} to ${emodeRate} (tolerance ${tolerance}); rolling back to baseline.`);
-                break;
+    let emodePlan = JSON.parse(emodeJson);
+    let emodeViable = Boolean(emodePlan && emodePlan.success);
+    let floorViolation = emodeViable ? checkFloorViolation(emodePlan) : null;
+
+    if (floorViolation) {
+        const baseBusy = {};
+        for (const step of basePlan?.coin_items || []) {
+            if (step.status !== 'producing') continue;
+            const facName = (step.facility || '').replace(/ \((Manual|Electric|Prismana)\)$/, '').trim();
+            const busy = typeof step.busy_units === 'number' ? step.busy_units : (step.facility_count || 0);
+            baseBusy[facName] = (baseBusy[facName] || 0) + busy;
+        }
+        const safeCounts = {};
+        for (const [fac, count] of Object.entries(allocatedCounts)) {
+            if (baseFixedElectric[fac] > 0) {
+                safeCounts[fac] = count;
+                continue;
+            }
+            if (fac === 'Mine' || fac === 'Well') continue;
+            const owned = (input.facilities?.[fac] || []).reduce((sum, t) => sum + (t.count || 0), 0);
+            if (owned > 0 && (baseBusy[fac] || 0) > 0.25 * owned) continue;
+            safeCounts[fac] = count;
+        }
+        const safeKeys = Object.keys(safeCounts);
+        if (safeKeys.length > 0 && safeKeys.length < Object.keys(allocatedCounts).length) {
+            warn(`[E-mode Invariant] Priority ${floorViolation.target} dropped (${floorViolation.baseRate} -> ${floorViolation.emodeRate}); retrying with low-utilization E-mode subset.`);
+            input.emode_facilities = safeKeys;
+            input.emode_facility_counts = safeCounts;
+            input.emode_tier_counts = (allocatedCounts._tier_counts || []).filter(t => safeCounts[t.facility] > 0);
+            input.required_emode_tiers = (input.required_emode_tiers || []).filter(t => safeCounts[t.facility] > 0);
+            const retryJson = await solve('find_plan', JSON.stringify({ ...input, aniimo: bestSetup }));
+            if (!isCurrent()) return { cancelled: true };
+            const retryPlan = JSON.parse(retryJson);
+            const retryViable = Boolean(retryPlan && retryPlan.success);
+            const retryViolation = retryViable ? checkFloorViolation(retryPlan) : null;
+            if (retryViable && !retryViolation) {
+                emodePlan = retryPlan;
+                emodeViable = true;
+                floorViolation = null;
+                finalCounts = safeCounts;
+            } else {
+                floorViolation = retryViolation || floorViolation;
             }
         }
+    }
+
+    const tFinal = now() - t0Final;
+    const total = now() - t0Total;
+    const violatesFloor = Boolean(floorViolation);
+    if (violatesFloor) {
+        warn(`[E-mode Invariant] Priority ${floorViolation.target} dropped from ${floorViolation.baseRate} to ${floorViolation.emodeRate} (tolerance ${floorViolation.tolerance}); rolling back to baseline.`);
     }
 
     const benchmarkBreakdown = {
@@ -116,10 +165,10 @@ export async function solvePlanWithEmode({
         emodePlan.solver_source = 'smart_two_stage + exact_fixed_allocation';
         emodePlan.allocation_method = 'heuristic_two_stage';
         emodePlan.guard_eligibility = 'unverified';
-        emodePlan.allocation_diagnostics = allocatedCounts._diagnostics || [];
+        emodePlan.allocation_diagnostics = (allocatedCounts._diagnostics || []).filter(d => finalCounts[d.facility] > 0);
         emodePlan.benchmark_breakdown = benchmarkBreakdown;
         analyzePipelinePlan(emodePlan, { homeLevel: currentRv, powerGridRate: chosenRate });
-        return { plan: emodePlan, emodeCounts: allocatedCounts, input };
+        return { plan: emodePlan, emodeCounts: finalCounts, input };
     }
 
     const fallbackReason = !emodeViable

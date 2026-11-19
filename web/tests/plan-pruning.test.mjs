@@ -72,6 +72,46 @@ test('plan pruning accepts a pass only when coins, priorities, and user selectio
     assert.deepEqual(input.exclude, ['aromathyst', 'quick_aromathyst']);
 });
 
+test('plan pruning preserves emode fields on prunedInput', async () => {
+    const input = {
+        exclude: [],
+        emode_facilities: ['Jukebox Dryer'],
+        emode_facility_counts: { 'Jukebox Dryer': 2 },
+        emode_tier_counts: [{ facility: 'Jukebox Dryer', count: 2 }],
+        power_grid_rate: 1.2,
+        required_emode_tiers: [{ facility: 'Chimney Kiln', level: 4, count: 1 }],
+    };
+    const basePlan = {
+        success: true,
+        rate_per_second: 100,
+        income_streams: [
+            { item_name: 'aromathyst', rate_per_second: 1 },
+            { item_name: 'special_dish', rate_per_second: 20 },
+        ],
+    };
+    let solvedPayload;
+    await runPlanPruning({
+        plan: basePlan,
+        input,
+        bestSetup: 'best',
+        solve: async (_type, payload) => {
+            solvedPayload = JSON.parse(payload);
+            return JSON.stringify({
+                success: true,
+                rate_per_second: 100,
+                income_streams: [{ item_name: 'special_dish', rate_per_second: 20 }],
+            });
+        },
+        isCurrent: () => true,
+    });
+
+    assert.deepEqual(solvedPayload.emode_facilities, ['Jukebox Dryer']);
+    assert.deepEqual(solvedPayload.emode_facility_counts, { 'Jukebox Dryer': 2 });
+    assert.deepEqual(solvedPayload.emode_tier_counts, [{ facility: 'Jukebox Dryer', count: 2 }]);
+    assert.equal(solvedPayload.power_grid_rate, 1.2);
+    assert.deepEqual(solvedPayload.required_emode_tiers, [{ facility: 'Chimney Kiln', level: 4, count: 1 }]);
+});
+
 test('plan pruning rejects a solve that drops priority output and keeps prior plan/input', async () => {
     const input = { exclude: [] };
     const basePlan = {

@@ -36,11 +36,17 @@ function makeDeps(overrides = {}) {
 
 test('E-mode run passes solver dependencies, prunes then integrates and normalizes before final count', async () => {
     const { deps, calls } = makeDeps();
+    let recordedCounts;
+    deps.setLastEmodeCounts = counts => { recordedCounts = counts; };
     const result = await executePlanSolve(deps);
     assert.equal(result.cancelled, undefined);
     assert.deepEqual(result.emodeCounts, { 'Simmering Pot': 2 });
+    assert.deepEqual(recordedCounts, { 'Simmering Pot': 1 });
     assert.equal(result.plan.seasonal, true);
     assert.deepEqual(calls.map(call => call[0]), ['emode', 'prune', 'season', 'normalize', 'actual-counts']);
+    const pruneCall = calls.find(call => call[0] === 'prune');
+    assert.deepEqual(pruneCall[1].input.emode_facilities, ['Simmering Pot']);
+    assert.deepEqual(pruneCall[1].input.emode_facility_counts, { 'Simmering Pot': 1 });
 });
 
 test('non-E-mode run clears E-mode input and solves once with the selected Aniimo setup', async () => {

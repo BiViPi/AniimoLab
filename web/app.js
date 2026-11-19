@@ -10,7 +10,7 @@ import {
     CROP_HARVEST_ABILITY, getCropHarvestAbility,
 } from './facility-config.js?v=aniimolab_v53';
 import { renderAniimoWorkerCard, renderAniimoTasksCluster, renderRosterWorkerBadge, getWorkerForLevel, getFacilitySpecificWorker, ABILITY_THEMES } from './aniimo-data.js?v=aniimolab_v54';
-import { renderFacilityIcon, renderItemIcon, renderHomelandSvgFacility, getFacilityIconUrl, HOMELAND_ASSET_MANIFEST } from './asset-map.js?v=aniimolab_v53';
+import { renderFacilityIcon, renderItemIcon, renderHomelandSvgFacility, getFacilityIconUrl, HOMELAND_ASSET_MANIFEST } from './asset-map.js?v=aniimolab_v54';
 import {
     EMODE_PRIORITY,
     actualEmodeCounts as countActualEmodeUnits,
@@ -27,7 +27,7 @@ import {
 } from './emode-policy.js?v=aniimolab_v64';
 import { createEmodeSettingsController, createPowerGaugeController, createWorksheetModeController, worksheetFixedPlanLines, worksheetOverridesFromLines as buildWorksheetOverridesFromLines } from './emode-controller.js?v=aniimolab_v68';
 import { createSolverClient } from './solver-client.js?v=aniimolab_v59';
-import { executePlanSolve } from './plan-solve-runner.js?v=aniimolab_v1';
+import { executePlanSolve } from './plan-solve-runner.js?v=aniimolab_v2';
 import { createFastResolveController } from './fast-resolve-controller.js?v=aniimolab_v1';
 import { createTimeToGoalController } from './time-to-goal-controller.js?v=aniimolab_v1';
 import { buildImprovementRankingMarkup } from './improvement-ranking-renderer.js?v=aniimolab_v1';
@@ -41,16 +41,16 @@ import { ANIIMO_RESIDENT_FACILITIES as RESIDENT_FACILITIES } from './aniimo-resi
 import { createAniimoSetupUIController } from './aniimo-setup-ui.js?v=aniimolab_v1';
 import { createStrategyUIController } from './strategy-ui-controller.js?v=aniimolab_v1';
 import { createSeasonPlotsAdvisoryController } from './season-plots-advisory.js?v=aniimolab_v1';
-import { createPlanSolveController } from './plan-solve-controller.js?v=aniimolab_v1';
+import { createPlanSolveController } from './plan-solve-controller.js?v=aniimolab_v2';
 import { createPlanDisplayController } from './plan-display-controller.js?v=aniimolab_v1';
 import { createGoalDisplayController } from './goal-display-controller.js?v=aniimolab_v1';
 import { madeBy as calculateMadeBy, timeToMake as calculateTimeToMake } from './goal-production.js?v=aniimolab_v1';
 import { createRateDisplayController } from './rate-display-controller.js?v=aniimolab_v1';
 import { buildGoalAlsoViewModel } from './goal-also-renderer.js?v=aniimolab_v1';
 import { createAniimoSetupController } from './plan-controller.js?v=aniimolab_v53';
-import { runPlanPruning } from './plan-pruning.js?v=aniimolab_v2';
+import { runPlanPruning } from './plan-pruning.js?v=aniimolab_v3';
 import { solvePlanWithEmode } from './emode-solve-pipeline.js?v=aniimolab_v1';
-import { normalizePlanFacilityCounts as normalizePlanFacilityCountsModule } from './plan-normalization.js?v=aniimolab_v5';
+import { normalizePlanFacilityCounts as normalizePlanFacilityCountsModule } from './plan-normalization.js?v=aniimolab_v7';
 import { buildStrategyPlanInput as buildStrategyPlanInputModule } from './plan-strategy.js?v=aniimolab_v1';
 import { createPlanInputBuilder } from './plan-input.js?v=aniimolab_v1';
 import {
@@ -67,7 +67,7 @@ import { renderGoalTargetOptions } from './goal-details-renderer.js?v=aniimolab_
 import { createProductionSummaryViewController } from './production-summary-view.js?v=aniimolab_v2';
 import { createEnvironmentRenderer } from './environment-renderer.js?v=aniimolab_v1';
 import { buildLevelUpViewModel } from './level-up-renderer.js?v=aniimolab_v2';
-import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v3';
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v4';
 import { buildSimpleSummaryViewModel } from './simple-summary-renderer.js?v=aniimolab_v1';
 import { createProgressController, trialCountToPercent, searchNote } from './progress-controller.js?v=aniimolab_v1';
 import { buildSolverResultViewModel } from './solver-result-renderer.js?v=aniimolab_v1';
@@ -2162,13 +2162,14 @@ function integrateSeasonPlan(plan) {
  * tách thành từng hàng riêng biệt với số lượng luôn là 1.
  * Nhờ đó người dùng có thể tùy chỉnh thủ công chế độ (Điện / Aniimo / Thường) cho từng máy một cách độc lập.
  */
-export function normalizePlanFacilityCounts(plan) {
+export function normalizePlanFacilityCounts(plan, options = {}) {
+    const counts = options.emodeCounts || lastEmodeCounts;
     return normalizePlanFacilityCountsModule(plan, {
         selectedHomeLevel,
         facilityOverrides,
         facilities: FACILITIES,
         categoryByName: FACILITY_CATEGORY_BY_NAME,
-        lastEmodeCounts,
+        lastEmodeCounts: counts,
         createWorksheetModeQuotaTracker,
         getOwnedFacilityCounts,
         getRecipeMap: () => (window.ALL_RECIPES_MAP || null),

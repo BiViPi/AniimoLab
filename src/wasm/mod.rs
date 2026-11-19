@@ -868,6 +868,7 @@ pub const SPECIAL_RECIPE_NAMES: &[&str] = &[
     "strawberry_candy",
     "flowers_in_a_bottle",
     "lotion",
+    "orange_flower_rice_drink",
 ];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

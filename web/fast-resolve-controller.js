@@ -1,4 +1,4 @@
-import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v1';
+import { analyzePipelinePlan } from './pipeline-analyzer.js?v=aniimolab_v4';
 
 export function createFastResolveController(deps) {
     async function runFastReSolve(fixedLayout = false) {

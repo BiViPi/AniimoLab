@@ -54,3 +54,42 @@ test('normalization leaves non-plan values and null plans unchanged', () => {
     assert.equal(normalizePlanFacilityCounts(null, dependencies()), null);
     assert.equal(normalizePlanFacilityCounts(untouched, dependencies()), untouched);
 });
+
+test('normalization preserves prismana Lv.4 speed when step.aniimo.level >= 4 and keeps manual fallback without aniimo', () => {
+    const recipeMap = new Map([
+        ['laminated_beams', { name: 'laminated_beams', facility: 'Woodworking Bench', workload: 41, aniimo: ['Artisanship', 2], yield_amount: 1 }],
+        ['rough_lumber', { name: 'rough_lumber', facility: 'Woodworking Bench', workload: 34, aniimo: ['Artisanship', 2], yield_amount: 1 }],
+    ]);
+    const plan = {
+        coin_items: [
+            {
+                facility: 'Woodworking Bench',
+                item_name: 'laminated_beams',
+                status: 'producing',
+                facility_count: 1,
+                yield_amount: 1,
+                aniimo: { level: 4, personality_bonus: true },
+            },
+            {
+                facility: 'Woodworking Bench',
+                item_name: 'rough_lumber',
+                status: 'producing',
+                facility_count: 1,
+                yield_amount: 1,
+            },
+        ],
+        income_streams: [],
+    };
+
+    const result = normalizePlanFacilityCounts(plan, dependencies({
+        getRecipeMap: () => recipeMap,
+        getPowerGridRate: () => 1.2,
+    }));
+
+    assert.equal(result.coin_items[0].mode, 'prismana');
+    assert.equal(result.coin_items[0].is_specialist, true);
+    assert.equal(result.coin_items[0].cycle_time, 8.5);
+    assert.equal(result.coin_items[1].mode, 'manual');
+    assert.equal(result.coin_items[1].is_manual, true);
+    assert.equal(result.coin_items[1].cycle_time, 9.4);
+});

@@ -112,3 +112,44 @@ test('stale plan run stops after baseline solve and skips allocation', async () 
     assert.equal(result.cancelled, true);
     assert.equal(allocated, false);
 });
+
+test('E-mode floor violation retries with low-utilization subset before falling back', async () => {
+    const input = {
+        facility_overrides: [],
+        facilities: {
+            'Jukebox Dryer': [{ count: 2, level: 8 }],
+            'Blazing Stove': [{ count: 2, level: 6 }],
+        },
+        specialist_quotas: {},
+        production_aniimo_cap: 45,
+    };
+    const calls = [];
+    const result = await solvePlanWithEmode({
+        ...dependencies({ currentRv: 22 }),
+        input,
+        solve: async (_type, json) => {
+            const payload = JSON.parse(json);
+            calls.push(payload.emode_facility_counts);
+            if (calls.length === 1) {
+                return JSON.stringify({
+                    success: true,
+                    coin_items: [
+                        { facility: 'Jukebox Dryer', facility_count: 2, busy_units: 1.15, status: 'producing' },
+                        { facility: 'Blazing Stove', facility_count: 2, busy_units: 0.35, status: 'producing' },
+                    ],
+                    priorities: [{ target: 'coins', per_second: 231 }],
+                });
+            }
+            if (calls.length === 2) {
+                return JSON.stringify({ success: true, priorities: [{ target: 'coins', per_second: 220 }] });
+            }
+            return JSON.stringify({ success: true, priorities: [{ target: 'coins', per_second: 231 }] });
+        },
+        allocate: () => ({ 'Jukebox Dryer': 2, 'Blazing Stove': 2 }),
+    });
+
+    assert.equal(calls.length, 3);
+    assert.deepEqual(calls[2], { 'Blazing Stove': 2 });
+    assert.equal(result.plan.solver_source, 'smart_two_stage + exact_fixed_allocation');
+    assert.deepEqual(result.emodeCounts, { 'Blazing Stove': 2 });
+});

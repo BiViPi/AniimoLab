@@ -90,7 +90,15 @@ export async function runPlanPruning({
         if (uniqueToPrune.length === 0) break;
 
         const newExclusions = [...new Set([...(input.exclude || []), ...uniqueToPrune])];
-        const prunedInput = { ...input, exclude: newExclusions };
+        const prunedInput = {
+            ...input,
+            exclude: newExclusions,
+            emode_facilities: input.emode_facilities || [],
+            emode_facility_counts: input.emode_facility_counts || {},
+            emode_tier_counts: input.emode_tier_counts || [],
+            power_grid_rate: input.power_grid_rate ?? 1.0,
+            required_emode_tiers: input.required_emode_tiers || [],
+        };
         const prunedJson = await solve('find_plan', JSON.stringify({ ...prunedInput, aniimo: bestSetup }));
         if (!isCurrent()) return { plan: currentPlan, input, cancelled: true };
 

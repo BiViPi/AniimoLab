@@ -374,6 +374,7 @@ export const SPECIAL_RECIPES = [
     { name: 'strawberry_candy', facility: 'Blazing Stove', unlockRV: 16 },
     { name: 'flowers_in_a_bottle', facility: 'Crafting Table', unlockRV: 18 },
     { name: 'lotion', facility: 'Phonolfactory Table', unlockRV: 19 },
+    { name: 'orange_flower_rice_drink', facility: 'Blazing Stove', unlockRV: 22 },
 ];
 
 // The Harvest Moon Festival, from RV 10: season crops' seeds cost Moonray Wheat, which season

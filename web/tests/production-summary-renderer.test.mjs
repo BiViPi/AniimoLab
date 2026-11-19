@@ -147,3 +147,48 @@ test('profit breakdown renders discrete 10h pipeline values when pipeline_analys
     assert.match(result.html, /⚡ ~16 \(10h\)/);
     assert.match(result.html, /⚡ ~213000 \(10h\)/);
 });
+
+test('profit breakdown matches base income stream names to quick_ entries in sold_map and sold_breakdown', () => {
+    const renderOpts = {
+        isVietnamese: false,
+        target: null,
+        formatNumber: String,
+        perHour: () => '25',
+        prettyItem: name => name,
+        getFacilityDisplayName: name => name,
+        renderItemIcon: () => '',
+        renderFacilityIcon: () => '',
+        getTableHeading: (_key, fallback) => fallback,
+    };
+
+    const scalesQuickEntry = {
+        item_name: 'quick_scales',
+        hourly_units: 24,
+        net_revenue: 480000,
+        hourly_rate: 48000,
+    };
+
+    const planQuickOnly = {
+        income_streams: [{ item_name: 'scales', units_per_second: 25 / 3600, rate_per_second: 50000 / 3600, facility: 'Fishery' }],
+        pipeline_analysis: {
+            effective_10h: {
+                sold_map: { quick_scales: scalesQuickEntry },
+            },
+        },
+    };
+    const resQuickOnly = buildProfitBreakdownViewModel(planQuickOnly, renderOpts);
+    assert.match(resQuickOnly.html, /⚡ ~24 \(10h\)/);
+    assert.match(resQuickOnly.html, /⚡ ~48000 \(10h\)/);
+
+    const planWithBothKeys = {
+        income_streams: [{ item_name: 'scales', units_per_second: 25 / 3600, rate_per_second: 50000 / 3600, facility: 'Fishery' }],
+        pipeline_analysis: {
+            effective_10h: {
+                sold_map: { quick_scales: scalesQuickEntry, scales: scalesQuickEntry },
+            },
+        },
+    };
+    const resBothKeys = buildProfitBreakdownViewModel(planWithBothKeys, renderOpts);
+    assert.match(resBothKeys.html, /⚡ ~24 \(10h\)/);
+    assert.match(resBothKeys.html, /⚡ ~48000 \(10h\)/);
+});

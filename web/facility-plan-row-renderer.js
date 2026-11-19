@@ -29,6 +29,7 @@ export function buildFacilityPlanRows(options) {
                 else if (override.manual_count > 0) mode = 'manual';
                 else mode = 'manual';
             } else if (options.emodeAvailable && step.is_emode !== false && supportsEmode && (options.lastEmodeCounts[facility] || 0) > 0 && !isMine && !isWell) mode = 'electric';
+            else if (step.aniimo && step.aniimo.level >= 4) mode = 'prismana';
             else mode = 'manual';
         }
         step.mode = mode;

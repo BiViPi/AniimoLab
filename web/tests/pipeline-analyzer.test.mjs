@@ -136,3 +136,183 @@ test('simulateDiscreteHorizon and analyzePipelinePlan correctly models 10h and 2
     assert.ok(pa.facility_metrics['Blazing Stove']);
     assert.ok(pa.facility_metrics['Simmering Pot']);
 });
+
+test('merges duplicate itemKey steps for split Jukebox Dryer and multi-mode Electric + Prismana Mine', () => {
+    const recipeMap = new Map([
+        ['agave', { name: 'agave', raw_materials: [], yield_amount: 10, production_time: 1800, cost: 0 }],
+        ['agave_fiber', { name: 'agave_fiber', raw_materials: ['agave'], required_amount: [5], yield_amount: 1, production_time: 180, sell_value: 200 }],
+        ['silver_ore', { name: 'silver_ore', raw_materials: [], yield_amount: 6, production_time: 1500, cost: 0 }],
+        ['silver_ingot', { name: 'silver_ingot', raw_materials: ['silver_ore'], required_amount: [10], yield_amount: 1, production_time: 90, sell_value: 500 }],
+    ]);
+
+    const plan = {
+        success: true,
+        rate_per_second: 10,
+        coin_items: [
+            { item_name: 'agave', facility: 'Farmland', facility_count: 2, cycle_time: 1800, status: 'Producing', is_grower: true },
+            { item_name: 'agave_fiber', facility: 'Jukebox Dryer (Prismana)', facility_count: 1, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+            { item_name: 'agave_fiber', facility: 'Jukebox Dryer (Prismana)', facility_count: 1, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+            { item_name: 'silver_ore', facility: 'Mine (Electric)', facility_count: 1, cycle_time: 1500, status: 'Producing' },
+            { item_name: 'silver_ore', facility: 'Mine (Prismana)', facility_count: 1, cycle_time: 1125, status: 'Producing' },
+            { item_name: 'silver_ingot', facility: 'Chimney Kiln', facility_count: 1, cycle_time: 90, status: 'Producing', reason: 'Sells directly' },
+        ],
+        income_streams: [
+            { item_name: 'agave_fiber', sell_value: 200 },
+            { item_name: 'silver_ingot', sell_value: 500 },
+        ],
+    };
+
+    const dag = buildProductionDag(plan, recipeMap);
+    const fiberNode = dag.nodes.get('agave_fiber');
+    assert.equal(fiberNode.sources.length, 2);
+    assert.equal(fiberNode.facility_count, 2);
+    assert.equal(fiberNode.cycle_time, 180);
+
+    const oreNode = dag.nodes.get('silver_ore');
+    assert.equal(oreNode.sources.length, 2);
+    assert.equal(oreNode.facility_count, 2);
+    assert.ok(Math.abs(oreNode.cycle_time - (9000 / 7)) < 1e-6);
+
+    computePipelineLeadTimes(dag);
+    // Prismana yields 6 at 1125s (< 10), Electric yields 6 at 1500s -> 12 >= 10 at 1500s
+    assert.equal(oreNode.completion_time, 1125);
+    assert.equal(dag.nodes.get('silver_ingot').lead_time, 1500);
+
+    const sim10h = simulateDiscreteHorizon(dag, plan, 10);
+    // Agave produces 20*2*10 = 400 units -> 80 batches of agave_fiber (both dryers combined can process 2*floor(34200/180)=380)
+    assert.equal(sim10h.sold_map.agave_fiber.units_sold, 80);
+    // Electric (24*6=144) + Prismana (32*6=192) = 336 silver_ore -> 33 batches of silver_ingot
+    assert.equal(sim10h.sold_map.silver_ingot.units_sold, 33);
+
+    const analyzed = analyzePipelinePlan(plan, { recipeMap });
+    assert.ok(analyzed.pipeline_analysis.facility_metrics['Mine (Electric)']);
+    assert.ok(analyzed.pipeline_analysis.facility_metrics['Mine (Prismana)']);
+});
+
+test('caps processors by solver busy_units and shares tight upstream inputs proportionally without starving sibling lines', () => {
+    const recipeMap = new Map([
+        ['orange_flower', { name: 'orange_flower', raw_materials: [], yield_amount: 10, production_time: 1800, cost: 0 }],
+        ['orange_flower_incense', { name: 'orange_flower_incense', raw_materials: ['orange_flower'], required_amount: [1], yield_amount: 1, production_time: 180, sell_value: 100 }],
+        ['lotion', { name: 'lotion', raw_materials: ['orange_flower'], required_amount: [1], yield_amount: 1, production_time: 180, sell_value: 200 }],
+        ['aromathyst', { name: 'aromathyst', raw_materials: ['orange_flower'], required_amount: [1], yield_amount: 1, production_time: 180, sell_value: 300 }],
+    ]);
+
+    // Case 1: busy_units prevents incense from overshooting machine capacity and starving lotion/aromathyst
+    const balancedPlan = {
+        success: true,
+        coin_items: [
+            { item_name: 'orange_flower', facility: 'Farmland', facility_count: 1, cycle_time: 1800, status: 'Producing', is_grower: true },
+            { item_name: 'orange_flower_incense', facility: 'Simmering Pot', facility_count: 1, busy_units: 0.2, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+            { item_name: 'lotion', facility: 'Simmering Pot', facility_count: 1, busy_units: 0.4, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+            { item_name: 'aromathyst', facility: 'Simmering Pot', facility_count: 1, busy_units: 0.4, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+        ],
+        income_streams: [
+            { item_name: 'orange_flower_incense', sell_value: 100 },
+            { item_name: 'lotion', sell_value: 200 },
+            { item_name: 'aromathyst', sell_value: 300 },
+        ],
+    };
+
+    const dagBalanced = buildProductionDag(balancedPlan, recipeMap);
+    computePipelineLeadTimes(dagBalanced);
+    const resBalanced = simulateDiscreteHorizon(dagBalanced, balancedPlan, 10);
+    // effectiveTime = 36000 - 1800 = 34200; incense target = floor(34200 * 0.2 / 180) = 38; lotion/aromathyst = 76 each (total 190 <= 200)
+    assert.equal(resBalanced.sold_map.orange_flower_incense.units_sold, 38);
+    assert.equal(resBalanced.sold_map.lotion.units_sold, 76);
+    assert.equal(resBalanced.sold_map.aromathyst.units_sold, 76);
+
+    // Case 2: when total demand (38 + 95 + 95 = 228) exceeds available 200 units, proportional sharing keeps all three running
+    const tightPlan = {
+        success: true,
+        coin_items: [
+            { item_name: 'orange_flower', facility: 'Farmland', facility_count: 1, cycle_time: 1800, status: 'Producing', is_grower: true },
+            { item_name: 'orange_flower_incense', facility: 'Simmering Pot', facility_count: 1, busy_units: 0.2, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+            { item_name: 'lotion', facility: 'Simmering Pot', facility_count: 1, busy_units: 0.5, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+            { item_name: 'aromathyst', facility: 'Simmering Pot', facility_count: 1, busy_units: 0.5, cycle_time: 180, status: 'Producing', reason: 'Sells directly' },
+        ],
+        income_streams: [
+            { item_name: 'orange_flower_incense', sell_value: 100 },
+            { item_name: 'lotion', sell_value: 200 },
+            { item_name: 'aromathyst', sell_value: 300 },
+        ],
+    };
+
+    const dagTight = buildProductionDag(tightPlan, recipeMap);
+    computePipelineLeadTimes(dagTight);
+    const resTight = simulateDiscreteHorizon(dagTight, tightPlan, 10);
+    assert.equal(resTight.sold_map.orange_flower_incense.units_sold, 33);
+    assert.equal(resTight.sold_map.lotion.units_sold, 83);
+    assert.equal(resTight.sold_map.aromathyst.units_sold, 84);
+});
+
+test('matches quick_ sales items against base income_streams names and populates both sold_map keys', () => {
+    const recipeMap = new Map([
+        ['quick_scales', { name: 'quick_scales', raw_materials: [], yield_amount: 10, production_time: 1800, cost: 0, sell_value: 150 }],
+        ['quick_deep_rock_spring_water', { name: 'quick_deep_rock_spring_water', raw_materials: [], yield_amount: 6, production_time: 900, cost: 0 }],
+        ['quick_aromathyst', { name: 'quick_aromathyst', raw_materials: ['deep_rock_spring_water'], required_amount: [6], yield_amount: 2, production_time: 180, sell_value: 800 }],
+    ]);
+
+    const plan = {
+        success: true,
+        coin_items: [
+            { item_name: 'quick_scales', facility: 'Fishery', facility_count: 1, cycle_time: 1800, status: 'Producing' },
+            { item_name: 'quick_deep_rock_spring_water', facility: 'Well', facility_count: 1, cycle_time: 900, status: 'Producing' },
+            { item_name: 'quick_aromathyst', facility: 'Simmering Pot', facility_count: 1, cycle_time: 180, status: 'Producing' },
+        ],
+        income_streams: [
+            { item_name: 'scales', facility: 'Fishery', units_per_second: 10 / 1800, rate_per_second: (10 * 150) / 1800 },
+            { item_name: 'aromathyst', facility: 'Simmering Pot', units_per_second: 2 / 900, rate_per_second: (2 * 800) / 900 },
+        ],
+    };
+
+    const analyzed = analyzePipelinePlan(plan, { recipeMap });
+    const s10 = analyzed.pipeline_analysis.effective_10h.sold_map;
+    assert.ok(s10.quick_scales);
+    assert.ok(s10.scales);
+    assert.equal(s10.quick_scales.units_sold, 200);
+    assert.equal(s10.scales, s10.quick_scales);
+
+    assert.ok(s10.quick_aromathyst);
+    assert.ok(s10.aromathyst);
+    assert.ok(s10.quick_aromathyst.units_sold > 0);
+    assert.equal(s10.aromathyst, s10.quick_aromathyst);
+});
+
+test('per-item hourly_rate reflects net profit and does not exceed nominal net profit at matching unit rate', () => {
+    const recipeMap = new Map([
+        ['strawberry', { name: 'strawberry', raw_materials: [], yield_amount: 26, production_time: 1800, cost: 32, sell_value: 61 }],
+        ['rose', { name: 'rose', raw_materials: [], yield_amount: 10, production_time: 1800, cost: 100 }],
+        ['rose_incense', { name: 'rose_incense', raw_materials: ['rose'], required_amount: [1], yield_amount: 1, production_time: 90, sell_value: 100 }],
+    ]);
+
+    const nominalStrawberryRate = (26 * 61 - 32) / 1800; // 1554 / 1800 -> 3108/h net (vs 3172/h gross)
+    const nominalIncenseRate = (10 * 100 - 100) / 1800; // 900 / 1800 -> 1800/h net (vs 2000/h gross)
+
+    const plan = {
+        success: true,
+        rate_per_second: nominalStrawberryRate + nominalIncenseRate,
+        coin_items: [
+            { item_name: 'strawberry', facility: 'Farmland', facility_count: 1, cycle_time: 1800, status: 'Producing', is_grower: true, reason: 'Sells directly' },
+            { item_name: 'rose', facility: 'Farmland', facility_count: 1, cycle_time: 1800, status: 'Producing', is_grower: true },
+            { item_name: 'rose_incense', facility: 'Simmering Pot', facility_count: 1, cycle_time: 90, status: 'Producing', reason: 'Sells directly' },
+        ],
+        income_streams: [
+            { item_name: 'strawberry', facility: 'Farmland', units_per_second: 26 / 1800, rate_per_second: nominalStrawberryRate },
+            { item_name: 'rose_incense', facility: 'Simmering Pot', units_per_second: 10 / 1800, rate_per_second: nominalIncenseRate },
+        ],
+    };
+
+    const analyzed = analyzePipelinePlan(plan, { recipeMap });
+    const s10 = analyzed.pipeline_analysis.effective_10h.sold_map;
+    assert.equal(s10.strawberry.units_sold, 520);
+    assert.equal(s10.strawberry.revenue, 31720);
+    assert.equal(s10.strawberry.net_revenue, 31080);
+    assert.equal(s10.strawberry.hourly_rate, 3108);
+    assert.ok(s10.strawberry.hourly_rate <= Math.round(nominalStrawberryRate * 3600));
+
+    assert.equal(s10.rose_incense.units_sold, 200);
+    assert.equal(s10.rose_incense.revenue, 20000);
+    assert.equal(s10.rose_incense.net_revenue, 18000);
+    assert.equal(s10.rose_incense.hourly_rate, 1800);
+    assert.ok(s10.rose_incense.hourly_rate <= Math.round(nominalIncenseRate * 3600));
+});

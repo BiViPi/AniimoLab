@@ -104,6 +104,33 @@ def extract_from_bundles(bundles_to_extract, out_dir, keywords=None):
     print(f"\n[+] ĐÃ HOÀN TẤT: Xuất tổng cộng {total_saved} ảnh vào: {out_dir}")
     return total_saved
 
+def resolve_manifest_path(game_dir):
+    """Tìm đường dẫn PackageManifest_DefaultPackage_<version>.bytes từ .version hoặc file mới nhất."""
+    manifest_dir = Path(game_dir) / "game" / "Aniimo_Data" / "cvs" / "res" / "uab" / "win" / "DefaultPackage" / "ManifestFiles"
+    version_file = manifest_dir / "PackageManifest_DefaultPackage.version"
+
+    if version_file.is_file():
+        version = version_file.read_text(encoding="utf-8", errors="ignore").strip().lstrip("\ufeff")
+        if re.fullmatch(r"[A-Za-z0-9_.-]+", version):
+            candidate = manifest_dir / f"PackageManifest_DefaultPackage_{version}.bytes"
+            if candidate.is_file():
+                return str(candidate)
+
+    if manifest_dir.is_dir():
+        pattern = re.compile(r"^PackageManifest_DefaultPackage_(\d+)\.bytes$")
+        candidates = []
+        for entry in manifest_dir.iterdir():
+            if not entry.is_file():
+                continue
+            match = pattern.match(entry.name)
+            if match:
+                candidates.append((entry.stat().st_mtime, int(match.group(1)), entry))
+        if candidates:
+            candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+            return str(candidates[0][2])
+
+    return None
+
 def main():
     parser = argparse.ArgumentParser(description="Aniimo Game Asset Extractor")
     parser.add_argument("--game-dir", default=DEFAULT_GAME_DIR, help="Thư mục cài đặt Aniimo")
@@ -114,17 +141,18 @@ def main():
 
     args = parser.parse_args()
 
-    manifest_path = os.path.join(
-        args.game_dir,
-        r"game\Aniimo_Data\cvs\res\uab\win\DefaultPackage\ManifestFiles\PackageManifest_DefaultPackage_3846247.bytes"
-    )
+    manifest_path = resolve_manifest_path(args.game_dir)
     cache_dir = os.path.join(
         args.game_dir,
         r"game\Aniimo_Data\cvs\res\uab\win\DefaultPackage\CacheBundleFiles"
     )
 
-    if not os.path.exists(manifest_path):
-        print(f"[!] Không tìm thấy manifest tại: {manifest_path}")
+    if not manifest_path or not os.path.exists(manifest_path):
+        manifest_dir = os.path.join(
+            args.game_dir,
+            r"game\Aniimo_Data\cvs\res\uab\win\DefaultPackage\ManifestFiles"
+        )
+        print(f"[!] Không tìm thấy manifest tại: {manifest_dir}")
         sys.exit(1)
 
     bundle_map = parse_bundle_map(manifest_path, cache_dir)

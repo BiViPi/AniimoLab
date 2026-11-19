@@ -36,6 +36,8 @@ export function normalizePlanFacilityCounts(plan, deps) {
                     initialMode = 'prismana';
                 } else if (emodeAvailable && step.is_emode !== false && facDef?.supportsEmode && (deps.lastEmodeCounts[baseFac] || 0) > 0) {
                     initialMode = 'electric';
+                } else if (step.aniimo && step.aniimo.level >= 4) {
+                    initialMode = 'prismana';
                 } else if (hasFacilityOverride) {
                     initialMode = 'prismana';
                 } else {

@@ -75,7 +75,10 @@ export function buildProfitBreakdownViewModel(plan, options) {
         const labels = isVi
             ? ['Sản phẩm', 'Cơ sở', 'Bán / giờ', 'Lợi nhuận / giờ', 'Tỷ lệ']
             : ['Product', 'Facility', 'Sold per hour', 'Profit per hour', 'Share'];
-        const paItem = pa10 ? pa10[stream.item_name] : null;
+        const baseName = stream.item_name.replace(/^quick_/, '');
+        const paItem = pa10
+            ? (pa10[stream.item_name] || pa10[baseName] || pa10[`quick_${baseName}`] || null)
+            : null;
 
         const soldCell = paItem
             ? `<div class="profit-dual-cell"><span class="nominal-val">${options.perHour(stream.units_per_second)}</span><span class="pipeline-val" title="${isVi ? 'Sản lượng thực nhận mỗi giờ trong phiên 10h' : 'Actual units per hour in 10h'}">⚡ ~${paItem.hourly_units} (10h)</span></div>`
