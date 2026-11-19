@@ -78,13 +78,15 @@ export async function solvePlanWithEmode({
         return { plan: basePlan, emodeCounts: {}, input };
     }
 
-    const checkFloorViolation = (candidatePlan) => {
+    const checkFloorViolation = (candidatePlan, emodeCountsMap) => {
         if (!candidatePlan?.success || !basePlan?.priorities || !candidatePlan.priorities) return null;
+        const hasExtractorEmode = (emodeCountsMap?.Mine || 0) > 0 || (emodeCountsMap?.Well || 0) > 0;
         for (const basePriority of basePlan.priorities) {
             const emodePriority = candidatePlan.priorities.find(priority => priority.target === basePriority.target);
             const baseRate = basePriority.per_second || 0;
             const emodeRate = emodePriority ? (emodePriority.per_second || 0) : 0;
-            const tolerance = 1e-4 * Math.max(1, Math.abs(baseRate));
+            const relTol = (basePriority.target === 'coins' && hasExtractorEmode) ? 0.02 : 1e-4;
+            const tolerance = relTol * Math.max(1, Math.abs(baseRate));
             if (emodeRate + tolerance < baseRate) {
                 return { target: basePriority.target, baseRate, emodeRate, tolerance };
             }
@@ -104,7 +106,7 @@ export async function solvePlanWithEmode({
 
     let emodePlan = JSON.parse(emodeJson);
     let emodeViable = Boolean(emodePlan && emodePlan.success);
-    let floorViolation = emodeViable ? checkFloorViolation(emodePlan) : null;
+    let floorViolation = emodeViable ? checkFloorViolation(emodePlan, allocatedCounts) : null;
 
     if (floorViolation) {
         const baseBusy = {};
@@ -136,7 +138,7 @@ export async function solvePlanWithEmode({
             if (!isCurrent()) return { cancelled: true };
             const retryPlan = JSON.parse(retryJson);
             const retryViable = Boolean(retryPlan && retryPlan.success);
-            const retryViolation = retryViable ? checkFloorViolation(retryPlan) : null;
+            const retryViolation = retryViable ? checkFloorViolation(retryPlan, safeCounts) : null;
             if (retryViable && !retryViolation) {
                 emodePlan = retryPlan;
                 emodeViable = true;

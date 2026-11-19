@@ -595,11 +595,8 @@ export function allocateDynamicEmode(basePlan, homeLevel, maxWatts, options = {}
         if (!isFacilityEligibleForEmode(fac, homeLevel)) continue;
         if (hasCoinsPriority) {
             const facOwned = ownedCounts[fac] || 0;
-            const facQuota = fac === 'Mine' ? (quotas.earth_4p_mines || 0) : fac === 'Well' ? (quotas.water_4f_wells || 0) : 0;
-            const facAvailable = Math.max(0, facOwned - facQuota);
             const facBusy = baseBusyByFacility[fac] || 0;
             const isExtractorFac = fac === 'Mine' || fac === 'Well';
-            if (isExtractorFac && facAvailable > 0 && facBusy >= facAvailable) continue;
             if (!isExtractorFac && fac !== 'Woodworking Bench' && fac !== 'Chimney Kiln' && facOwned > 0 && facBusy >= 0.45 * facOwned) {
                 continue;
             }

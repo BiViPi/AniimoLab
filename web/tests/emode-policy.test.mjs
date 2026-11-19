@@ -251,11 +251,12 @@ test('dynamic allocator preserves fixed mode overrides and rejects watt overflow
     assert.equal(overCap.validation_error, true);
 });
 
-test('dynamic allocator skips bottlenecked processors and full Mines when coins priority floor applies', () => {
+test('dynamic allocator skips bottlenecked processors while keeping non-quota Mines and Wells in E-mode', () => {
     const facilities = {
         'Jukebox Dryer': [{ count: 2, level: 8 }],
         'Blazing Stove': [{ count: 2, level: 6 }],
         Mine: [{ count: 10, level: 7 }],
+        Well: [{ count: 4, level: 6 }],
         'Chimney Kiln': [{ count: 4, level: 4 }],
     };
     const basePlan = {
@@ -264,21 +265,24 @@ test('dynamic allocator skips bottlenecked processors and full Mines when coins 
             { facility: 'Blazing Stove', facility_count: 2, busy_units: 0.35, status: 'producing' },
             { facility: 'Mine (Prismana)', facility_count: 3, is_specialist: true, status: 'producing' },
             { facility: 'Mine (Manual)', facility_count: 7, status: 'producing' },
+            { facility: 'Well (Prismana)', facility_count: 2, is_specialist: true, status: 'producing' },
+            { facility: 'Well (Manual)', facility_count: 2, status: 'producing' },
         ],
         income_streams: [
             { item_name: 'agave_fiber', facility: 'Jukebox Dryer', rate_per_second: 90 },
             { item_name: 'orange_flower_rice_drink', facility: 'Blazing Stove', rate_per_second: 65 },
         ],
-        priorities: [{ target: 'coins', per_second: 231, facilities: ['Jukebox Dryer', 'Blazing Stove', 'Mine (Manual)'] }],
+        priorities: [{ target: 'coins', per_second: 231, facilities: ['Jukebox Dryer', 'Blazing Stove', 'Mine (Manual)', 'Well (Manual)'] }],
     };
     const allocated = allocateDynamicEmode(basePlan, 22, 3750, {
         facilities,
         overrides: [],
-        specialist_quotas: { earth_4p_mines: 3, water_4f_wells: 4 },
+        specialist_quotas: { earth_4p_mines: 3, water_4f_wells: 2 },
         powerGridRate: 1.2,
     });
     assert.equal(allocated['Jukebox Dryer'], undefined);
-    assert.equal(allocated.Mine, undefined);
+    assert.equal(allocated.Mine, 7);
+    assert.equal(allocated.Well, 2);
     assert.equal(allocated['Blazing Stove'], 2);
     assert.equal(allocated['Chimney Kiln'], 2);
 });
