@@ -311,6 +311,11 @@ pub struct PackingSolution {
 /// splitting one building type's owned count across modes within a single combined ILP) hangs at
 /// moderate scale.
 fn add_cell_conflict_constraints(problem: &mut microlp::Problem, vars: &[(Placement, microlp::Variable)], capacity: u32) {
+    add_lattice_conflicts(problem, vars, capacity, GRID_STEP);
+}
+
+/// `step` must divide footprints and all differences between candidate origins.
+fn add_lattice_conflicts(problem: &mut microlp::Problem, vars: &[(Placement, microlp::Variable)], capacity: u32, step: f64) {
     let (mut min_x, mut max_x, mut min_y, mut max_y) =
         (f64::INFINITY, f64::NEG_INFINITY, f64::INFINITY, f64::NEG_INFINITY);
     for (p, _) in vars {
@@ -323,14 +328,14 @@ fn add_cell_conflict_constraints(problem: &mut microlp::Problem, vars: &[(Placem
     if !min_x.is_finite() {
         return; // no vars
     }
-    let cols = ((max_x - min_x) / GRID_STEP).round() as i64;
-    let rows = ((max_y - min_y) / GRID_STEP).round() as i64;
+    let cols = ((max_x - min_x) / step).round() as i64;
+    let rows = ((max_y - min_y) / step).round() as i64;
     for cx in 0..cols {
-        let cell_x1 = min_x + cx as f64 * GRID_STEP;
-        let cell_x2 = cell_x1 + GRID_STEP;
+        let cell_x1 = min_x + cx as f64 * step;
+        let cell_x2 = cell_x1 + step;
         for cy in 0..rows {
-            let cell_y1 = min_y + cy as f64 * GRID_STEP;
-            let cell_y2 = cell_y1 + GRID_STEP;
+            let cell_y1 = min_y + cy as f64 * step;
+            let cell_y2 = cell_y1 + step;
             let terms: Vec<(microlp::Variable, f64)> = vars
                 .iter()
                 .filter(|(p, _)| {
@@ -684,8 +689,8 @@ thread_local! {
 }
 
 /// A tidy layout to show for exactly `counts` plots around one building: [`nearest_layout`], or
-/// if that search fails, whichever of [`pinwheel_layout`] and [`grid_layout`] puts the plots
-/// nearer the building. All keep every plot on the building's tile grid, inside the rules. Only
+/// the best quick pinwheel/grid fallback by distance and overhang. Both keep the plots on one
+/// translated tile lattice and within the placement rules. Only
 /// for drawing: how many plots a building covers comes from the packing, not from this. `None`
 /// if nothing fits, so the packing's quarter-tile layout is shown instead. Cached per `counts`.
 pub fn tidy_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placement>> {
@@ -701,14 +706,15 @@ pub fn tidy_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placem
 
 /// Whichever of [`pinwheel_layout`] and [`grid_layout`] puts the plots nearer the building.
 fn fallback_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placement>> {
-    let center = building / 2.0;
-    let spread = |layout: &Vec<Placement>| -> f64 {
-        layout.iter().map(|p| (p.x + p.size / 2.0 - center).hypot(p.y + p.size / 2.0 - center)).sum()
+    let coverage = coverage_rect(building);
+    let spread = |layout: &[Placement]| -> f64 {
+        layout.iter().map(|p| distance_to_building(building, p) + OVERHANG_COST * outside_coverage(&p.rect(), &coverage, &coverage)).sum()
     };
-    [pinwheel_layout(building, counts), grid_layout(building, counts)]
+    [(0.0, 0.0), (0.5, 0.5), (0.0, 0.5), (0.5, 0.0)]
         .into_iter()
+        .flat_map(|offset| [pinwheel_layout_at(building, counts, offset), grid_layout_at(building, counts, offset)])
         .flatten()
-        .min_by(|a, b| spread(a).partial_cmp(&spread(b)).unwrap_or(std::cmp::Ordering::Equal))
+        .min_by(|a, b| spread(a).total_cmp(&spread(b)))
 }
 
 /// How much of a plot hanging outside the coverage it sits in counts against an arrangement, per
@@ -718,7 +724,7 @@ fn fallback_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placem
 const OVERHANG_COST: f64 = 0.4;
 
 /// How much a full shared side between two plots is worth, in tiles of distance, in
-/// [`nearest_layout`]: enough to line plots up in rows and columns, not so much that they drift
+/// the paired layout: enough to line plots up in rows and columns, not so much that they drift
 /// away from the building to do it.
 const ALIGN_REWARD: f64 = 1.0;
 
@@ -727,9 +733,8 @@ const ALIGN_REWARD: f64 = 1.0;
 ///
 /// Plots snap to quarter tiles in game, and which alignment they share decides how many reach the
 /// coverage square's edge: a 1x1 building's square lands on tile lines, so a whole-tile grid fits
-/// a column fewer than a half-tile one (25 Farmland against 32). Every alignment is tried and the
-/// nearest one that holds the plots wins, with all types on the same one, so the result still
-/// reads as one grid rather than a staggered mess.
+/// a column fewer than a half-tile one (25 Farmland against 32). The first alignment with a valid exact-count
+/// solution wins. All types share that alignment.
 pub fn nearest_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placement>> {
     // Tidiest alignment first: both axes on whole tiles, then both on halves, then one of each,
     // then the quarters. The first that holds the plots wins, so the common case is one solve and
@@ -781,38 +786,28 @@ fn nearest_layout_at(
                     continue;
                 }
                 let distance = (x + size / 2.0 - center).hypot(y + size / 2.0 - center);
-                let v = problem.add_binary_var(distance);
+                let edges = [building_box.x1, building_box.x2];
+                let flush = (edges.contains(&rect.x1) || edges.contains(&rect.x2))
+                    && (edges.contains(&rect.y1) || edges.contains(&rect.y2));
+                let cost = distance + OVERHANG_COST * outside_coverage(&rect, &coverage, &coverage)
+                    - if flush { 0.12 } else { 0.0 };
+                let v = problem.add_binary_var(cost + vars.len() as f64 * 1e-6);
                 of_type.push((1.0, v));
                 vars.push((Placement { facility: facility.clone(), x, y, size }, v));
             }
         }
         problem.add_constraint(&of_type.iter().map(|&(c, v)| (v, c)).collect::<Vec<_>>(), microlp::ComparisonOp::Eq, *count as f64);
     }
-    // Plots of a size lined up edge to edge, a whole side against a whole side, earn a reward, so
-    // the nearest arrangement also comes out in rows and columns rather than staggered.
-    let reward = ALIGN_REWARD;
-    for (i, (a, va)) in vars.iter().enumerate() {
-        for (b, vb) in &vars[i + 1..] {
-            let side = (a.size - b.size).abs() < EPS
-                && (((a.x - b.x).abs() - a.size).abs() < EPS && (a.y - b.y).abs() < EPS
-                    || ((a.y - b.y).abs() - a.size).abs() < EPS && (a.x - b.x).abs() < EPS);
-            if side {
-                let both = problem.add_var(-reward, (0.0, 1.0));
-                problem.add_constraint(&[(both, 1.0), (*va, -1.0)], microlp::ComparisonOp::Le, 0.0);
-                problem.add_constraint(&[(both, 1.0), (*vb, -1.0)], microlp::ComparisonOp::Le, 0.0);
-            }
-        }
-    }
-    // No two plots may overlap, at the quarter-tile granularity they snap to.
-    add_cell_conflict_constraints(&mut problem, &vars, 1);
-    problem.set_time_limit(std::time::Duration::from_millis(300));
+    // Candidates share a translated unit lattice, so quarter cells repeat each row 16 times.
+    add_lattice_conflicts(&mut problem, &vars, 1, 1.0);
+    problem.set_time_limit(std::time::Duration::from_millis(500));
     let solution = problem.solve().ok()?;
     if !packing_is_sound(&vars, &solution) {
         return None;
     }
     let chosen: Vec<Placement> = vars.iter().filter(|(_, v)| solution[*v] > 0.5).map(|(p, _)| p.clone()).collect();
-    let wanted: u32 = counts.iter().map(|(_, n)| n).sum();
-    (chosen.len() == wanted as usize).then_some((solution.objective(), chosen))
+    counts.iter().all(|(facility, n)| chosen.iter().filter(|p| &p.facility == facility).count() == *n as usize)
+        .then_some((solution.objective(), chosen))
 }
 
 /// Plots flush against the building and each other, nearest first: each plot takes the closest
@@ -820,6 +815,10 @@ fn nearest_layout_at(
 /// corner lines, so the next plot can sit flush beside it (a pinwheel). Largest footprint first.
 /// `None` once plots no longer fit this way.
 pub fn pinwheel_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placement>> {
+    pinwheel_layout_at(building, counts, (0.0, 0.0))
+}
+
+fn pinwheel_layout_at(building: f64, counts: &[(String, u32)], (ox, oy): (f64, f64)) -> Option<Vec<Placement>> {
     let building_box = building_rect(building);
     let coverage = coverage_rect(building);
     let center = building / 2.0;
@@ -836,7 +835,7 @@ pub fn pinwheel_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Pl
         let mut spots: Vec<((f64, f64, f64, f64), Placement)> = Vec::new();
         for x in lo..=hi {
             for y in lo..=hi {
-                let (x, y) = (x as f64, y as f64);
+                let (x, y) = (x as f64 + ox, y as f64 + oy);
                 let rect = Rect::new(x, y, size);
                 if !rect.overlaps(&coverage) || rect.overlaps(&building_box) {
                     continue;
@@ -883,6 +882,10 @@ pub fn pinwheel_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Pl
 /// and the nearest cells are used. Largest footprint first; a smaller type fills cells its grid
 /// has that the bigger plots don't cover. `None` if no grid fits them all.
 pub fn grid_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placement>> {
+    grid_layout_at(building, counts, (0.0, 0.0))
+}
+
+fn grid_layout_at(building: f64, counts: &[(String, u32)], (base_x, base_y): (f64, f64)) -> Option<Vec<Placement>> {
     let building_box = building_rect(building);
     let coverage = coverage_rect(building);
     let center = building / 2.0;
@@ -901,10 +904,10 @@ pub fn grid_layout(building: f64, counts: &[(String, u32)]) -> Option<Vec<Placem
         for ox in 0..steps {
             for oy in 0..steps {
                 let mut cells: Vec<(f64, f64, Placement)> = Vec::new();
-                let first = |offset: i64, lo: f64| offset as f64 + ((lo - size - offset as f64) / size).floor() * size;
-                let mut x = first(ox, coverage.x1);
+                let first = |offset: f64, lo: f64| offset + ((lo - size - offset) / size).floor() * size;
+                let mut x = first(ox as f64 + base_x, coverage.x1);
                 while x <= coverage.x2 {
-                    let mut y = first(oy, coverage.y1);
+                    let mut y = first(oy as f64 + base_y, coverage.y1);
                     while y <= coverage.y2 {
                         let rect = Rect::new(x, y, size);
                         let cell = Placement { facility: facility.to_string(), x, y, size };
@@ -1117,7 +1120,7 @@ fn pair_layout(sizes: PairSizes, types: &[&str], offset: Offset, weights: &[[f64
     if vars.is_empty() {
         return None;
     }
-    add_cell_conflict_constraints(&mut problem, &vars, 1);
+    add_lattice_conflicts(&mut problem, &vars, 1, 1.0);
     problem.set_time_limit(std::time::Duration::from_millis(750));
     let solution = problem.solve().ok()?;
     if !packing_is_sound(&vars, &solution) {
@@ -1150,7 +1153,7 @@ pub fn pair_layout_for(sizes: PairSizes, types: &[&str], offset: Offset, counts:
     if vars.is_empty() {
         return counts.iter().all(|zone| zone.iter().all(|n| *n == 0)).then(Default::default);
     }
-    add_cell_conflict_constraints(&mut problem, &vars, 1);
+    add_lattice_conflicts(&mut problem, &vars, 1, 1.0);
     for zone in [Zone::First, Zone::Both, Zone::Second] {
         for t in 0..types.len() {
             let terms: Vec<(microlp::Variable, f64)> = vars
@@ -1232,7 +1235,7 @@ pub fn tidy_pair_layout(sizes: PairSizes, types: &[&str], offset: Offset, counts
             }
         }
     }
-    add_cell_conflict_constraints(&mut problem, &vars, 1);
+    add_lattice_conflicts(&mut problem, &vars, 1, 1.0);
     for zone in [Zone::First, Zone::Both, Zone::Second] {
         for t in 0..types.len() {
             let terms: Vec<(microlp::Variable, f64)> = vars
@@ -1490,6 +1493,27 @@ pub fn single_building_options(building: f64, types: &[&str]) -> Vec<CoverageOpt
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn standalone_layouts_keep_counts_and_fit_on_one_grid() {
+        for (farmland, woodland, windmills) in [(20, 4, 0), (26, 5, 0), (14, 3, 0), (0, 5, 1), (0, 7, 0), (0, 8, 1)] {
+            let counts = [("Farmland".into(), farmland), ("Woodland".into(), woodland), ("Floral Windmill".into(), windmills)];
+            let layout = tidy_layout(1.0, &counts).unwrap_or_else(|| panic!("{counts:?} did not fit"));
+            let coverage = coverage_rect(1.0);
+            let building = building_rect(1.0);
+            for (i, plot) in layout.iter().enumerate() {
+                assert!(plot.rect().overlaps(&coverage) && !plot.rect().overlaps(&building));
+                assert!(layout[i + 1..].iter().all(|other| !placements_overlap(plot, other)));
+                for (coord, origin) in [(plot.x, layout[0].x), (plot.y, layout[0].y)] {
+                    assert_eq!(coord * 4.0, (coord * 4.0).round());
+                    assert_eq!(coord - origin, (coord - origin).round());
+                }
+            }
+            for (facility, count) in &counts {
+                assert_eq!(layout.iter().filter(|p| &p.facility == facility).count(), *count as usize);
+            }
+        }
+    }
 
     // Every arrangement in the baked table is one that really fits: the counts it claims can be
     // laid out, on the tile grid, in the right zones, with no two plots on top of each other.

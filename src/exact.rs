@@ -2378,72 +2378,49 @@ pub fn to_production_plan(
         }
     }
 
-    let environment_assignments: Vec<EnvironmentAssignment> = exact
-        .environment
-        .iter()
-        .map(|env| {
-            let mut layouts: Vec<Vec<FacilityPlacement>> = Vec::new();
-            let mut covered: Vec<(String, u32)> = Vec::new();
-            // Plots closest to the building first, so a building covering fewer plots than its
-            // layout holds shows a compact cluster rather than whichever plots came first. Any
-            // subset of a non-overlapping layout is still one.
-            let center = crate::coverage::building_size(&env.building) / 2.0;
-            let mut nearest_first = env.option.layout.clone();
-            nearest_first.sort_by(|a, b| {
-                let distance = |p: &crate::coverage::Placement| {
-                    let (dx, dy) = (p.x + p.size / 2.0 - center, p.y + p.size / 2.0 - center);
-                    dx * dx + dy * dy
-                };
-                distance(a).partial_cmp(&distance(b)).unwrap_or(std::cmp::Ordering::Equal)
+    // Reserve plots exactly as before, preserving priority between different devices.
+    // Repartition only the plots already reserved for identical devices in the same mode.
+    type Plot = crate::coverage::Placement;
+    let mut standalone: Vec<(String, String, Vec<Vec<Plot>>)> = Vec::new();
+    for env in &exact.environment {
+        let center = building_size(&env.building) / 2.0;
+        let distance = |p: &Plot| {
+            let (dx, dy) = (p.x + p.size / 2.0 - center, p.y + p.size / 2.0 - center);
+            dx * dx + dy * dy
+        };
+        let mut nearest_first = env.option.layout.clone();
+        nearest_first.sort_by(|a, b| distance(a).total_cmp(&distance(b)));
+        let index = standalone.iter().position(|(building, mode, _)| *building == env.building && *mode == env.mode)
+            .unwrap_or_else(|| {
+                standalone.push((env.building.clone(), env.mode.clone(), Vec::new()));
+                standalone.len() - 1
             });
-            for _ in 0..env.count {
-                let mut layout = Vec::new();
-                for placement in &nearest_first {
-                    let need = still_needed.entry((placement.facility.clone(), env.mode.clone())).or_default();
-                    if *need == 0 {
-                        continue;
-                    }
-                    *need -= 1;
-                    match covered.iter_mut().find(|(f, _)| *f == placement.facility) {
-                        Some((_, n)) => *n += 1,
-                        None => covered.push((placement.facility.clone(), 1)),
-                    }
-                    layout.push(FacilityPlacement {
-                        facility: placement.facility.clone(),
-                        x: placement.x,
-                        y: placement.y,
-                        size: placement.size,
-                    });
+        for _ in 0..env.count {
+            let layout = nearest_first.iter().filter(|placement| {
+                let need = still_needed.entry((placement.facility.clone(), env.mode.clone())).or_default();
+                if *need == 0 {
+                    return false;
                 }
-                // Show a tidy arrangement of the same plots when one fits on whole tiles; the
-                // packing's own layout only matters for how many fit, not where they go.
-                let mut here: Vec<(String, u32)> = Vec::new();
-                for p in &layout {
-                    match here.iter_mut().find(|(f, _)| *f == p.facility) {
-                        Some((_, n)) => *n += 1,
-                        None => here.push((p.facility.clone(), 1)),
-                    }
-                }
-                if let Some(tidy) = crate::coverage::tidy_layout(building_size(&env.building), &here) {
-                    layout = tidy
-                        .into_iter()
-                        .map(|p| FacilityPlacement { facility: p.facility, x: p.x, y: p.y, size: p.size })
-                        .collect();
-                }
-                layouts.push(layout);
+                *need -= 1;
+                true
+            }).cloned().collect();
+            standalone[index].2.push(layout);
+        }
+    }
+    let environment_assignments = standalone.into_iter()
+        .filter_map(|(building, mode, raw)| {
+            let covered = plot_counts(raw.iter().flatten());
+            if covered.is_empty() {
+                return None;
             }
-            EnvironmentAssignment {
-                building: env.building.clone(),
-                mode: env.mode.clone(),
-                units: env.count,
-                covered,
-                layouts,
-                partner: None,
-                zone: None,
-                pair_modes: None,
-            }
+            let units = raw.len() as u32;
+            let layouts = arrange_standalone(building_size(&building), raw).into_iter()
+                .map(|layout| layout.into_iter()
+                    .map(|p| FacilityPlacement { facility: p.facility, x: p.x, y: p.y, size: p.size })
+                    .collect())
+                .collect();
+            Some(EnvironmentAssignment { building, mode, units, covered, layouts, partner: None, zone: None, pair_modes: None })
         })
-        .filter(|a| !a.covered.is_empty())
         .chain(pair_assignments)
         .collect();
 
@@ -2456,5 +2433,68 @@ pub fn to_production_plan(
         environment_assignments,
         candidates_evaluated: exact.recipe_rates.len() as u32,
         trial_solves: exact.nodes,
+    }
+}
+
+fn plot_counts<'a>(plots: impl Iterator<Item = &'a crate::coverage::Placement>) -> Vec<(String, u32)> {
+    let mut counts = BTreeMap::new();
+    for plot in plots {
+        *counts.entry(plot.facility.clone()).or_insert(0) += 1;
+    }
+    counts.into_iter().collect()
+}
+
+fn arrange_standalone(building: f64, raw: Vec<Vec<crate::coverage::Placement>>) -> Vec<Vec<crate::coverage::Placement>> {
+    arrange_or_retain(raw, |counts| crate::coverage::tidy_layout(building, counts))
+}
+
+fn arrange_or_retain(
+    raw: Vec<Vec<crate::coverage::Placement>>,
+    tidy: impl Fn(&[(String, u32)]) -> Option<Vec<crate::coverage::Placement>>,
+) -> Vec<Vec<crate::coverage::Placement>> {
+    if raw.len() > 1 {
+        let mut plots: Vec<_> = raw.iter().flatten().collect();
+        plots.sort_by(|a, b| b.size.total_cmp(&a.size).then(a.facility.cmp(&b.facility)));
+        let mut bins: Vec<Vec<&crate::coverage::Placement>> = vec![Vec::new(); raw.len()];
+        let mut areas = vec![0.0f64; raw.len()];
+        for plot in plots {
+            let index = (0..bins.len()).min_by(|&i, &j| {
+                let same = |index: usize| bins[index].iter().filter(|p| p.facility == plot.facility).count();
+                areas[i].total_cmp(&areas[j]).then_with(|| same(i).cmp(&same(j)))
+                    .then_with(|| bins[i].len().cmp(&bins[j].len())).then(i.cmp(&j))
+            }).unwrap();
+            bins[index].push(plot);
+            areas[index] += plot.size * plot.size;
+        }
+        // Accept the balanced split only if every bin fits. Otherwise retain the quotas
+        // and (if needed) the original valid geometry from the production packing.
+        if let Some(layouts) = bins.into_iter().map(|bin| tidy(&plot_counts(bin.into_iter()))).collect::<Option<_>>() {
+            return layouts;
+        }
+    }
+    raw.into_iter().map(|layout| tidy(&plot_counts(layout.iter())).unwrap_or(layout)).collect()
+}
+
+#[cfg(test)]
+mod standalone_layout_tests {
+    use super::*;
+
+    #[test]
+    fn balances_selected_devices_without_changing_their_number_or_coverage() {
+        let tidy = |f, w| crate::coverage::tidy_layout(1.0, &[("Farmland".into(), f), ("Woodland".into(), w)]).unwrap();
+        let raw = vec![tidy(26, 5), tidy(14, 3)];
+        let balanced = arrange_standalone(1.0, raw);
+        assert_eq!(balanced.len(), 2);
+        for layout in &balanced {
+            assert_eq!(plot_counts(layout.iter()), vec![("Farmland".into(), 20), ("Woodland".into(), 4)]);
+        }
+    }
+
+    #[test]
+    fn failed_repacking_keeps_original_valid_layouts() {
+        let dense = crate::coverage::tidy_layout(1.0, &[("Farmland".into(), 6)]).unwrap();
+        let raw = vec![dense, Vec::new()];
+        let fallback = arrange_or_retain(raw.clone(), |_| None);
+        assert_eq!(fallback, raw);
     }
 }

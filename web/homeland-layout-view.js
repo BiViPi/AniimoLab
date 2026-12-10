@@ -176,19 +176,22 @@ export function splitEnvironmentRowsByUnit(rows, assignmentsForMode) {
         }
     });
     units.forEach(unit => {
-        const totalByFacility = {};
-        unit.layout.forEach(plot => { totalByFacility[plot.facility] = (totalByFacility[plot.facility] || 0) + 1; });
-        const takenSoFar = {};
-        unit.layout = unit.layout.filter(plot => {
-            const unused = unit.remaining[plot.facility] || 0;
-            const used = (totalByFacility[plot.facility] || 0) - unused;
-            takenSoFar[plot.facility] = takenSoFar[plot.facility] || 0;
-            if (takenSoFar[plot.facility] < used) {
-                takenSoFar[plot.facility]++;
-                return true;
-            }
-            return false;
+        const slotsToTrim = new Map();
+        unit.layout.forEach((plot, index) => {
+            if (!unit.remaining[plot.facility]) return;
+            if (!slotsToTrim.has(plot.facility)) slotsToTrim.set(plot.facility, []);
+            slotsToTrim.get(plot.facility).push(index);
         });
+        if (!slotsToTrim.size) return;
+        const center = unit.building === 'Cooling Unit' ? 1 : 0.5;
+        const distance = ({ x, y, size }) => (x + size / 2 - center) ** 2 + (y + size / 2 - center) ** 2;
+        const excluded = new Set();
+        for (const [facility, indices] of slotsToTrim) {
+            // Paired zones share a coordinate frame; retain their existing slot order.
+            if (!unit.partner) indices.sort((a, b) => distance(unit.layout[a]) - distance(unit.layout[b]) || a - b);
+            for (const index of indices.slice(indices.length - unit.remaining[facility])) excluded.add(index);
+        }
+        unit.layout = unit.layout.filter((_, index) => !excluded.has(index));
     });
     return units.filter(unit => unit.rows.length > 0);
 }

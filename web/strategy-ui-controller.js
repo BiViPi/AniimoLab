@@ -1,5 +1,5 @@
 import { RV_UPGRADE_PREVIEW_DATA } from './rv-upgrade-preview-data.js?v=1';
-import { buildUpgradePreviewMarkup, computeUpgradePreviewSummary, createDefaultSelection } from './rv-upgrade-preview.js?v=1';
+import { buildUpgradePreviewMarkup, computeUpgradePreviewSummary, createDefaultSelection } from './rv-upgrade-preview.js?v=2';
 
 export function createStrategyUIController({
     document = typeof window !== 'undefined' ? window.document : null,
@@ -201,7 +201,7 @@ export function createStrategyUIController({
             if (event.target.checked) activeBudget.selection.add(id);
             else activeBudget.selection.delete(id);
             renderBudget(section);
-            section.querySelector(`[data-rv-budget-id="${id}"]`)?.focus();
+            section.querySelector(`[data-rv-budget-id="${id}"]`)?.focus({ preventScroll: true });
         });
         section.addEventListener('click', event => {
             const action = event.target?.closest?.('[data-rv-budget-action]')?.dataset?.rvBudgetAction;
@@ -211,7 +211,7 @@ export function createStrategyUIController({
                 else if (row.category !== 'rv') activeBudget.selection.delete(row.id);
             }
             renderBudget(section);
-            section.querySelector(`[data-rv-budget-action="${action}"]`)?.focus();
+            section.querySelector(`[data-rv-budget-action="${action}"]`)?.focus({ preventScroll: true });
         });
     }
 

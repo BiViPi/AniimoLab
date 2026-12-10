@@ -39,7 +39,7 @@ import { createFacilityPartitionDialogController } from './facility-partition-di
 import { createAniimoSummaryController } from './aniimo-summary-controller.js?v=aniimolab_v1';
 import { ANIIMO_RESIDENT_FACILITIES as RESIDENT_FACILITIES } from './aniimo-resident-crew.js?v=aniimolab_v1';
 import { createAniimoSetupUIController } from './aniimo-setup-ui.js?v=aniimolab_v1';
-import { createStrategyUIController } from './strategy-ui-controller.js?v=aniimolab_rv25';
+import { createStrategyUIController } from './strategy-ui-controller.js?v=aniimolab_rv25_bento';
 import { createSeasonPlotsAdvisoryController } from './season-plots-advisory.js?v=aniimolab_rv25';
 import { createPlanSolveController } from './plan-solve-controller.js?v=aniimolab_v2';
 import { createPlanDisplayController } from './plan-display-controller.js?v=aniimolab_v1';
@@ -61,8 +61,8 @@ import {
 import { integrateSeasonPlan as integrateSeasonPlanModule } from './season-plan-integration.js?v=aniimolab_rv25';
 import { createSeasonController } from './season-controller.js?v=aniimolab_v2';
 import { createRecipeTableRenderer } from './recipe-table-renderer.js?v=aniimolab_v1';
-import { splitEnvironmentRowsByUnit as splitEnvironmentRowsByUnitPolicy } from './homeland-layout-view.js?v=aniimolab_v4';
-import { createHomelandUIController } from './homeland-ui-controller.js?v=aniimolab_v2';
+import { splitEnvironmentRowsByUnit as splitEnvironmentRowsByUnitPolicy } from './homeland-layout-view.js?v=aniimolab_climate_layout';
+import { createHomelandUIController } from './homeland-ui-controller.js?v=aniimolab_climate_layout';
 import { renderGoalTargetOptions } from './goal-details-renderer.js?v=aniimolab_v1';
 import { createProductionSummaryViewController } from './production-summary-view.js?v=aniimolab_v2';
 import { createEnvironmentRenderer } from './environment-renderer.js?v=aniimolab_v1';

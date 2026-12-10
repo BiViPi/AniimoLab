@@ -66,3 +66,27 @@ test('budget toggles, coins on hand, and both ETA variants work without fabricat
     assert.match(vi, /Mới → Lv\. 2/);
     assert.doesNotMatch(vi, /Theo tốc độ thực nhận 24 giờ/);
 });
+
+test('budget bento adapts to category sizes and reflects selected items', () => {
+    function render(target, unchecked) {
+        const rows = RV_UPGRADE_PREVIEW_DATA[target];
+        const selection = createDefaultSelection(rows);
+        if (unchecked) selection.delete(unchecked);
+        return buildUpgradePreviewMarkup({
+            target, rows, selection,
+            summary: computeUpgradePreviewSummary(rows, selection, 0, 100, 90),
+            isVietnamese: true, formatNumber: String, formatDuration: String, getRowName: row => row.name,
+        });
+    }
+    const rv22 = render(22, 'placement-1010001');
+    assert.match(rv22, /rv-budget-bento--split/);
+    assert.match(rv22, /images\/homeland\/aniimo-tidewhisper-sandcastle-homeland\.webp/);
+    assert.match(rv22, /rv-budget-tile--rv/);
+    assert.match(rv22, /rv-budget-tile is-unchecked">\s*<input type="checkbox" data-rv-budget-id="placement-1010001"\s*>/);
+    assert.match(rv22, /rv-budget-panel-count">1\/2<\/span>\s*<strong class="rv-budget-panel-total">.*<\/svg>5594940<\/strong>/);
+    assert.match(rv22, /Theo tốc độ thực nhận 24 giờ/);
+    assert.match(render(18), /rv-budget-bento--dual/);
+    const rv3 = render(3);
+    assert.match(rv3, /rv-budget-col-main"><section class="rv-budget-panel rv-budget-panel--placement"/);
+    assert.doesNotMatch(rv3, /rv-budget-panel--upgrade/);
+});

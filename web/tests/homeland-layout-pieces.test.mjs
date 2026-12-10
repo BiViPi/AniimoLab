@@ -39,6 +39,22 @@ test('environment rows split by assigned geometry and trim unused capacity witho
     assert.deepEqual({ rows, assignments }, before);
 });
 
+test('unused standalone slots are discarded farthest first without reordering retained plots', () => {
+    const layout = Object.freeze([
+        { facility: 'Farmland', x: 6.5, y: 0, size: 2 },
+        { facility: 'Farmland', x: 2, y: 0, size: 2 },
+        { facility: 'Woodland', x: -2, y: -5, size: 4 },
+        { facility: 'Farmland', x: -2, y: 0, size: 2 },
+    ].map(Object.freeze));
+    const rows = [{ facility: 'Farmland', facility_count: 2 }, { facility: 'Woodland', facility_count: 1 }];
+    const assignment = { building: 'Sunlamp', layouts: [layout] };
+    const [standalone] = splitEnvironmentRowsByUnit(rows, [assignment]);
+    assert.deepEqual(standalone.layout, [layout[1], layout[2], layout[3]]);
+    const [paired] = splitEnvironmentRowsByUnit(rows, [{ ...assignment, partner: ['Cooling Unit', 6, 0], zone: 0 }]);
+    assert.deepEqual(paired.layout, layout.slice(0, 3));
+    assert.equal(layout.length, 4);
+});
+
 test('Homeland pieces pack outdoor fields, flag environmental work, report unknown footprints, and add E-mode network pieces', () => {
     const plan = { coin_items: [
         { facility: 'Simmering Pot', item_name: 'pie', status: 'producing', facility_count: 2, busy_units: 2, cycle_time: 10, mode: 'electric' },
