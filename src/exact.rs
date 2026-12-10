@@ -370,6 +370,7 @@ fn build_model<'a>(
     goal: Goal<'a>,
     fixed_recipe_units: Option<&BTreeMap<String, u32>>,
     required_facility_tiers: Option<&[RequiredFacilityTier]>,
+    min_recipe_units: Option<&BTreeMap<String, u32>>,
 ) -> Model<'a> {
     let all: HashMap<&str, &ProductionItem> = items.iter().map(|i| (i.name.as_str(), i)).collect();
     let recipes: Vec<&ProductionItem> = items
@@ -427,6 +428,19 @@ fn build_model<'a>(
                 .collect();
             if !active_units.is_empty() {
                 model.constrain(active_units, ComparisonOp::Ge, required.count as f64);
+            }
+        }
+    }
+
+    if let Some(minima) = min_recipe_units {
+        for (name, &count) in minima.iter().filter(|(_, count)| **count > 0) {
+            let (units, utilization): (Vec<_>, Vec<_>) = units_of.iter().zip(&rate_of)
+                .filter(|((recipe, _), _)| crate::models::base_item_name(&recipe.name) == name)
+                .map(|((recipe, unit), (_, rate))| ((*unit, 1.0), (*rate, recipe.production_time)))
+                .unzip();
+            if !units.is_empty() {
+                model.constrain(units, ComparisonOp::Ge, count as f64);
+                model.constrain(utilization, ComparisonOp::Ge, count as f64);
             }
         }
     }
@@ -947,7 +961,7 @@ pub fn solve_exact(
     time_limit: Option<Duration>,
     start: Option<&crate::models::ProductionPlan>,
 ) -> Option<ExactPlan> {
-    let model = build_model(items, currency, facility_counts, module_levels, goal, None, None);
+    let model = build_model(items, currency, facility_counts, module_levels, goal, None, None, None);
     let began = Instant::now();
     let out_of_time = || time_limit.is_some_and(|limit| began.elapsed() >= limit);
     let mut nodes = 0u32;
@@ -1138,7 +1152,7 @@ pub fn solve_relaxed(
     facility_counts: &FacilityCounts,
     module_levels: &ModuleLevels,
 ) -> Option<f64> {
-    let model = build_model(items, currency, facility_counts, module_levels, Goal::Earn { floors: &[] }, None, None);
+    let model = build_model(items, currency, facility_counts, module_levels, Goal::Earn { floors: &[] }, None, None, None);
     model.relax(&model.bounds).map(|(value, _)| value)
 }
 
@@ -1500,7 +1514,7 @@ pub fn write_lp_with_fixed(
     goal: Goal,
     fixed_recipe_units: Option<&BTreeMap<String, u32>>,
 ) -> LpProblem {
-    write_lp_with_constraints(items, currency, facility_counts, module_levels, goal, fixed_recipe_units, None)
+    write_lp_with_constraints(items, currency, facility_counts, module_levels, goal, fixed_recipe_units, None, None)
 }
 
 /// Writes an exact model with locked worksheet routes and mandatory active facility tiers.
@@ -1512,8 +1526,9 @@ pub fn write_lp_with_constraints(
     goal: Goal,
     fixed_recipe_units: Option<&BTreeMap<String, u32>>,
     required_facility_tiers: Option<&[RequiredFacilityTier]>,
+    min_recipe_units: Option<&BTreeMap<String, u32>>,
 ) -> LpProblem {
-    let model = build_model(items, currency, facility_counts, module_levels, goal, fixed_recipe_units, required_facility_tiers);
+    let model = build_model(items, currency, facility_counts, module_levels, goal, fixed_recipe_units, required_facility_tiers, min_recipe_units);
     let term = |c: f64, v: usize| format!("{} {} x{v}", if c < 0.0 { "-" } else { "+" }, c.abs());
     let mut out = String::from("Maximize\n obj:");
     for (v, &c) in model.objective.iter().enumerate() {
@@ -1581,7 +1596,7 @@ pub fn plan_from_values_with_fixed(
     upper_bound: f64,
     fixed_recipe_units: Option<&BTreeMap<String, u32>>,
 ) -> Option<ExactPlan> {
-    plan_from_values_with_constraints(items, currency, facility_counts, module_levels, goal, values, proven_optimal, upper_bound, fixed_recipe_units, None)
+    plan_from_values_with_constraints(items, currency, facility_counts, module_levels, goal, values, proven_optimal, upper_bound, fixed_recipe_units, None, None)
 }
 
 /// Rebuilds a solver result under the same worksheet locks and required active facility tiers.
@@ -1597,8 +1612,9 @@ pub fn plan_from_values_with_constraints(
     upper_bound: f64,
     fixed_recipe_units: Option<&BTreeMap<String, u32>>,
     required_facility_tiers: Option<&[RequiredFacilityTier]>,
+    min_recipe_units: Option<&BTreeMap<String, u32>>,
 ) -> Option<ExactPlan> {
-    let model = build_model(items, currency, facility_counts, module_levels, goal, fixed_recipe_units, required_facility_tiers);
+    let model = build_model(items, currency, facility_counts, module_levels, goal, fixed_recipe_units, required_facility_tiers, min_recipe_units);
     if values.len() != model.objective.len() {
         return None;
     }

@@ -196,7 +196,7 @@ fn test_item_values_are_in_range() {
         }
         if let Some((module, level)) = &item.module_requirement {
             assert!(MODULES.contains(&module.as_str()), "{name} needs unknown module {module:?}");
-            assert!((1..=10).contains(level), "{name} needs {module} level {level}");
+            assert!((1..=13).contains(level), "{name} needs {module} level {level}");
         }
         match (&item.raw_materials, &item.required_amount) {
             (Some(mats), Some(amounts)) => {

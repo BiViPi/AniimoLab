@@ -482,7 +482,10 @@ pub struct JsPlanInput {
     /// highest-tier Electric Kiln and Woodworking Bench).
     #[serde(default)]
     pub required_emode_tiers: Vec<crate::exact::RequiredFacilityTier>,
-    /// RV Home level (1 to 22). When >= 22, highest-tier locks are lifted.
+    /// Minimum active units for a recipe, keyed by base item name.
+    #[serde(default)]
+    pub min_recipe_units: std::collections::BTreeMap<String, u32>,
+    /// RV Home level (1 to 25). At RV 25, highest-tier Woodland locks are lifted.
     #[serde(default)]
     pub home_level: Option<u32>,
 }
@@ -1086,6 +1089,7 @@ pub fn exact_byproduct_problems(input_json: &str) -> String {
                 crate::exact::Goal::MostOf(resource),
                 prepared.fixed_recipe_units.as_ref(),
                 Some(&prepared.input.required_emode_tiers),
+                Some(&prepared.input.min_recipe_units),
             );
             serde_json::json!({ "resource": resource, "lp": problem.lp, "variables": problem.variables, "tiebreak": problem.tiebreak })
         })
@@ -1109,6 +1113,7 @@ pub fn exact_priority_problem(input_json: &str, stage_json: &str, target: &str) 
             crate::exact::Goal::Earn { floors: &stage.floors },
             prepared.fixed_recipe_units.as_ref(),
             Some(&prepared.input.required_emode_tiers),
+                Some(&prepared.input.min_recipe_units),
         ),
         Err(_) => Default::default(),
     };
@@ -1131,6 +1136,7 @@ pub fn exact_level_up_problem(input_json: &str) -> String {
                 crate::exact::Goal::LevelUp(level_up),
                 prepared.fixed_recipe_units.as_ref(),
                 Some(&prepared.input.required_emode_tiers),
+                Some(&prepared.input.min_recipe_units),
             ),
             _ => Default::default(),
         },
@@ -1187,6 +1193,7 @@ pub fn exact_problem(input_json: &str, stage_json: &str) -> String {
                 stage.goal(&prepared.input),
                 prepared.fixed_recipe_units.as_ref(),
                 Some(&prepared.input.required_emode_tiers),
+                Some(&prepared.input.min_recipe_units),
             );
             lp_json(&lp)
         }
@@ -1249,6 +1256,7 @@ pub fn exact_plan(input_json: &str, stage_json: &str, solution_json: &str) -> St
         result.bound,
         prepared.fixed_recipe_units.as_ref(),
         Some(&prepared.input.required_emode_tiers),
+                Some(&prepared.input.min_recipe_units),
     ) else {
         return no_plan();
     };
@@ -1266,6 +1274,15 @@ pub fn exact_plan(input_json: &str, stage_json: &str, solution_json: &str) -> St
     {
         return serde_json::to_string(&empty_production_plan(false, Some(format!("Exact plan failed its check: {problem}"))))
             .unwrap_or_default();
+    }
+    for (name, &minimum) in &prepared.input.min_recipe_units {
+        let active: u32 = exact.units.iter()
+            .filter(|(recipe, _)| crate::models::base_item_name(recipe) == name)
+            .map(|(_, count)| *count)
+            .sum();
+        if active < minimum {
+            return validation::validation_err(format!("Cannot keep {minimum} active plots for {name}: plan has {active}"));
+        }
     }
     let proof = (exact.proven_optimal, exact.upper_bound);
     let report = level_up.and_then(|level_up| presentation::level_up_report(&exact, &prepared.items, level_up, &currency));
@@ -1661,6 +1678,42 @@ mod tests {
             crate::exact::Goal::Earn { floors: &[] },
         );
         println!("problem lp len: {}", problem.lp.len());
+    }
+
+    #[test]
+    fn seasonal_minima_and_wood_yield_are_enforced() {
+        use crate::exact::{Goal, plan_from_values_with_constraints, write_lp_with_constraints};
+        let prepared = super::PreparedInput::from_json(r#"{
+            "home_level":21,"currency":"coins","season":true,
+            "facilities":{"Woodland":[{"level":6,"count":2}],"Farmland":[{"level":8,"count":2}],"Heat Furnace":[{"level":1,"count":1}],"Sunlamp":[{"level":1,"count":1}]},
+            "min_recipe_units":{"frostpine_needles":9,"baby_ginger":2}
+        }"#).expect("prepare seasonal input");
+        let p = &prepared;
+        let minima = &p.input.min_recipe_units;
+        assert_eq!(minima.get("frostpine_needles"), Some(&2));
+        assert_eq!(minima.get("baby_ginger"), Some(&2));
+        let frostpine = p.items.iter().find(|item| item.name == "frostpine_needles").unwrap();
+        assert_eq!(frostpine.byproduct, Some(("Wood Blocks".into(), 122)));
+        let goal = || Goal::Earn { floors: &[] };
+        let lp = |minima| write_lp_with_constraints(&p.items, "coins", &p.facility_counts, &p.module_levels, goal(), None, None, minima);
+        let unrestricted = lp(None);
+        let restricted = lp(Some(minima));
+        let twos = |lp: &str| lp.lines().filter(|line| line.ends_with(" >= 2")).count();
+        assert_eq!(twos(&restricted.lp), twos(&unrestricted.lp) + 4);
+        let no_active_units = vec![0.0; restricted.variables];
+        assert!(plan_from_values_with_constraints(&p.items, "coins", &p.facility_counts, &p.module_levels, goal(), &no_active_units, false, 0.0, None, None, Some(minima)).is_none());
+    }
+
+    #[test]
+    fn rv25_recipes_are_in_the_embedded_catalog() {
+        let items = crate::data::embedded_items();
+        for name in ["faux_wood_frame", "ceramoclast_component", "mocha_cone", "savory_crystal_jelly_salad", "honey_coffee_bread"] {
+            let item = items.iter().find(|item| item.name == name).unwrap_or_else(|| panic!("missing {name}"));
+            if matches!(name, "faux_wood_frame" | "ceramoclast_component") {
+                assert!(crate::exact::takes_turns(item));
+                assert_eq!(item.facility_level, 5);
+            }
+        }
     }
 
     #[test]

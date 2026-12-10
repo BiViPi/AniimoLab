@@ -4,6 +4,8 @@ const RAW_ANIIMO_MATERIALS = new Set([
     'sea_salt', 'quick_sea_salt', 'pearl',
     'wool', 'quick_wool', 'petals',
     'scales', 'quick_scales',
+    'honey', 'quick_petals', 'sweet_cone', 'quick_sweet_cone',
+    'shimmering_conch_shards', 'quick_shimmering_conch_shards', 'gold_speck_cap', 'quick_pearl',
 ]);
 
 const SEASON_PROTECTED_ITEMS = new Map([

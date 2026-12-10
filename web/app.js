@@ -8,9 +8,9 @@ import {
     POWER_PROFILES_BY_RV, getPowerProfile,
     LAYOUT_DISTRICTS, getFacilityDistrict,
     CROP_HARVEST_ABILITY, getCropHarvestAbility,
-} from './facility-config.js?v=aniimolab_v55';
+} from './facility-config.js?v=aniimolab_rv25';
 import { renderAniimoWorkerCard, renderAniimoTasksCluster, renderRosterWorkerBadge, getWorkerForLevel, getFacilitySpecificWorker, ABILITY_THEMES } from './aniimo-data.js?v=aniimolab_v54';
-import { renderFacilityIcon, renderItemIcon, renderHomelandSvgFacility, getFacilityIconUrl, HOMELAND_ASSET_MANIFEST } from './asset-map.js?v=aniimolab_v55';
+import { renderFacilityIcon, renderItemIcon, renderHomelandSvgFacility, getFacilityIconUrl, HOMELAND_ASSET_MANIFEST } from './asset-map.js?v=aniimolab_rv25';
 import {
     EMODE_PRIORITY,
     actualEmodeCounts as countActualEmodeUnits,
@@ -24,8 +24,8 @@ import {
     getWorksheetStepMode as worksheetStepMode,
     adjustFacilityPartitionCounts,
     getFacilityPartitionCounts,
-} from './emode-policy.js?v=aniimolab_v64';
-import { createEmodeSettingsController, createPowerGaugeController, createWorksheetModeController, worksheetFixedPlanLines, worksheetOverridesFromLines as buildWorksheetOverridesFromLines } from './emode-controller.js?v=aniimolab_v68';
+} from './emode-policy.js?v=aniimolab_rv25';
+import { createEmodeSettingsController, createPowerGaugeController, createWorksheetModeController, worksheetFixedPlanLines, worksheetOverridesFromLines as buildWorksheetOverridesFromLines } from './emode-controller.js?v=aniimolab_rv25';
 import { createSolverClient } from './solver-client.js?v=aniimolab_v59';
 import { executePlanSolve } from './plan-solve-runner.js?v=aniimolab_v2';
 import { createFastResolveController } from './fast-resolve-controller.js?v=aniimolab_v1';
@@ -39,8 +39,8 @@ import { createFacilityPartitionDialogController } from './facility-partition-di
 import { createAniimoSummaryController } from './aniimo-summary-controller.js?v=aniimolab_v1';
 import { ANIIMO_RESIDENT_FACILITIES as RESIDENT_FACILITIES } from './aniimo-resident-crew.js?v=aniimolab_v1';
 import { createAniimoSetupUIController } from './aniimo-setup-ui.js?v=aniimolab_v1';
-import { createStrategyUIController } from './strategy-ui-controller.js?v=aniimolab_v1';
-import { createSeasonPlotsAdvisoryController } from './season-plots-advisory.js?v=aniimolab_v2';
+import { createStrategyUIController } from './strategy-ui-controller.js?v=aniimolab_rv25';
+import { createSeasonPlotsAdvisoryController } from './season-plots-advisory.js?v=aniimolab_rv25';
 import { createPlanSolveController } from './plan-solve-controller.js?v=aniimolab_v2';
 import { createPlanDisplayController } from './plan-display-controller.js?v=aniimolab_v1';
 import { createGoalDisplayController } from './goal-display-controller.js?v=aniimolab_v1';
@@ -48,17 +48,17 @@ import { madeBy as calculateMadeBy, timeToMake as calculateTimeToMake } from './
 import { createRateDisplayController } from './rate-display-controller.js?v=aniimolab_v1';
 import { buildGoalAlsoViewModel } from './goal-also-renderer.js?v=aniimolab_v1';
 import { createAniimoSetupController } from './plan-controller.js?v=aniimolab_v53';
-import { runPlanPruning } from './plan-pruning.js?v=aniimolab_v4';
+import { runPlanPruning } from './plan-pruning.js?v=aniimolab_rv25';
 import { solvePlanWithEmode } from './emode-solve-pipeline.js?v=aniimolab_v1';
 import { normalizePlanFacilityCounts as normalizePlanFacilityCountsModule } from './plan-normalization.js?v=aniimolab_v7';
 import { buildStrategyPlanInput as buildStrategyPlanInputModule } from './plan-strategy.js?v=aniimolab_v1';
-import { createPlanInputBuilder } from './plan-input.js?v=aniimolab_v2';
+import { createPlanInputBuilder } from './plan-input.js?v=aniimolab_rv25';
 import {
     selectOptimalSeasonDishes as selectOptimalSeasonDishesPolicy,
     getSeasonFacilityUsage as summarizeSeasonFacilityUsage,
     calculateOptimalSeasonPlots as calculateOptimalSeasonPlotsPolicy,
 } from './season-planner.js?v=aniimolab_v2';
-import { integrateSeasonPlan as integrateSeasonPlanModule } from './season-plan-integration.js?v=aniimolab_v2';
+import { integrateSeasonPlan as integrateSeasonPlanModule } from './season-plan-integration.js?v=aniimolab_rv25';
 import { createSeasonController } from './season-controller.js?v=aniimolab_v2';
 import { createRecipeTableRenderer } from './recipe-table-renderer.js?v=aniimolab_v1';
 import { splitEnvironmentRowsByUnit as splitEnvironmentRowsByUnitPolicy } from './homeland-layout-view.js?v=aniimolab_v4';
@@ -102,7 +102,7 @@ import {
     prettyItem,
     prettyReason,
     goalName,
-} from './display-formatters.js?v=aniimolab_v2';
+} from './display-formatters.js?v=aniimolab_rv25';
 import { createImprovementCandidateBuilder, createImprovementRankingController, calculateImprovementGain, buildImprovementRankingViewModel } from './improvement-ranking.js?v=aniimolab_v3';
 export { EMODE_PRIORITY };
 
@@ -142,7 +142,7 @@ let wasmReady = false;
 // goes through `callWorker` instead of calling a wasm-bindgen function directly.
 // Tags this page load's worker (and, through it, the wasm solver; see worker.js) so the browser
 // never runs a cached older solver next to newer page code.
-const WORKER_URL = `./worker.js?v=aniimolab_v57&load=${Date.now()}`;
+const WORKER_URL = `./worker.js?v=aniimolab_rv25&load=${Date.now()}`;
 const solverClient = createSolverClient(WORKER_URL);
 const { initWorker, restartWorker, callWorker } = solverClient;
 
@@ -366,7 +366,7 @@ export function getPowerPoleCount(homeLevelOrCapacity = null) {
     if (homeLevel < 12) return 0;
 
     if (typeof homeLevelOrCapacity === 'number') {
-        if (homeLevelOrCapacity <= 22) {
+        if (homeLevelOrCapacity <= MAX_HOME_LEVEL) {
             return getPowerProfile(homeLevelOrCapacity).poleCount;
         }
         if (homeLevelOrCapacity >= 3600) return 3;
@@ -1488,13 +1488,13 @@ export const RV20_PRIORITY_TARGETS = [
         item: null,
         labelVi: 'Món ăn cho Aniimo',
         labelEn: 'Aniimo Food',
-        subVi: 'Nuôi dưỡng định mức tổ đội 47 Aniimo',
-        subEn: 'Sustain quota for a team of 47 Aniimo'
+        subVi: 'Nuôi dưỡng định mức tổ đội 50 Aniimo',
+        subEn: 'Sustain quota for a team of 50 Aniimo'
     }
 ];
 
 export function isRV20Endgame() {
-    return isSimpleMode() && selectedHomeLevel() === 22;
+    return isSimpleMode() && selectedHomeLevel() === MAX_HOME_LEVEL;
 }
 
 
@@ -1581,6 +1581,7 @@ const strategyUIController = createStrategyUIController({
     formatNumber,
     formatRate,
     getItemDisplayName,
+    getFacilityDisplayName,
     saveInputsToStorage,
     runFindPlan,
     getPlanContext: () => planContext,
@@ -1710,6 +1711,10 @@ export const QUICK_RECIPE_UNLOCKS = {
     aromathyst: { quick: 'quick_aromathyst', facility: 'Dewy House', minFacilityLevel: 2, module: 'resource_detector', minModuleLevel: 3 },
     scales: { quick: 'quick_scales', facility: 'Floral Windmill', minFacilityLevel: 1, module: 'resource_detector', minModuleLevel: 8 },
     pearl: { quick: 'quick_pearl', facility: 'Tidewhisper Sandcastle', minFacilityLevel: 4, module: 'resource_detector', minModuleLevel: 9 },
+    cocoa: { quick: 'quick_cocoa', facility: 'Woodland', minFacilityLevel: 7, module: 'ecological_module', minModuleLevel: 10 },
+    petals: { quick: 'quick_petals', facility: 'Nimbus Bed', minFacilityLevel: 4, module: 'resource_detector', minModuleLevel: 12 },
+    sweet_cone: { quick: 'quick_sweet_cone', facility: 'Tidewhisper Sandcastle', minFacilityLevel: 6, module: 'resource_detector', minModuleLevel: 11 },
+    shimmering_conch_shards: { quick: 'quick_shimmering_conch_shards', facility: 'Tidewhisper Sandcastle', minFacilityLevel: 8, module: 'resource_detector', minModuleLevel: 13 },
 };
 
 export function isQuickRecipeUnlocked(rawItem, facilities, modules) {
@@ -1738,8 +1743,8 @@ const buildPlanInputValuesFromPage = createPlanInputBuilder({
     getSeasonPepperPlots: () => seasonPepperPlots,
     quickRecipeUnlocks: QUICK_RECIPE_UNLOCKS,
     isQuickRecipeUnlocked,
-    selectOptimalSeasonDishes,
-    getSeasonFacilityUsage,
+    crop1Slug: SEASON.crops?.radish?.slug || 'frostpine_needles',
+    crop2Slug: SEASON.crops?.pepper?.slug || 'baby_ginger',
     crop1Facility: SEASON.crops?.radish?.facility || 'Woodland',
     crop2Facility: SEASON.crops?.pepper?.facility || 'Farmland',
     getActivePriorities: activePriorities,
@@ -1768,6 +1773,7 @@ export function buildStrategyPlanInput(commonInput = getPlanInputValues()) {
 // Integrates dedicated festival crops and chosen festival dishes into the solved plan
 function integrateSeasonPlan(plan) {
     return integrateSeasonPlanModule(plan, {
+        nativeSeasonSolved: true,
         isSeasonActive: seasonActive,
         getRadishPlots: () => seasonRadishPlots,
         getPepperPlots: () => seasonPepperPlots,
@@ -1836,6 +1842,7 @@ export function calculateOptimalSeasonPlots(dishes, homeLevel) {
 }
 
 const seasonPlotsAdvisoryController = createSeasonPlotsAdvisoryController({
+    nativeSeasonSolved: true,
     document,
     window,
     seasonActive: () => seasonActive(),

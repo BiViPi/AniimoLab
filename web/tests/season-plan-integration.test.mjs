@@ -26,6 +26,11 @@ test('season integration leaves unsuccessful, inactive, or plot-free plans uncha
     assert.equal(integrateSeasonPlan(plan, makeDependencies({ getRadishPlots: () => 0 })), plan);
 });
 
+test('native seasonal plans are not stitched a second time', () => {
+    const plan = { success: true, rate_per_second: 20, season_points: 1 };
+    assert.equal(integrateSeasonPlan(plan, makeDependencies({ nativeSeasonSolved: true })), plan);
+});
+
 test('season integration adds raw crop streams and updates level-up coin timing', () => {
     const plan = {
         success: true,

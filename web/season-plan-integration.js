@@ -1,6 +1,6 @@
 // Integrates selected seasonal crops, dish chains, and income streams into a solved plan.
 export function integrateSeasonPlan(plan, deps) {
-    if (!plan || !plan.success || !deps.isSeasonActive()) return plan;
+    if (deps.nativeSeasonSolved || !plan || !plan.success || !deps.isSeasonActive()) return plan;
     const radishPlots = deps.getRadishPlots();
     const pepperPlots = deps.getPepperPlots();
     if (radishPlots <= 0 && pepperPlots <= 0) return plan;

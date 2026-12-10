@@ -1,5 +1,6 @@
 export function createSeasonPlotsAdvisoryController({
     document,
+    nativeSeasonSolved = false,
     window,
     seasonActive,
     getRadishPlots,
@@ -23,7 +24,7 @@ export function createSeasonPlotsAdvisoryController({
         const bannerEl = document.getElementById('plots-optimization-banner');
         if (!bannerEl) return;
 
-        if (!seasonActive() || !plan || !plan.success) {
+        if (nativeSeasonSolved || !seasonActive() || !plan || !plan.success) {
             bannerEl.style.display = 'none';
             return;
         }

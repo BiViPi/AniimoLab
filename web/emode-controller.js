@@ -1,4 +1,4 @@
-import { allocateConfiguredEmodeFacilities, getWorksheetStepMode, setWorksheetStepMode } from './emode-policy.js?v=aniimolab_v64';
+import { allocateConfiguredEmodeFacilities, getWorksheetStepMode, setWorksheetStepMode } from './emode-policy.js?v=aniimolab_rv25';
 import { updateStepTimingAndCapacity } from './step-timing.js?v=aniimolab_v125';
 
 export function createEmodeSettingsController(deps) {

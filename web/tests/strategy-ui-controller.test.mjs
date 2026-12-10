@@ -198,3 +198,39 @@ test('strategy-ui-controller: renderLevelUp manages card visibility and rate uni
     assert.equal(rateBlock.style.display, 'none');
     assert.ok(rateHead.children.includes(select));
 });
+
+test('upgrade budget keeps a separate selection per target and never starts a solve', () => {
+    const handlers = {};
+    const section = createMockElement('rv-upgrade-preview-section', {
+        addEventListener(type, handler) { handlers[type] = handler; },
+        querySelector() { return null; },
+    });
+    let target = 23;
+    let endgame = false;
+    let solves = 0;
+    const controller = createStrategyUIController({
+        document: createMockDocument({ 'rv-upgrade-preview-section': section }),
+        isRV20Endgame: () => endgame,
+        getPlanContext: () => ({ target }),
+        buildLevelUpViewModel: () => ({ visible: true }),
+        runFindPlan: () => { solves++; },
+    });
+    controller.attachStrategyHandlers();
+    controller.renderLevelUp({ rate_per_second: 100 });
+    assert.equal(section.hidden, false);
+    assert.match(section.innerHTML, /213859000/);
+    handlers.change({ target: { dataset: { rvBudgetId: 'rv-fee' }, checked: false } });
+    assert.match(section.innerHTML, /115029000/);
+    target = 24;
+    controller.renderLevelUp({});
+    assert.match(section.innerHTML, /203545730/);
+    target = 23;
+    controller.renderLevelUp({});
+    assert.match(section.innerHTML, /115029000/);
+    handlers.click({ target: { closest: () => ({ dataset: { rvBudgetAction: 'all' } }) } });
+    assert.match(section.innerHTML, /213859000/);
+    endgame = true;
+    controller.renderLevelUp({});
+    assert.equal(section.hidden, true);
+    assert.equal(solves, 0);
+});

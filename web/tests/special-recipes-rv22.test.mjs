@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 const webDir = path.resolve(__dirname, '..');
 
 test('SPECIAL_RECIPES contains RV 22 Orange Flower Rice Drink', () => {
-    assert.equal(SPECIAL_RECIPES.length, 7, 'Should have exactly 7 special recipes');
+    assert.equal(SPECIAL_RECIPES.length, 8, 'Should have exactly 8 special recipes');
     const rv22Recipe = SPECIAL_RECIPES.find(r => r.name === 'orange_flower_rice_drink');
     assert.ok(rv22Recipe, 'orange_flower_rice_drink must be present in SPECIAL_RECIPES');
     assert.equal(rv22Recipe.facility, 'Blazing Stove');

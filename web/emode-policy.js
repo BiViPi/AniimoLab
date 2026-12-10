@@ -1,5 +1,5 @@
 // Pure E-mode calculations shared by the optimizer flow and worksheet controller.
-import { FACILITIES, getFacilityUnitWatts, simpleSetup } from './facility-config.js?v=aniimolab_v53';
+import { FACILITIES, getFacilityUnitWatts, simpleSetup } from './facility-config.js?v=aniimolab_rv25';
 
 export const EMODE_PRIORITY = [
     'Jukebox Dryer',
@@ -787,7 +787,7 @@ export function autoAllocateEmode(homeLevel, maxWatts, activeProducingCounts = n
 
     // During RV12-21 LevelUp, Mine and Well use spare wattage before optional
     // processors: at 1.2x their 25-minute electric cycle matches ordinary Lv.3.
-    // RV22 keeps its own existing end-game order.
+    // Endgame keeps its own order.
     const allocationOrder = homeLevel >= 12 && homeLevel <= 21
         ? ['Well', 'Mine', ...EMODE_PRIORITY.filter(name => name !== 'Well' && name !== 'Mine')]
         : EMODE_PRIORITY;

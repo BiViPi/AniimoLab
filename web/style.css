@@ -8971,3 +8971,18 @@ body.light .partition-modal-footer .btn-primary:hover {
     border-radius: 4px;
     color: var(--accent, #00f5a0);
 }
+.rv-budget { margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 1.25rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.rv-budget h3 { margin: 0; font-size: 1.125rem; }
+.rv-budget-header p { margin: .35rem 0 0; color: var(--text-muted); }
+.rv-budget-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .85rem 1rem; margin: 1rem 0; padding: .9rem; background: var(--border); border-radius: .6rem; }
+.rv-budget-summary dt, .rv-budget-row small { color: var(--text-muted); font-size: .875rem; }
+.rv-budget-summary dd { margin: .2rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.rv-budget-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+.rv-budget-actions button { border: 1px solid var(--border); border-radius: .45rem; padding: .45rem .7rem; background: transparent; color: var(--text); cursor: pointer; }
+.rv-budget-actions button:hover, .rv-budget-row:hover { background: var(--border); }
+.rv-budget fieldset { border: 0; margin: 1rem 0 0; padding: 0; min-width: 0; }
+.rv-budget legend { padding: 0; margin-bottom: .35rem; font-weight: 700; }
+.rv-budget-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .5rem .35rem; border-bottom: 1px solid var(--border); cursor: pointer; }
+.rv-budget-row input { margin: 0; }
+.rv-budget-row small { display: block; }
+.rv-budget-row strong { overflow-wrap: anywhere; }

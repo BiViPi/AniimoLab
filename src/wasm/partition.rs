@@ -116,7 +116,7 @@ pub(crate) fn sync_overrides_into_emode_counts(
 }
 
 /// Partitions the highest tier of `Mine` into `Mine (Electric)`, `Mine (Prismana)`, and `Mine (Manual)`
-/// when at RV 20-22, `max_mine_level >= 5`, or when a fixed Mine override is present.
+/// when at RV 20-25, `max_mine_level >= 5`, or when a fixed Mine override is present.
 pub(crate) fn partition_mine(
     input: &JsPlanInput,
     crew: Option<&Crew>,
@@ -131,7 +131,7 @@ pub(crate) fn partition_mine(
         .iter()
         .any(|o| o.facility == "Mine" && (o.electric_count > 0 || o.specialist_count > 0));
     let home_level = input.home_level.unwrap_or(0);
-    let use_gatherer_modes = (12..=22).contains(&home_level)
+    let use_gatherer_modes = (12..=25).contains(&home_level)
         || (home_level == 0 && max_mine_level >= 5)
         || has_mine_override;
     let total_top_mines = if use_gatherer_modes && max_mine_level > 0 {
@@ -238,7 +238,7 @@ pub(crate) fn partition_well(
 ) -> Result<(), String> {
     let max_well_level = facility_counts.get_level("Well");
     let home_level = input.home_level.unwrap_or(0);
-    let use_gatherer_modes = (12..=22).contains(&home_level) || home_level == 0;
+    let use_gatherer_modes = (12..=25).contains(&home_level) || home_level == 0;
     let total_target_wells = if use_gatherer_modes && max_well_level >= 3 {
         facility_counts.get_tier_count("Well", max_well_level)
     } else {

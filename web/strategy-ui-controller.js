@@ -1,3 +1,6 @@
+import { RV_UPGRADE_PREVIEW_DATA } from './rv-upgrade-preview-data.js?v=1';
+import { buildUpgradePreviewMarkup, computeUpgradePreviewSummary, createDefaultSelection } from './rv-upgrade-preview.js?v=1';
+
 export function createStrategyUIController({
     document = typeof window !== 'undefined' ? window.document : null,
     window: win = typeof window !== 'undefined' ? window : null,
@@ -7,7 +10,7 @@ export function createStrategyUIController({
     isLevelUpStrategy = () => true,
     levelUpCosts = {},
     levelUpChains = {},
-    maxHomeLevel = 22,
+    maxHomeLevel = 25,
     rateUnitSeconds = {},
     renderSeason,
     renderPriorities,
@@ -17,6 +20,7 @@ export function createStrategyUIController({
     formatNumber = n => String(n),
     formatRate = n => String(n),
     getItemDisplayName = name => name,
+    getFacilityDisplayName = name => name,
     isVietnamese = () => {
         const lang = win?.i18n?.getLang?.();
         return lang === 'vi';
@@ -123,6 +127,7 @@ export function createStrategyUIController({
     }
 
     function attachStrategyHandlers() {
+        attachBudgetHandlers();
         if (typeof createStrategyFormController !== 'function') return;
         createStrategyFormController({
             document,
@@ -170,6 +175,46 @@ export function createStrategyUIController({
         return `${mins}m`;
     }
 
+    const budgetSelections = new Map();
+    let activeBudget = null;
+
+    function renderBudget(section) {
+        section.hidden = !activeBudget;
+        if (!activeBudget) return;
+        const { target, rows, nominal, effective, selection } = activeBudget;
+        section.innerHTML = buildUpgradePreviewMarkup({
+            target, rows, selection,
+            summary: computeUpgradePreviewSummary(rows, selection, getLevelUpStock()?.coins, nominal, effective),
+            isVietnamese: isVietnamese(), formatNumber, formatDuration,
+            getRowName: row => row.category === 'module'
+                ? (win?.i18n?.getModuleDisplayName?.(row.name) || row.name)
+                : getFacilityDisplayName(row.name),
+        });
+    }
+
+    function attachBudgetHandlers() {
+        const section = document?.getElementById?.('rv-upgrade-preview-section');
+        if (!section) return;
+        section.addEventListener('change', event => {
+            const id = event.target.dataset?.rvBudgetId;
+            if (!activeBudget || !id) return;
+            if (event.target.checked) activeBudget.selection.add(id);
+            else activeBudget.selection.delete(id);
+            renderBudget(section);
+            section.querySelector(`[data-rv-budget-id="${id}"]`)?.focus();
+        });
+        section.addEventListener('click', event => {
+            const action = event.target?.closest?.('[data-rv-budget-action]')?.dataset?.rvBudgetAction;
+            if (!activeBudget || !action) return;
+            for (const row of activeBudget.rows) {
+                if (action === 'all') activeBudget.selection.add(row.id);
+                else if (row.category !== 'rv') activeBudget.selection.delete(row.id);
+            }
+            renderBudget(section);
+            section.querySelector(`[data-rv-budget-action="${action}"]`)?.focus();
+        });
+    }
+
     function renderLevelUp(plan) {
         const card = document?.getElementById?.('level-up-card');
         const select = document?.getElementById?.('rate-unit');
@@ -194,6 +239,21 @@ export function createStrategyUIController({
                 getTableHeading: (key, fallback) => (win?.th ? win.th(key, fallback) : fallback),
             })
             : { visible: false };
+
+        const budgetSection = document?.getElementById?.('rv-upgrade-preview-section');
+        if (budgetSection) {
+            const target = planContext?.target;
+            const rows = !isRV20Endgame() && rendered?.visible ? RV_UPGRADE_PREVIEW_DATA[target] : null;
+            if (rows && !budgetSelections.has(target)) budgetSelections.set(target, createDefaultSelection(rows));
+            const coinPerSec = plan?.level_up?.requirements?.find(row => row.name === 'coins')?.per_second ?? plan?.rate_per_second;
+            const nominal = Number.isFinite(coinPerSec) ? coinPerSec * 3600 : 0;
+            activeBudget = rows ? {
+                target, rows, selection: budgetSelections.get(target),
+                nominal,
+                effective: plan?.pipeline_analysis?.effective_24h?.effective_hourly_rate,
+            } : null;
+            renderBudget(budgetSection);
+        }
 
         if (!rendered || !rendered.visible) {
             if (card?.style) card.style.display = 'none';

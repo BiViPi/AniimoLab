@@ -13,13 +13,13 @@ use super::{
     aniimo_setup_from, empty_production_plan, partition, timing, validation, JsPlanInput,
 };
 
-/// Enforces highest-tier crop rule ONLY for Woodland (to maximize Wood Blocks for level-up) at RV < 22.
+/// Enforces highest-tier crop rule ONLY for Woodland (to maximize Wood Blocks for level-up) at RV < 25.
 fn filter_woodland_for_rv(
     input: &JsPlanInput,
     facility_counts: &FacilityCounts,
     items: &mut Vec<ProductionItem>,
 ) {
-    if input.home_level.unwrap_or(1) < 22 {
+    if input.home_level.unwrap_or(1) < 25 {
         let max_woodland = facility_counts.get_level("Woodland");
         items.retain(|item| {
             if item.season.is_some() {
@@ -213,6 +213,16 @@ impl PreparedInput {
             &mut facility_counts,
             items,
         );
+        input.min_recipe_units.retain(|name, minimum| {
+            let capacity = items.iter()
+                .filter(|recipe| base_item_name(&recipe.name) == name
+                    && recipe.production_time > 0.0
+                    && recipe.module_requirement.as_ref().is_none_or(|(module, level)| module_levels.can_use(module, *level)))
+                .map(|recipe| facility_counts.capacity_at_level(&recipe.facility, recipe.facility_level))
+                .max().unwrap_or(0);
+            *minimum = (*minimum).min(capacity);
+            *minimum > 0
+        });
         let fixed_recipe_units = fixed_recipe_units(&input, &items, &facility_counts)?;
 
         Ok(PreparedInput {

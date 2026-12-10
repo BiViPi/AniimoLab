@@ -49,6 +49,7 @@ function computeStageSignature(payload) {
         const requiredEmodeTiers = JSON.stringify(data.required_emode_tiers || []);
         const modules = JSON.stringify(data.modules || {});
         const season = Boolean(data.season);
+        const minRecipeUnits = JSON.stringify(data.min_recipe_units || {});
         const byproducts = Boolean(data.prioritize_byproducts);
         const priorities = JSON.stringify(data.priorities || []);
         const levelUp = JSON.stringify(data.level_up || null);
@@ -61,7 +62,7 @@ function computeStageSignature(payload) {
         const workers = JSON.stringify(data.workers || {});
         const currency = data.currency || '';
         const exclude = JSON.stringify(data.exclude || []);
-        return `${facs}|${emodeCounts}|${emodeTiers}|${emodeFacs}|${requiredEmodeTiers}|${quotas}|${overrides}|${fixedPlanLines}|${modules}|${season}|${byproducts}|${priorities}|${levelUp}|${cap}|${homeLevel}|${powerRate}|${poles}|${aniimo}|${aniimoLevels}|${workers}|${currency}|${exclude}`;
+        return `${facs}|${emodeCounts}|${emodeTiers}|${emodeFacs}|${requiredEmodeTiers}|${quotas}|${overrides}|${fixedPlanLines}|${modules}|${season}|${minRecipeUnits}|${byproducts}|${priorities}|${levelUp}|${cap}|${homeLevel}|${powerRate}|${poles}|${aniimo}|${aniimoLevels}|${workers}|${currency}|${exclude}`;
     } catch {
         return Math.random().toString();
     }
@@ -126,11 +127,11 @@ async function exactPlanJson(pkg, payload, step = () => {}, first = () => {}) {
     const { exact_byproduct_problems, exact_priority_problem, exact_level_up_problem, exact_problem, exact_plan } = pkg;
     const request = JSON.parse(payload);
     const policy = request.strategy_policy
-        || (request.level_up ? 'level_up' : (request.home_level === 22 ? 'endgame' : 'level_up'));
+        || (request.level_up ? 'level_up' : (request.home_level === 25 ? 'endgame' : 'level_up'));
     if (policy !== 'level_up' && policy !== 'endgame') {
         throw new Error(`unsupported strategy policy: ${policy}`);
     }
-    // RV22 Endgame and RV1–21 LevelUp are separate orchestration paths. Keep the exact
+    // RV25 Endgame and RV1–24 LevelUp are separate orchestration paths. Keep the exact
     // MILP engine shared, but never let persisted Endgame priorities enter a LevelUp solve.
     if (policy === 'level_up') {
         request.priorities = [];
@@ -412,8 +413,11 @@ self.onmessage = async (event) => {
                 const request = JSON.parse(payload);
                 const hasFixedPlan = (request.fixed_plan_lines || []).length > 0;
                 const hasRequiredEmodeTiers = (request.required_emode_tiers || []).some(tier => (tier.count || 0) > 0);
-                if (request.aniimo?.startsWith('roster') || hasFixedPlan || hasRequiredEmodeTiers) {
-                    const reason = hasRequiredEmodeTiers
+                const hasMinRecipeUnits = Object.values(request.min_recipe_units || {}).some(count => count > 0);
+                if (request.aniimo?.startsWith('roster') || hasFixedPlan || hasRequiredEmodeTiers || hasMinRecipeUnits) {
+                    const reason = hasMinRecipeUnits
+                        ? `Could not keep the required seasonal plots: ${fallbackReason}.`
+                        : hasRequiredEmodeTiers
                         ? `Could not keep the required E-mode production lines: ${fallbackReason}.`
                         : hasFixedPlan
                         ? `Could not re-mode the existing layout without changing its production lines: ${fallbackReason}.`

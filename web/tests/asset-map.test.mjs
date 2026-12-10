@@ -78,7 +78,7 @@ test('renderItemIcon emits <img> tag referencing local WebP path for all 33 RV 2
 });
 
 test('every slug in LOCAL_HOMELAND_ITEMS has an existing non-empty WebP file on disk', () => {
-    assert.equal(LOCAL_HOMELAND_ITEMS.size, 62);
+    assert.equal(LOCAL_HOMELAND_ITEMS.size, 91);
     for (const slug of LOCAL_HOMELAND_ITEMS) {
         const filePath = path.join(HOMELAND_IMAGES_DIR, `aniimo-${slug}-homeland.webp`);
         assert.equal(

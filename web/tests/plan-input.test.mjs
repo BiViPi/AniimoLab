@@ -47,8 +47,9 @@ test('plan input builder applies crop, quick recipe, event plot, and facility re
         'palm_bark', 'chestnut', 'walnut', 'quick_lemon', 'pearl', 'wheat',
     ]);
     assert.equal(input.exclude.includes('apple'), false);
-    assert.equal(input.facilities.Farmland[0].count, 8);
-    assert.equal(input.facilities['Blazing Stove'][0].count, 2);
+    assert.equal(input.facilities.Farmland[0].count, 12);
+    assert.equal(input.facilities['Blazing Stove'][0].count, 3);
+    assert.deepEqual(input.min_recipe_units, { frostpine_needles: 2, baby_ginger: 1 });
     assert.equal(input.facilities.Woodland[0].count, 3);
     assert.deepEqual(input.power_grid_rate, 0.8);
     assert.equal(input.production_aniimo_cap, 18);
@@ -71,6 +72,7 @@ test('plan input builder applies non-season woodland exclusion and reserves no p
     assert.equal(input.facilities.Farmland[0].count, 12);
     assert.equal(input.facilities['Blazing Stove'][0].count, 3);
     assert.equal(input.season, false);
+    assert.deepEqual(input.min_recipe_units, {});
 });
 
 test('plan input builder returns fresh facility state for each invocation', () => {
@@ -92,7 +94,7 @@ test('plan input builder returns fresh facility state for each invocation', () =
     assert.equal(second.facilities.Farmland[0].count, 2);
 });
 
-test('plan input builder deducts Woodland for crop 1 and Farmland for crop 2 plus extraFarmlandPlots', () => {
+test('plan input builder preserves full Woodland and Farmland capacity and sets seasonal minima', () => {
     const builder = createPlanInputBuilder(makeDependencies({
         crop1Facility: 'Woodland',
         crop2Facility: 'Farmland',
@@ -108,6 +110,9 @@ test('plan input builder deducts Woodland for crop 1 and Farmland for crop 2 plu
         getSeasonFacilityUsage: () => ({ 'Claw Game Cooker': 1 }),
     }));
     const input = builder();
-    assert.equal(input.facilities.Woodland[0].count, 1);
-    assert.equal(input.facilities.Farmland[0].count, 7);
+    assert.equal(input.facilities.Woodland[0].count, 3);
+    assert.equal(input.facilities.Farmland[0].count, 12);
+    assert.deepEqual(input.min_recipe_units, { frostpine_needles: 2, baby_ginger: 3 });
+    const clamped = createPlanInputBuilder(makeDependencies({ getSeasonRadishPlots: () => 8, getSeasonPepperPlots: () => 20 }))();
+    assert.deepEqual(clamped.min_recipe_units, { frostpine_needles: 3, baby_ginger: 12 });
 });
