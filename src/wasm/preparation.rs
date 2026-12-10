@@ -136,7 +136,18 @@ impl PreparedInput {
         // 2. Load embedded items & apply RV 1-19 Woodland filter
         let mut items = embedded_items();
         if input.season {
-            items.extend(embedded_season_items());
+            let mut season_items = embedded_season_items();
+            let woodland_lv = facility_counts.get_level("Woodland") as usize;
+            const WOOD_BYPRODUCT_BY_LV: [u32; 7] = [1, 8, 21, 47, 75, 122, 197];
+            if woodland_lv > 0 {
+                let scaled = WOOD_BYPRODUCT_BY_LV[(woodland_lv - 1).min(WOOD_BYPRODUCT_BY_LV.len() - 1)];
+                for item in &mut season_items {
+                    if base_item_name(&item.name) == "frostpine_needles" {
+                        item.byproduct = Some(("Wood Blocks".to_string(), scaled));
+                    }
+                }
+            }
+            items.extend(season_items);
         }
         items.retain(|item| !input.exclude.iter().any(|name| name == base_item_name(&item.name)));
         filter_woodland_for_rv(&input, &facility_counts, &mut items);

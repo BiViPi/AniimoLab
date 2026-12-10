@@ -1,4 +1,4 @@
-import { buildInfeasibleExplanationMarkup as defaultBuildInfeasibleExplanationMarkup } from './infeasible-explanation.js?v=aniimolab_v1';
+import { buildInfeasibleExplanationMarkup as defaultBuildInfeasibleExplanationMarkup } from './infeasible-explanation.js?v=aniimolab_v2';
 
 export function createInfeasibleViewController({
     document = typeof window !== 'undefined' ? window.document : null,
@@ -47,9 +47,9 @@ export function createInfeasibleViewController({
             isLevelUp,
             targetRv: isLevelUp ? levelUpTarget() : null,
             isSeason,
-            wantsSauce: isSeason && (selectedSeasonDishes?.has?.('wonder_sweet_and_spicy_sauce') || selectedSeasonDishes?.has?.('umbral_sweet_and_spicy_sauce')),
-            wantsHotpot: isSeason && (selectedSeasonDishes?.has?.('wonder_pumpkin_pot') || selectedSeasonDishes?.has?.('umbral_hot_pot')),
-            hasSpecialGinseng: unlockedSpecial?.has?.('ginseng_congee'),
+            wantsSauce: isSeason && (selectedSeasonDishes?.has?.('gingerbread_man') || selectedSeasonDishes?.has?.('pine_needle_ginger_candy')),
+            wantsHotpot: isSeason && (selectedSeasonDishes?.has?.('pine_needle_ginger_candy') || selectedSeasonDishes?.has?.('gingerbread_base')),
+            hasSpecialGinseng: unlockedSpecial?.has?.('ginseng_porridge') || unlockedSpecial?.has?.('ginseng_congee'),
             eventPlots: isSeason ? seasonRadishPlots + seasonPepperPlots : 0,
             seasonRadishPlots,
             seasonPepperPlots,

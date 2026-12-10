@@ -273,41 +273,36 @@ fn exact_level_up_processes_spare_byproducts() {
     assert!(net["coarse_sifted_ore"] * seconds > 150.0, "ore {}", net["coarse_sifted_ore"] * seconds);
 }
 
-/// Every item plus the Harvest Moon Festival's.
+/// Every item plus Starfrost Ode's.
 fn load_items_with_season() -> Option<Vec<ProductionItem>> {
     let mut items = load_items()?;
-    let text = std::fs::read_to_string("data/magical_wonder_night.csv").expect("season data");
+    let text = std::fs::read_to_string("data/starfrost_ode.csv").expect("season data");
     let mut season = aniimax::data::parse_season(&text).expect("season parses");
+    aniimax::models::add_uncovered_variants(&mut season);
     aniimax::models::apply_watering(&mut season);
     items.extend(season);
     Some(items)
 }
 
-// Moonray Wheat is treated as unlimited, so season seeds cost nothing a plan counts and all six
-// plots grow Moondew Radish or Waxing Moon Pepper (8 a batch, 74 coins each), far more per plot
-// than potato.
 #[test]
 fn exact_season_crops_fill_every_plot() {
     let Some(items) = load_items_with_season() else { return };
-    let counts = FacilityCounts::only(&[("Farmland", 6, 2)]);
+    let counts = FacilityCounts::only(&[("Farmland", 6, 2), ("Heat Furnace", 1, 1)]);
     let plan = solve_and_check(&items, &counts, &ModuleLevels::default());
-    let grow = items.iter().find(|i| i.name == "magic_pumpkin").unwrap().production_time;
-    let expected = 6.0 * 8.0 * 61.0 / grow;
+    let grow = items.iter().find(|i| i.name == "baby_ginger").unwrap().production_time;
+    let expected = 6.0 * 8.0 * 98.0 / grow;
     assert!((plan.rate_per_second - expected).abs() < 1e-9, "got {}, expected {expected}", plan.rate_per_second);
 }
 
-// Points as a priority: every season crop sold raw counts 1, which beats cooking 16 of them into
-// something worth 8 at most, so the most points is all six plots sold raw. The coin plan that has
-// to keep that many points is then the same as the best coin plan.
 #[test]
 fn exact_season_points_are_a_priority() {
     let Some(items) = load_items_with_season() else { return };
-    let counts = FacilityCounts::only(&[("Farmland", 6, 2), ("Simmering Pot", 1, 1), ("Tidewhisper Sandcastle", 1, 1)]);
+    let counts = FacilityCounts::only(&[("Farmland", 6, 2), ("Heat Furnace", 1, 1), ("Simmering Pot", 1, 1), ("Tidewhisper Sandcastle", 1, 1)]);
     let modules = ModuleLevels::default();
     let points = aniimax::models::SEASON_POINTS;
     let most = solve_exact(&items, points, &counts, &modules, Goal::Earn { floors: &[] }, None, None).unwrap();
     assert!(most.proven_optimal);
-    let grow = items.iter().find(|i| i.name == "magic_pumpkin").unwrap().production_time;
+    let grow = items.iter().find(|i| i.name == "baby_ginger").unwrap().production_time;
     assert!((most.rate_per_second - 6.0 * 8.0 * 1.0 / grow).abs() < 1e-9, "{} points a second", most.rate_per_second);
     check_plan(&most, &items, points, &counts, &modules, None).expect("points plan passes its re-check");
     let floors = vec![(points.to_string(), most.rate_per_second)];
@@ -324,7 +319,7 @@ fn exact_season_points_are_a_priority() {
 #[test]
 fn exact_target_streams_add_up_to_the_rate() {
     let Some(items) = load_items_with_season() else { return };
-    let counts = FacilityCounts::only(&[("Farmland", 6, 2), ("Woodland", 4, 2), ("Jukebox Dryer", 1, 2)]);
+    let counts = FacilityCounts::only(&[("Farmland", 6, 2), ("Heat Furnace", 1, 1), ("Woodland", 4, 2), ("Sunlamp", 1, 1), ("Jukebox Dryer", 1, 2)]);
     let plan = solve_and_check(&items, &counts, &ModuleLevels::default());
     for target in ["Wood Blocks", aniimax::models::SEASON_POINTS] {
         let streams = aniimax::exact::target_streams(&plan, &items, target);

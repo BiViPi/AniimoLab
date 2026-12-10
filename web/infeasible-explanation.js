@@ -8,31 +8,35 @@ export function buildInfeasibleExplanationMarkup(options) {
 
     if (wantsSauce && hasSpecialGinseng) {
         causes.push({
-            icons: [renderFacilityIcon('Simmering Pot'), renderItemIcon('ginseng_congee'), renderItemIcon(options.wantsSauceItem || 'wonder_sweet_and_spicy_sauce')],
-            title: isVi ? 'Tranh chấp Nồi hầm (Simmering Pot)' : 'Simmering Pot Contention',
+            icons: [renderFacilityIcon('Simmering Pot'), renderItemIcon('ginseng_porridge'), renderItemIcon(options.wantsSauceItem || 'pine_needle_ginger_candy')],
+            title: isVi ? 'Tranh chấp Nồi Hầm (Simmering Pot)' : 'Simmering Pot Contention',
             desc: isVi
-                ? `Bạn sở hữu <strong>${ownedCounts['Simmering Pot'] || 2} Nồi hầm</strong>, nhưng đang bị yêu cầu đồng thời bởi <strong>Cháo nhân sâm</strong> và <strong>Sốt cay ngọt hắc ám</strong>. Solver không thể đáp ứng cả hai món cùng lúc với tài nguyên hiện tại.`
-                : `You own <strong>${ownedCounts['Simmering Pot'] || 2} Simmering Pots</strong>, but they are requested by both <strong>Ginseng Porridge</strong> and <strong>Umbral Sweet and Spicy Sauce</strong> simultaneously.`,
+                ? `Bạn sở hữu <strong>${ownedCounts['Simmering Pot'] || 2} Nồi Hầm</strong>, nhưng đang bị yêu cầu đồng thời bởi <strong>Cháo Nhân Sâm</strong> và công thức sự kiện (<strong>Đường Phèn</strong>). Solver không thể đáp ứng cả hai cùng lúc với tài nguyên hiện tại.`
+                : `You own <strong>${ownedCounts['Simmering Pot'] || 2} Simmering Pots</strong>, but they are requested by both <strong>Ginseng Porridge</strong> and event <strong>Rock Candy</strong> simultaneously.`,
         });
     }
 
     if (wantsHotpot) {
         causes.push({
-            icons: [renderFacilityIcon('Blazing Stove'), renderItemIcon(options.wantsHotpotItem || 'wonder_pumpkin_pot')],
-            title: isVi ? 'Chiếm dụng Bếp lửa lớn (Blazing Stove)' : 'Blazing Stove Fully Occupied',
+            icons: [renderFacilityIcon('Blazing Stove'), renderItemIcon(options.wantsHotpotItem || 'pine_needle_ginger_candy')],
+            title: isVi ? 'Chiếm dụng Bếp Lò Rực Lửa (Blazing Stove)' : 'Blazing Stove Fully Occupied',
             desc: isVi
-                ? `Bạn chỉ sở hữu <strong>1 Bếp lửa lớn</strong>. Món sự kiện <strong>Lẩu hắc ám</strong> đã chiếm trọn cơ sở này, khiến các công thức sản xuất hoặc chuỗi cung ứng chính không thể hoạt động.`
-                : `You only have <strong>1 Blazing Stove</strong>. The event dish <strong>Umbral Hot Pot</strong> fully locks it down, starving standard recipes.`,
+                ? `Bạn chỉ sở hữu <strong>${ownedCounts['Blazing Stove'] || 1} Bếp Lò Rực Lửa</strong>. Món sự kiện đang chiếm trọn cơ sở này, khiến các công thức sản xuất hoặc chuỗi cung ứng chính không thể hoạt động.`
+                : `You only have <strong>${ownedCounts['Blazing Stove'] || 1} Blazing Stove</strong>. The event recipe fully locks it down, starving standard recipes.`,
         });
     }
 
     if (isSeason && eventPlots >= 4) {
+        const c1LabelVi = options.crop1ShortVi || 'Lá Thông';
+        const c2LabelVi = options.crop2ShortVi || 'Gừng Non';
+        const c1LabelEn = options.crop1ShortEn || 'Frostpine';
+        const c2LabelEn = options.crop2ShortEn || 'Baby Ginger';
         causes.push({
-            icons: [renderFacilityIcon('Farmland'), renderItemIcon(options.crop1Slug || 'magic_pumpkin'), renderItemIcon(options.crop2Slug || 'memory_lanternfruit')],
-            title: isVi ? 'Diện tích đất canh tác Farmland bị thu hẹp' : 'Farmland Crop Saturation',
+            icons: [renderFacilityIcon('Woodland'), renderFacilityIcon('Farmland'), renderItemIcon(options.crop1Slug || 'frostpine_needles'), renderItemIcon(options.crop2Slug || 'baby_ginger')],
+            title: isVi ? 'Diện tích Đất Rừng Cây / Đất Nông Trại bị thu hẹp' : 'Woodland / Farmland Plot Saturation',
             desc: isVi
-                ? `Đã dành <strong>${eventPlots}/${totalFarmland} ô đất</strong> (${seasonRadishPlots} ô Củ cải & ${seasonPepperPlots} ô Ớt) cho nông sản sự kiện. Số ô đất còn lại (${totalFarmland - eventPlots} ô) không đủ để trồng nguyên liệu cho các sản phẩm chính và mục tiêu nâng cấp.${eventPlots > 10 ? ' Mức tối ưu khuyến nghị cho các cơ sở chế biến là 5 Củ cải & 5 Ớt (tổng 10 ô); việc chọn từ 6 Củ cải & 6 Ớt trở lên (12 ô) sẽ làm tắc nghẽn chuỗi cung ứng và bóp nghẹt diện tích nâng cấp.' : ''}`
-                : `Allocated <strong>${eventPlots}/${totalFarmland} plots</strong> (${seasonRadishPlots} Radish & ${seasonPepperPlots} Pepper) to festival crops, leaving insufficient plots (${totalFarmland - eventPlots}) for core production and level-up.${eventPlots > 10 ? ' The sweet spot capacity is 5 Radish & 5 Pepper (10 plots); picking 6+ each (12+ plots) causes supply saturation and starves level-up materials.' : ''}`,
+                ? `Đã dành <strong>${eventPlots} ô đất</strong> (${seasonRadishPlots} ô ${c1LabelVi} & ${seasonPepperPlots} ô ${c2LabelVi}; tổng Đất Nông Trại: ${totalFarmland} ô). Số ô đất còn lại không đủ để trồng nguyên liệu cho các sản phẩm chính và mục tiêu nâng cấp.`
+                : `Allocated <strong>${eventPlots} plots</strong> (${seasonRadishPlots} ${c1LabelEn} & ${seasonPepperPlots} ${c2LabelEn}; total Farmland: ${totalFarmland}), leaving insufficient plots for core production and level-up.`,
         });
     }
 
@@ -61,12 +65,12 @@ export function buildInfeasibleExplanationMarkup(options) {
         recommendations.push(`
             <li class="infeasible-rec-item">
                 <span>💡</span>
-                <span>${isVi ? 'Đổi sang món sự kiện tối ưu nhất:' : 'Switch to the highest-yield event dish:'} <strong>${isVi ? 'Đĩa tiệc mùa màng' : 'Harvest Platter'}</strong> ${renderItemIcon('harvest_platter')} (${isVi ? 'chế biến tại Bàn chế tạo' : 'at Crafting Table'} ${renderFacilityIcon('Crafting Table')}), giá bán cao nhất (5.290 coin/đĩa) và không tranh chấp Nồi hầm hay Bếp lửa lớn.</span>
+                <span>${isVi ? 'Ưu tiên công thức sự kiện ít xung đột cơ sở:' : 'Switch to a low-contention event recipe:'} <strong>${isVi ? 'Nhà Bánh Gừng Lá Thông' : 'Pine Needle Gingerbread House'}</strong> ${renderItemIcon('pine_needle_gingerbread_house')} (${isVi ? 'chế biến tại Bàn Kỹ Nghệ' : 'at Crafting Table'} ${renderFacilityIcon('Crafting Table')}) ${isVi ? 'hoặc' : 'or'} <strong>${isVi ? 'Tất Bánh Gừng Hình Người' : 'Gingerbread Man Stocking'}</strong> ${renderItemIcon('gingerbread_man_stocking')} (${isVi ? 'tại Khung Cửi Ngựa Gỗ' : 'at Joy Wheel Loom'} ${renderFacilityIcon('Joy Wheel Loom')}).</span>
             </li>
         `);
         if (wantsHotpot || wantsSauce) {
-            const dishToDrop = wantsHotpot ? 'umbral_hot_pot' : 'umbral_sweet_and_spicy_sauce';
-            const dishName = wantsHotpot ? (isVi ? 'Lẩu hắc ám' : 'Umbral Hot Pot') : (isVi ? 'Sốt cay ngọt hắc ám' : 'Umbral Sweet and Spicy Sauce');
+            const dishToDrop = wantsHotpot ? 'pine_needle_ginger_candy' : 'gingerbread_man';
+            const dishName = wantsHotpot ? (isVi ? 'Kẹo Gừng Lá Thông' : 'Pine Needle Ginger Candy') : (isVi ? 'Bánh Gừng Hình Người' : 'Gingerbread Man');
             recommendations.push(`
                 <li class="infeasible-rec-item">
                     <span>💡</span>
@@ -78,7 +82,7 @@ export function buildInfeasibleExplanationMarkup(options) {
             recommendations.push(`
                 <li class="infeasible-rec-item">
                     <span>💡</span>
-                    <span>${isVi ? 'Cân bằng lại số ô đất sự kiện:' : 'Rebalance festival plots:'} ${isVi ? `Hạ số ô Củ cải (${seasonRadishPlots}) và Ớt (${seasonPepperPlots}) xuống mức cân bằng lý tưởng (<strong>5 ô Củ cải & 5 ô Ớt</strong>, hoặc 4 & 4) để giải phóng thêm diện tích Farmland cho chuỗi nguyên liệu nâng cấp RV.` : `Lower Radish and Pepper plots to the optimal sweet spot (<strong>5 Radish & 5 Pepper</strong>, or 4 & 4) to free farmland for level-up materials.`}</span>
+                    <span>${isVi ? 'Cân bằng lại số ô đất sự kiện:' : 'Rebalance festival plots:'} ${isVi ? `Giảm số ô ${options.crop1ShortVi || 'Lá Thông'} (${seasonRadishPlots}) và ${options.crop2ShortVi || 'Gừng Non'} (${seasonPepperPlots}) xuống mức cân bằng để giải phóng diện tích cho chuỗi nguyên liệu nâng cấp RV.` : `Lower ${options.crop1ShortEn || 'Frostpine'} (${seasonRadishPlots}) and ${options.crop2ShortEn || 'Baby Ginger'} (${seasonPepperPlots}) plots to free capacity for level-up materials.`}</span>
                 </li>
             `);
         }

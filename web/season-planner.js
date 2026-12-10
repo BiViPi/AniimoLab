@@ -1,4 +1,71 @@
 // Pure season optimization policies. Page state, recipe data, and names are injected.
+
+function defaultUtilityCapacityPerUnit(facility, currentSetup) {
+    const level = currentSetup?.[facility]?.[0]?.level;
+    if (facility === 'Well') {
+        return (level === undefined || level >= 3) ? (17 / 1800) : (8 / 1800);
+    }
+    if (facility === 'Dewy House') {
+        return (level === undefined || level >= 2) ? (12 / 1800) : (4 / 2250);
+    }
+    if (facility === 'Nimbus Bed') {
+        return (level === undefined || level >= 2) ? (6 / 1800) : (4 / 2250);
+    }
+    return Infinity;
+}
+
+function computeUtilityCap(info, currentSetup, utilityCapacityPerUnit) {
+    if (!info.utilityDemand) return Infinity;
+    let cap = Infinity;
+    for (const [facility, needPerCraft] of Object.entries(info.utilityDemand)) {
+        if (!needPerCraft || needPerCraft <= 0) continue;
+        const dedicated = info.facilityUsage?.[facility] ?? 1;
+        const perUnitCap = utilityCapacityPerUnit?.[facility] ?? defaultUtilityCapacityPerUnit(facility, currentSetup);
+        if (Number.isFinite(perUnitCap)) {
+            cap = Math.min(cap, (dedicated * perUnitCap) / needPerCraft);
+        }
+    }
+    return cap;
+}
+
+function evaluateDishOnSupply({
+    info,
+    radishPerSec,
+    pepperPerSec,
+    crop1SellValue,
+    crop2SellValue,
+    baselineRate,
+    currentSetup,
+    utilityCapacityPerUnit,
+}) {
+    const maxFacilityCapacity = 1 / (info.cycleTime || 203);
+    const utilityCap = computeUtilityCap(info, currentSetup, utilityCapacityPerUnit);
+    let availableUnits = 0;
+    if (info.radish > 0 && info.pepper > 0) {
+        availableUnits = Math.min(radishPerSec / info.radish, pepperPerSec / info.pepper);
+    } else if (info.radish > 0) {
+        availableUnits = radishPerSec / info.radish;
+    } else if (info.pepper > 0) {
+        availableUnits = pepperPerSec / info.pepper;
+    }
+
+    const maxUnits = Math.max(0, Math.min(availableUnits, maxFacilityCapacity, utilityCap));
+    const rawRate = maxUnits * (info.radish * crop1SellValue + info.pepper * crop2SellValue);
+    const secondaryCostRate = maxUnits * (info.secondaryRawCost || 0);
+    const maxRate = maxUnits * info.sellValue;
+    const extraGain = maxRate - rawRate;
+    const netExtraGain = extraGain - secondaryCostRate;
+    const share = maxRate / (baselineRate + maxRate);
+    return {
+        ...info,
+        maxUnits,
+        maxRate,
+        extraGain,
+        netExtraGain,
+        share,
+    };
+}
+
 export function selectOptimalSeasonDishes({
     seasonActive,
     radishPlots,
@@ -9,15 +76,18 @@ export function selectOptimalSeasonDishes({
     planRateEstimate = 40,
     crop1SellValue = 74,
     crop2SellValue = 74,
+    crop1CycleTime = 1200,
+    crop2CycleTime = 1200,
+    crop1Yield = 8,
+    crop2Yield = 8,
+    utilityCapacityPerUnit = null,
 }) {
     if (!seasonActive || (radishPlots <= 0 && pepperPlots <= 0)) return [];
     const userChecked = selectedRecipes || [];
     if (userChecked.length === 0) return [];
 
-    const cycleTime = 1200;
-    const yieldPerHarvest = 8;
-    const radishPerSec = (radishPlots * yieldPerHarvest) / cycleTime;
-    const pepperPerSec = (pepperPlots * yieldPerHarvest) / cycleTime;
+    const radishPerSec = (radishPlots * crop1Yield) / crop1CycleTime;
+    const pepperPerSec = (pepperPlots * crop2Yield) / crop2CycleTime;
     const currentSetup = getCurrentSetup();
     const hasSufficientFacilities = dish => {
         const usage = dish.facilityUsage || { [dish.facility]: 1 };
@@ -26,40 +96,28 @@ export function selectOptimalSeasonDishes({
         );
     };
 
-    const evaluated = [];
     const baselineRate = Math.max(15, planRateEstimate || 40);
+    const evaluated = [];
     for (const recipe of userChecked) {
         const info = dishData[recipe.name];
         if (!info || !hasSufficientFacilities(info)) continue;
 
-        const maxFacilityCapacity = 1 / (info.cycleTime || 203);
-        let availableUnits = 0;
-        let rawRate = 0;
-        if (info.radish > 0 && info.pepper > 0) {
-            availableUnits = Math.min(radishPerSec / info.radish, pepperPerSec / info.pepper);
-            rawRate = Math.min(availableUnits, maxFacilityCapacity) * (info.radish * crop1SellValue + info.pepper * crop2SellValue);
-        } else if (info.radish > 0) {
-            availableUnits = radishPerSec / info.radish;
-            rawRate = Math.min(availableUnits, maxFacilityCapacity) * (info.radish * crop1SellValue);
-        } else if (info.pepper > 0) {
-            availableUnits = pepperPerSec / info.pepper;
-            rawRate = Math.min(availableUnits, maxFacilityCapacity) * (info.pepper * crop2SellValue);
-        }
-
-        const maxUnits = Math.min(availableUnits, maxFacilityCapacity);
-        const maxRate = maxUnits * info.sellValue;
-        const extraGain = maxRate - rawRate;
-        const share = maxRate / (baselineRate + maxRate);
-        if (extraGain > 0 && share >= 0.02 && maxUnits > 1e-7) {
-            evaluated.push({ ...info, maxUnits, maxRate, extraGain, share });
+        const ev = evaluateDishOnSupply({
+            info,
+            radishPerSec,
+            pepperPerSec,
+            crop1SellValue,
+            crop2SellValue,
+            baselineRate,
+            currentSetup,
+            utilityCapacityPerUnit,
+        });
+        if (ev.netExtraGain > 0 && ev.share >= 0.02 && ev.maxUnits > 1e-7) {
+            evaluated.push(ev);
         }
     }
     if (evaluated.length === 0) return [];
 
-    evaluated.sort((a, b) => b.maxRate - a.maxRate || b.points - a.points);
-    if (evaluated.length === 1) return [evaluated[0]];
-
-    const [top1, top2] = evaluated;
     const hasFacilityConflict = (dishA, dishB) => {
         const usageA = dishA.facilityUsage || { [dishA.facility]: 1 };
         const usageB = dishB.facilityUsage || { [dishB.facility]: 1 };
@@ -70,21 +128,55 @@ export function selectOptimalSeasonDishes({
         return false;
     };
 
-    const areComplementarySingles =
-        (top1.radish > 0 && top1.pepper === 0 && top2.pepper > 0 && top2.radish === 0) ||
-        (top1.pepper > 0 && top1.radish === 0 && top2.radish > 0 && top2.pepper === 0);
-    if (areComplementarySingles && !hasFacilityConflict(top1, top2)) return [top1, top2];
+    // Global 1-or-2 dish search maximizing netExtraGain (tie-break: maxRate, then points/sec)
+    let bestCombo = null;
+    let bestScore = [-Infinity, -Infinity, -Infinity];
 
-    if (top1.radish > 0 && top1.pepper > 0) {
-        if (radishPlots > pepperPlots) {
-            const singleRadish = evaluated.find(dish => dish.radish > 0 && dish.pepper === 0 && !hasFacilityConflict(top1, dish));
-            if (singleRadish && singleRadish.share >= 0.02) return [top1, singleRadish];
-        } else if (pepperPlots > radishPlots) {
-            const singlePepper = evaluated.find(dish => dish.pepper > 0 && dish.radish === 0 && !hasFacilityConflict(top1, dish));
-            if (singlePepper && singlePepper.share >= 0.02) return [top1, singlePepper];
+    const isBetter = (score, best) => {
+        const eps = 1e-6;
+        if (Math.abs(score[0] - best[0]) > eps) return score[0] > best[0];
+        if (Math.abs(score[1] - best[1]) > eps) return score[1] > best[1];
+        return score[2] > best[2] + eps;
+    };
+
+    for (const dishA of evaluated) {
+        const score1 = [dishA.netExtraGain, dishA.maxRate, dishA.points * dishA.maxUnits];
+        if (isBetter(score1, bestScore)) {
+            bestScore = score1;
+            bestCombo = [dishA];
+        }
+
+        const remR = Math.max(0, radishPerSec - dishA.maxUnits * dishA.radish);
+        const remP = Math.max(0, pepperPerSec - dishA.maxUnits * dishA.pepper);
+        if (remR <= 1e-7 && remP <= 1e-7) continue;
+
+        for (const dishB of evaluated) {
+            if (dishB.name === dishA.name || hasFacilityConflict(dishA, dishB)) continue;
+            const evalB = evaluateDishOnSupply({
+                info: dishB,
+                radishPerSec: remR,
+                pepperPerSec: remP,
+                crop1SellValue,
+                crop2SellValue,
+                baselineRate,
+                currentSetup,
+                utilityCapacityPerUnit,
+            });
+            if (evalB.netExtraGain <= 0 || evalB.share < 0.02 || evalB.maxUnits <= 1e-7) continue;
+
+            const score2 = [
+                dishA.netExtraGain + evalB.netExtraGain,
+                dishA.maxRate + evalB.maxRate,
+                dishA.points * dishA.maxUnits + evalB.points * evalB.maxUnits,
+            ];
+            if (isBetter(score2, bestScore)) {
+                bestScore = score2;
+                bestCombo = [dishA, evalB];
+            }
         }
     }
-    return [top1];
+
+    return bestCombo || [];
 }
 
 export function getSeasonFacilityUsage(dishes) {
@@ -98,8 +190,15 @@ export function getSeasonFacilityUsage(dishes) {
     return usage;
 }
 
-export function calculateOptimalSeasonPlots(dishes, formatDishName = name => name) {
+export function calculateOptimalSeasonPlots(dishes, formatDishName = name => name, options = {}) {
     if (!dishes || dishes.length === 0) return { radish: 0, pepper: 0, dishNames: [] };
+
+    const crop1CycleTime = options.crop1CycleTime || 1200;
+    const crop2CycleTime = options.crop2CycleTime || 1200;
+    const crop1Yield = options.crop1Yield || 8;
+    const crop2Yield = options.crop2Yield || 8;
+    const maxCrop1Plots = options.maxCrop1Plots ?? 10;
+    const maxCrop2Plots = options.maxCrop2Plots ?? 10;
 
     let requiredRadishPerSec = 0;
     let requiredPepperPerSec = 0;
@@ -107,16 +206,19 @@ export function calculateOptimalSeasonPlots(dishes, formatDishName = name => nam
     for (const dish of dishes) {
         dishNames.push(formatDishName(dish.name));
         const maxFacilityUnits = 1 / (dish.cycleTime || 203);
-        if (dish.radish > 0) requiredRadishPerSec += dish.radish * maxFacilityUnits;
-        if (dish.pepper > 0) requiredPepperPerSec += dish.pepper * maxFacilityUnits;
+        const utilityCap = computeUtilityCap(dish, options.currentSetup, options.utilityCapacityPerUnit);
+        const effectiveUnits = Math.min(maxFacilityUnits, utilityCap);
+        if (dish.radish > 0) requiredRadishPerSec += dish.radish * effectiveUnits;
+        if (dish.pepper > 0) requiredPepperPerSec += dish.pepper * effectiveUnits;
     }
 
-    const yieldPerSecPerPlot = 8 / 1200;
-    let optimalRadish = requiredRadishPerSec > 0 ? Math.round(requiredRadishPerSec / yieldPerSecPerPlot) : 0;
-    let optimalPepper = requiredPepperPerSec > 0 ? Math.round(requiredPepperPerSec / yieldPerSecPerPlot) : 0;
+    const yieldPerSec1 = crop1Yield / crop1CycleTime;
+    const yieldPerSec2 = crop2Yield / crop2CycleTime;
+    let optimalRadish = requiredRadishPerSec > 0 ? Math.round(requiredRadishPerSec / yieldPerSec1) : 0;
+    let optimalPepper = requiredPepperPerSec > 0 ? Math.round(requiredPepperPerSec / yieldPerSec2) : 0;
     if (optimalRadish >= 5 && optimalRadish <= 6) optimalRadish = 5;
     if (optimalPepper >= 5 && optimalPepper <= 6) optimalPepper = 5;
-    optimalRadish = Math.max(0, Math.min(10, optimalRadish));
-    optimalPepper = Math.max(0, Math.min(10, optimalPepper));
+    optimalRadish = Math.max(0, Math.min(maxCrop1Plots, optimalRadish));
+    optimalPepper = Math.max(0, Math.min(maxCrop2Plots, optimalPepper));
     return { radish: optimalRadish, pepper: optimalPepper, dishNames };
 }

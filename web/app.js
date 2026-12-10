@@ -3,14 +3,14 @@
 import {
     FACILITIES, FACILITY_CATEGORIES, FACILITY_CATEGORY_BY_NAME, FACILITY_FOOTPRINTS, HOMELAND_PLOTS, HOMELAND_PLOT_SIZE,
     MAX_HOME_LEVEL, ANIIMO_MAX, simpleSetup,
-    LEVEL_UP_COSTS, LEVEL_UP_CHAINS, SPECIAL_RECIPES, SEASON, SEASON_RECIPES, ANIIPOD_TIERS, PERSONALITY_PAIRS, personalityLetter, opposedPersonality,
+    LEVEL_UP_COSTS, LEVEL_UP_CHAINS, SPECIAL_RECIPES, SEASON, SEASON_RECIPES, SEASON_DISH_DATA, ANIIPOD_TIERS, PERSONALITY_PAIRS, personalityLetter, opposedPersonality,
     FACILITY_POWER_WATTS, FACILITY_BASE_WATTS, getFacilityUnitWatts, DEFAULT_GENERATOR_WATTS, GENERATOR_WATTS_BY_HOME_LEVEL, GENERATOR_CAPACITY_OPTIONS,
     POWER_PROFILES_BY_RV, getPowerProfile,
     LAYOUT_DISTRICTS, getFacilityDistrict,
     CROP_HARVEST_ABILITY, getCropHarvestAbility,
-} from './facility-config.js?v=aniimolab_v53';
+} from './facility-config.js?v=aniimolab_v55';
 import { renderAniimoWorkerCard, renderAniimoTasksCluster, renderRosterWorkerBadge, getWorkerForLevel, getFacilitySpecificWorker, ABILITY_THEMES } from './aniimo-data.js?v=aniimolab_v54';
-import { renderFacilityIcon, renderItemIcon, renderHomelandSvgFacility, getFacilityIconUrl, HOMELAND_ASSET_MANIFEST } from './asset-map.js?v=aniimolab_v54';
+import { renderFacilityIcon, renderItemIcon, renderHomelandSvgFacility, getFacilityIconUrl, HOMELAND_ASSET_MANIFEST } from './asset-map.js?v=aniimolab_v55';
 import {
     EMODE_PRIORITY,
     actualEmodeCounts as countActualEmodeUnits,
@@ -32,7 +32,7 @@ import { createFastResolveController } from './fast-resolve-controller.js?v=anii
 import { createTimeToGoalController } from './time-to-goal-controller.js?v=aniimolab_v1';
 import { buildImprovementRankingMarkup } from './improvement-ranking-renderer.js?v=aniimolab_v1';
 import { createRecipeSearchController } from './recipe-search-controller.js?v=aniimolab_v1';
-import { createInsightsRenderer } from './insights-renderer.js?v=aniimolab_v1';
+import { createInsightsRenderer } from './insights-renderer.js?v=aniimolab_v2';
 import { tipAttrs, createTooltipController } from './tooltip-controller.js?v=aniimolab_v1';
 import { createFacilitiesModalController } from './facilities-modal-controller.js?v=aniimolab_v1';
 import { createFacilityPartitionDialogController } from './facility-partition-dialog.js?v=aniimolab_v1';
@@ -40,7 +40,7 @@ import { createAniimoSummaryController } from './aniimo-summary-controller.js?v=
 import { ANIIMO_RESIDENT_FACILITIES as RESIDENT_FACILITIES } from './aniimo-resident-crew.js?v=aniimolab_v1';
 import { createAniimoSetupUIController } from './aniimo-setup-ui.js?v=aniimolab_v1';
 import { createStrategyUIController } from './strategy-ui-controller.js?v=aniimolab_v1';
-import { createSeasonPlotsAdvisoryController } from './season-plots-advisory.js?v=aniimolab_v1';
+import { createSeasonPlotsAdvisoryController } from './season-plots-advisory.js?v=aniimolab_v2';
 import { createPlanSolveController } from './plan-solve-controller.js?v=aniimolab_v2';
 import { createPlanDisplayController } from './plan-display-controller.js?v=aniimolab_v1';
 import { createGoalDisplayController } from './goal-display-controller.js?v=aniimolab_v1';
@@ -48,20 +48,20 @@ import { madeBy as calculateMadeBy, timeToMake as calculateTimeToMake } from './
 import { createRateDisplayController } from './rate-display-controller.js?v=aniimolab_v1';
 import { buildGoalAlsoViewModel } from './goal-also-renderer.js?v=aniimolab_v1';
 import { createAniimoSetupController } from './plan-controller.js?v=aniimolab_v53';
-import { runPlanPruning } from './plan-pruning.js?v=aniimolab_v3';
+import { runPlanPruning } from './plan-pruning.js?v=aniimolab_v4';
 import { solvePlanWithEmode } from './emode-solve-pipeline.js?v=aniimolab_v1';
 import { normalizePlanFacilityCounts as normalizePlanFacilityCountsModule } from './plan-normalization.js?v=aniimolab_v7';
 import { buildStrategyPlanInput as buildStrategyPlanInputModule } from './plan-strategy.js?v=aniimolab_v1';
-import { createPlanInputBuilder } from './plan-input.js?v=aniimolab_v1';
+import { createPlanInputBuilder } from './plan-input.js?v=aniimolab_v2';
 import {
     selectOptimalSeasonDishes as selectOptimalSeasonDishesPolicy,
     getSeasonFacilityUsage as summarizeSeasonFacilityUsage,
     calculateOptimalSeasonPlots as calculateOptimalSeasonPlotsPolicy,
-} from './season-planner.js?v=aniimolab_v1';
-import { integrateSeasonPlan as integrateSeasonPlanModule } from './season-plan-integration.js?v=aniimolab_v1';
-import { createSeasonController } from './season-controller.js?v=aniimolab_v1';
+} from './season-planner.js?v=aniimolab_v2';
+import { integrateSeasonPlan as integrateSeasonPlanModule } from './season-plan-integration.js?v=aniimolab_v2';
+import { createSeasonController } from './season-controller.js?v=aniimolab_v2';
 import { createRecipeTableRenderer } from './recipe-table-renderer.js?v=aniimolab_v1';
-import { splitEnvironmentRowsByUnit as splitEnvironmentRowsByUnitPolicy } from './homeland-layout-view.js?v=aniimolab_v3';
+import { splitEnvironmentRowsByUnit as splitEnvironmentRowsByUnitPolicy } from './homeland-layout-view.js?v=aniimolab_v4';
 import { createHomelandUIController } from './homeland-ui-controller.js?v=aniimolab_v2';
 import { renderGoalTargetOptions } from './goal-details-renderer.js?v=aniimolab_v1';
 import { createProductionSummaryViewController } from './production-summary-view.js?v=aniimolab_v2';
@@ -79,7 +79,7 @@ import { buildFarmSupplyInsight } from './farm-supply-insight.js?v=aniimolab_v1'
 import { buildWoodlandInsight } from './woodland-insight.js?v=aniimolab_v1';
 import { buildRejectedInsight } from './rejected-insight.js?v=aniimolab_v1';
 import { buildLogisticsInsight } from './logistics-insight.js?v=aniimolab_v1';
-import { STORAGE_KEY, applySavedFields, attachPersistedFieldAutosave, buildSavedConfig, persistSavedConfig, readSavedConfig, removeSavedConfig, restoreSavedState } from './config-storage.js?v=aniimolab_v1';
+import { STORAGE_KEY, applySavedFields, attachPersistedFieldAutosave, buildSavedConfig, persistSavedConfig, readSavedConfig, removeSavedConfig, restoreSavedState } from './config-storage.js?v=aniimolab_v2';
 import { createRecipeFilterController } from './recipe-filter-controller.js?v=aniimolab_v1';
 import { createPriorityController } from './priority-controller.js?v=aniimolab_v1';
 import { createStrategyFormController } from './strategy-form-controller.js?v=aniimolab_v1';
@@ -87,7 +87,7 @@ import { createSpecialRecipeController } from './special-recipe-controller.js?v=
 import { createHomeLevelController } from './home-level-controller.js?v=aniimolab_v1';
 import { buildPriorityListMarkup } from './priority-renderer.js?v=aniimolab_v1';
 import { buildLevelUpStrategyViewModel, getLevelUpStockAmount, getLevelUpStockNames } from './level-up-strategy-renderer.js?v=aniimolab_v1';
-import { createInfeasibleViewController } from './infeasible-view.js?v=aniimolab_v1';
+import { createInfeasibleViewController } from './infeasible-view.js?v=aniimolab_v2';
 import { createFacilityPlanViewController } from './facility-plan-view.js?v=aniimolab_v3';
 import {
     ITEM_NAMES,
@@ -102,7 +102,7 @@ import {
     prettyItem,
     prettyReason,
     goalName,
-} from './display-formatters.js?v=aniimolab_v1';
+} from './display-formatters.js?v=aniimolab_v2';
 import { createImprovementCandidateBuilder, createImprovementRankingController, calculateImprovementGain, buildImprovementRankingViewModel } from './improvement-ranking.js?v=aniimolab_v3';
 export { EMODE_PRIORITY };
 
@@ -1278,7 +1278,7 @@ function attachRosterHandlers() { rosterUIController.attachRosterHandlers(); }
 export function renderRosterSummary(plan, options = {}) { return rosterUIController.renderRosterSummary(plan, options); }
 
 // --- Season (Lễ hội Trung Thu / Harvest Moon Festival) -------------------------------------
-export const HARVEST_MOON_END = new Date(SEASON.endTime || '2026-12-09T19:59:00Z').getTime();
+export const HARVEST_MOON_END = new Date(SEASON.endTime || '2027-01-20T23:59:59Z').getTime();
 
 export function isSeasonExpired() {
     return Date.now() >= HARVEST_MOON_END;
@@ -1297,7 +1297,7 @@ export function updateSeasonTitleCountdown() {
     const titleEl = document.getElementById('season-title-text') || document.querySelector('.season-title');
     if (!titleEl) return;
     const isVi = window.i18n && window.i18n.getLang() === 'vi';
-    const baseTitle = isVi ? (SEASON.nameVi || 'Sự kiện Đêm Kỳ Diệu') : (SEASON.name || 'Magical Wonder Night');
+    const baseTitle = isVi ? (SEASON.nameVi || 'Khúc Ca Tinh Sương') : (SEASON.name || 'Starfrost Ode');
 
     if (!SEASON.dataVerified) {
         titleEl.textContent = `${baseTitle} (${isVi ? 'Đang chờ cập nhật dữ liệu chính thức sau bảo trì 29/10' : 'Pending official game data after Oct 29 maintenance'})`;
@@ -1311,7 +1311,7 @@ export function updateSeasonTitleCountdown() {
 
     const rem = getSeasonRemaining();
     if (!rem) return;
-    const deadline = isVi ? '03:59 10/12/2026' : '03:59 Dec 10, 2026';
+    const deadline = isVi ? '06:59 21/01/2027' : '23:59 Jan 20, 2027 UTC';
     let timeStr = '';
     if (rem.days > 0) {
         timeStr = isVi ? `còn ${rem.days} ngày ${rem.hours} giờ` : `${rem.days}d ${rem.hours}h left`;
@@ -1352,6 +1352,13 @@ const seasonController = createSeasonController({
     getHomeLevel: selectedHomeLevel,
     simpleSetup,
     getLanguage: () => window.i18n && window.i18n.getLang() === 'vi' ? 'vi' : 'en',
+    crop1Facility: SEASON.crops?.radish?.facility || 'Woodland',
+    crop2Facility: SEASON.crops?.pepper?.facility || 'Farmland',
+    crop1ShortVi: SEASON.crops?.radish?.shortVi || 'Lá Thông',
+    crop2ShortVi: SEASON.crops?.pepper?.shortVi || 'Gừng Non',
+    crop1ShortEn: SEASON.crops?.radish?.shortEn || 'Frostpine',
+    crop2ShortEn: SEASON.crops?.pepper?.shortEn || 'Baby Ginger',
+    seasonNameVi: SEASON.nameVi || 'Khúc Ca Tinh Sương',
     updateTitleCountdown: updateSeasonTitleCountdown,
     renderItemIcon,
     getItemDisplayName,
@@ -1650,382 +1657,7 @@ function renderSeedTable(plan) {
 function renderProfitBreakdown(plan) {
     return productionSummaryViewController.renderProfitBreakdown(plan);
 }
-// Metadata for Harvest Moon festival dishes
-export const SEASON_DISH_DATA = {
-    // === Magical Wonder Night Dishes ===
-    sea_salt_roasted_pumpkin: {
-        name: 'sea_salt_roasted_pumpkin',
-        facility: 'Claw Game Cooker',
-        radish: 8,
-        pepper: 0,
-        sellValue: 1180,
-        points: 8,
-        cycleTime: 108,
-        facilityUsage: {
-            'Claw Game Cooker': 1,
-            'Tidewhisper Sandcastle': 1
-        },
-        requiresSeaSalt: true,
-        protectedItems: ['sea_salt', 'quick_sea_salt']
-    },
-    magic_pumpkin_lantern: {
-        name: 'magic_pumpkin_lantern',
-        facility: 'Crafting Table',
-        radish: 8,
-        pepper: 0,
-        sellValue: 650,
-        points: 8,
-        cycleTime: 54,
-        facilityUsage: {
-            'Crafting Table': 1
-        },
-        protectedItems: []
-    },
-    magic_pumpkin_cake: {
-        name: 'magic_pumpkin_cake',
-        facility: 'Blazing Stove',
-        radish: 8,
-        pepper: 0,
-        sellValue: 1120,
-        points: 10,
-        cycleTime: 108,
-        facilityUsage: {
-            'Blazing Stove': 1,
-            'Carousel Mill': 1
-        },
-        requiresPolishedRice: true,
-        protectedItems: ['milled_rice'],
-        prepChain: [
-            {
-                facility: 'Carousel Mill',
-                item_name: 'milled_rice',
-                cycleTime: 54,
-                reasonVi: 'Sơ chế Gạo xay cho Bánh bí ngô kỳ diệu',
-                reasonEn: 'Prep Milled Rice for Magic Pumpkin Cake'
-            }
-        ]
-    },
-    golden_lantern_pumpkin_soup: {
-        name: 'golden_lantern_pumpkin_soup',
-        facility: 'Simmering Pot',
-        radish: 8,
-        pepper: 8,
-        sellValue: 1830,
-        points: 20,
-        cycleTime: 162,
-        facilityUsage: {
-            'Simmering Pot': 1,
-            'Well': 1
-        },
-        requiresFreshWater: true,
-        protectedItems: ['fresh_water', 'quick_fresh_water']
-    },
-    honey_glazed_pumpkin_cup: {
-        name: 'honey_glazed_pumpkin_cup',
-        facility: 'Blazing Stove',
-        radish: 8,
-        pepper: 8,
-        sellValue: 4430,
-        points: 4,
-        cycleTime: 270,
-        facilityUsage: {
-            'Blazing Stove': 1,
-            'Claw Game Cooker': 1,
-            'Pickling Jar': 1,
-            'Simmering Pot': 1,
-            'Tidewhisper Sandcastle': 1
-        },
-        requiresSeaSalt: true,
-        requiresRockCandy: true,
-        protectedItems: ['sea_salt', 'quick_sea_salt', 'rock_candy', 'quick_rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water'],
-        prepChain: [
-            {
-                facility: 'Claw Game Cooker',
-                item_name: 'sea_salt_roasted_pumpkin',
-                cycleTime: 108,
-                reasonVi: 'Sơ chế Bí ngô nướng muối biển cho Cốc bí ngô phủ mật ong',
-                reasonEn: 'Prep Sea Salt Roasted Pumpkin for Honey Glazed Pumpkin Cup'
-            },
-            {
-                facility: 'Pickling Jar',
-                item_name: 'candied_lanternfruit',
-                cycleTime: 162,
-                reasonVi: 'Sơ chế Quả đèn lồng bọc đường cho Cốc bí ngô phủ mật ong',
-                reasonEn: 'Prep Candied Lanternfruit for Honey Glazed Pumpkin Cup'
-            }
-        ]
-    },
-    candied_lanternfruit: {
-        name: 'candied_lanternfruit',
-        facility: 'Pickling Jar',
-        radish: 0,
-        pepper: 8,
-        sellValue: 2260,
-        points: 8,
-        cycleTime: 162,
-        facilityUsage: {
-            'Pickling Jar': 1,
-            'Simmering Pot': 1,
-            'Well': 1
-        },
-        requiresRockCandy: true,
-        requiresFreshWater: true,
-        protectedItems: ['rock_candy', 'quick_rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water'],
-        prepChain: [
-            {
-                facility: 'Simmering Pot',
-                item_name: 'rock_candy',
-                cycleTime: 108,
-                is_emode: true,
-                reasonVi: 'Sơ chế Đường phèn cho Quả đèn lồng bọc đường',
-                reasonEn: 'Prep Rock Candy for Candied Lanternfruit'
-            }
-        ]
-    },
-    memory_lantern: {
-        name: 'memory_lantern',
-        facility: 'Crafting Table',
-        radish: 0,
-        pepper: 8,
-        sellValue: 1220,
-        points: 8,
-        cycleTime: 108,
-        facilityUsage: {
-            'Crafting Table': 1,
-            'Joy Wheel Loom': 1
-        },
-        requiresCottonThread: true,
-        protectedItems: ['cotton_thread', 'cotton'],
-        prepChain: [
-            {
-                facility: 'Joy Wheel Loom',
-                item_name: 'cotton_thread',
-                cycleTime: 54,
-                reasonVi: 'Sơ chế Sợi bông cho Đèn lồng ký ức',
-                reasonEn: 'Prep Cotton Thread for Memory Lantern'
-            }
-        ]
-    },
-    gleam_fruit_nectar: {
-        name: 'gleam_fruit_nectar',
-        facility: 'Bouncy Brew Keg',
-        radish: 0,
-        pepper: 8,
-        sellValue: 1180,
-        points: 10,
-        cycleTime: 108,
-        facilityUsage: {
-            'Bouncy Brew Keg': 1,
-            'Well': 1
-        },
-        requiresFreshWater: true,
-        protectedItems: ['fresh_water', 'quick_fresh_water']
-    },
-    glowfruit_lantern_set: {
-        name: 'glowfruit_lantern_set',
-        facility: 'Crafting Table',
-        radish: 8,
-        pepper: 8,
-        sellValue: 2710,
-        points: 4,
-        cycleTime: 162,
-        facilityUsage: {
-            'Crafting Table': 1,
-            'Joy Wheel Loom': 1
-        },
-        prepChain: [
-            {
-                facility: 'Crafting Table',
-                item_name: 'magic_pumpkin_lantern',
-                cycleTime: 54,
-                reasonVi: 'Sơ chế Đèn lồng bí ngô kỳ diệu cho Bộ đèn lồng quả phát sáng',
-                reasonEn: 'Prep Magic Pumpkin Lantern for Glowfruit Lantern Set'
-            },
-            {
-                facility: 'Crafting Table',
-                item_name: 'memory_lantern',
-                cycleTime: 108,
-                reasonVi: 'Sơ chế Đèn lồng ký ức cho Bộ đèn lồng quả phát sáng',
-                reasonEn: 'Prep Memory Lantern for Glowfruit Lantern Set'
-            }
-        ]
-    },
-    sparkling_fruit_juice: {
-        name: 'gleam_fruit_nectar',
-        facility: 'Bouncy Brew Keg',
-        radish: 0,
-        pepper: 8,
-        sellValue: 1180,
-        points: 10,
-        cycleTime: 108,
-        facilityUsage: {
-            'Bouncy Brew Keg': 1,
-            'Well': 1
-        },
-        requiresFreshWater: true,
-        protectedItems: ['fresh_water', 'quick_fresh_water']
-    },
-    glowing_lantern_set: {
-        name: 'glowfruit_lantern_set',
-        facility: 'Crafting Table',
-        radish: 8,
-        pepper: 8,
-        sellValue: 2710,
-        points: 4,
-        cycleTime: 162,
-        facilityUsage: {
-            'Crafting Table': 1,
-            'Joy Wheel Loom': 1
-        },
-        prepChain: [
-            {
-                facility: 'Crafting Table',
-                item_name: 'magic_pumpkin_lantern',
-                cycleTime: 54,
-                reasonVi: 'Sơ chế Đèn lồng bí ngô kỳ diệu cho Bộ đèn lồng quả phát sáng',
-                reasonEn: 'Prep Magic Pumpkin Lantern for Glowfruit Lantern Set'
-            },
-            {
-                facility: 'Crafting Table',
-                item_name: 'memory_lantern',
-                cycleTime: 108,
-                reasonVi: 'Sơ chế Đèn lồng ký ức cho Bộ đèn lồng quả phát sáng',
-                reasonEn: 'Prep Memory Lantern for Glowfruit Lantern Set'
-            }
-        ]
-    },
-    harvest_platter: {
-        name: 'harvest_platter',
-        facility: 'Crafting Table',
-        radish: 8,
-        pepper: 8,
-        sellValue: 5290,
-        points: 8,
-        cycleTime: 203,
-        // Chuỗi cơ sở bắt buộc trong game:
-        // 1. Nồi hầm làm Kẹo đá (Mía + Nước ngọt)
-        // 2. Bếp lửa lớn làm Củ cải sấy lát (Củ cải + Kẹo đá)
-        // 3. Lâu đài cát làm Muối biển nhanh
-        // 4. Bếp gắp thú nướng Ớt trăng (Ớt + Muối biển)
-        // 5. Bàn chế tạo ghép thành Mâm cỗ trung thu (Củ cải lát + Ớt nướng)
-        facilityUsage: {
-            'Crafting Table': 1,
-            'Blazing Stove': 1,
-            'Claw Game Cooker': 1,
-            'Simmering Pot': 1,
-            'Tidewhisper Sandcastle': 1,
-            'Well': 1
-        },
-        prepChain: [
-            {
-                facility: 'Simmering Pot',
-                item_name: 'rock_candy',
-                cycleTime: 108,
-                reasonVi: 'Sơ chế Kẹo đá cho Củ cải sấy lát (Mâm cỗ trung thu)',
-                reasonEn: 'Prep Rock Candy for Radish Slices (Harvest Platter)'
-            },
-            {
-                facility: 'Blazing Stove',
-                item_name: 'moondew_radish_slices',
-                cycleTime: 203,
-                reasonVi: 'Sơ chế Củ cải sấy lát cho Mâm cỗ trung thu',
-                reasonEn: 'Prep Radish Slices for Harvest Platter'
-            },
-            {
-                facility: 'Claw Game Cooker',
-                item_name: 'roasted_waxing_moon_pepper',
-                cycleTime: 162,
-                reasonVi: 'Sơ chế Ớt nướng trăng cho Mâm cỗ trung thu',
-                reasonEn: 'Prep Roasted Pepper for Harvest Platter'
-            }
-        ]
-    },
-    umbral_sweet_and_spicy_sauce: {
-        name: 'umbral_sweet_and_spicy_sauce',
-        facility: 'Simmering Pot',
-        radish: 8,
-        pepper: 8,
-        sellValue: 2390,
-        points: 8,
-        cycleTime: 203,
-        facilityUsage: {
-            'Simmering Pot': 1,
-            'Tidewhisper Sandcastle': 1
-        }
-    },
-    umbral_pickle: {
-        name: 'umbral_pickle',
-        facility: 'Pickling Jar',
-        radish: 8,
-        pepper: 8,
-        sellValue: 2290,
-        points: 8,
-        cycleTime: 203,
-        facilityUsage: {
-            'Pickling Jar': 1,
-            'Bouncy Brew Keg': 1
-        },
-        prepChain: [
-            {
-                facility: 'Bouncy Brew Keg',
-                item_name: 'cider_vinegar',
-                cycleTime: 162,
-                reasonVi: 'Sơ chế Giấm táo cho Dưa muối chua hắc ám',
-                reasonEn: 'Prep Cider Vinegar for Umbral Pickle'
-            }
-        ]
-    },
-    umbral_hot_pot: {
-        name: 'umbral_hot_pot',
-        facility: 'Blazing Stove',
-        radish: 8,
-        pepper: 8,
-        sellValue: 2150,
-        points: 8,
-        cycleTime: 203,
-        facilityUsage: {
-            'Blazing Stove': 1,
-            'Well': 1
-        }
-    },
-    moondew_radish_slices: {
-        name: 'moondew_radish_slices',
-        facility: 'Blazing Stove',
-        radish: 8,
-        pepper: 0,
-        sellValue: 2370,
-        points: 4,
-        cycleTime: 203,
-        facilityUsage: {
-            'Blazing Stove': 1,
-            'Simmering Pot': 1,
-            'Well': 1
-        },
-        prepChain: [
-            {
-                facility: 'Simmering Pot',
-                item_name: 'rock_candy',
-                cycleTime: 108,
-                is_emode: true,
-                reasonVi: 'Sơ chế Kẹo đá cho Củ cải sấy lát',
-                reasonEn: 'Prep Rock Candy for Dried Radish Slices'
-            }
-        ]
-    },
-    roasted_waxing_moon_pepper: {
-        name: 'roasted_waxing_moon_pepper',
-        facility: 'Claw Game Cooker',
-        radish: 0,
-        pepper: 8,
-        sellValue: 1520,
-        points: 4,
-        cycleTime: 162,
-        facilityUsage: {
-            'Claw Game Cooker': 1,
-            'Tidewhisper Sandcastle': 1
-        }
-    }
-};
+export { SEASON_DISH_DATA };
 
 /**
  * Lựa chọn các món ăn sự kiện tối ưu theo các quy tắc:
@@ -2043,8 +1675,12 @@ export function selectOptimalSeasonDishes(planRateEstimate = 40) {
         dishData: SEASON_DISH_DATA,
         getCurrentSetup: () => simpleSetup(selectedHomeLevel()).facilities,
         planRateEstimate,
-        crop1SellValue: SEASON.crops?.radish?.sellValue ?? 61,
-        crop2SellValue: SEASON.crops?.pepper?.sellValue ?? 61,
+        crop1SellValue: SEASON.crops?.radish?.sellValue ?? 82,
+        crop2SellValue: SEASON.crops?.pepper?.sellValue ?? 98,
+        crop1CycleTime: SEASON.crops?.radish?.cycleTime ?? 1800,
+        crop2CycleTime: SEASON.crops?.pepper?.cycleTime ?? 1800,
+        crop1Yield: SEASON.crops?.radish?.yieldPerHarvest ?? 8,
+        crop2Yield: SEASON.crops?.pepper?.yieldPerHarvest ?? 8,
     });
 }
 
@@ -2104,6 +1740,8 @@ const buildPlanInputValuesFromPage = createPlanInputBuilder({
     isQuickRecipeUnlocked,
     selectOptimalSeasonDishes,
     getSeasonFacilityUsage,
+    crop1Facility: SEASON.crops?.radish?.facility || 'Woodland',
+    crop2Facility: SEASON.crops?.pepper?.facility || 'Farmland',
     getActivePriorities: activePriorities,
     getLevelUpInput: levelUpInput,
     getPowerGridRate,
@@ -2141,14 +1779,20 @@ function integrateSeasonPlan(plan) {
         selectedHomeLevel,
         isQuickRecipeUnlocked,
         crops: SEASON.crops,
-        crop1Slug: SEASON.crops?.radish?.slug || 'magic_pumpkin',
-        crop2Slug: SEASON.crops?.pepper?.slug || 'memory_lanternfruit',
-        crop1SellValue: SEASON.crops?.radish?.sellValue ?? 61,
-        crop2SellValue: SEASON.crops?.pepper?.sellValue ?? 61,
-        crop1Points: SEASON.crops?.radish?.points ?? 2,
-        crop2Points: SEASON.crops?.pepper?.points ?? 2,
+        crop1Slug: SEASON.crops?.radish?.slug || 'frostpine_needles',
+        crop2Slug: SEASON.crops?.pepper?.slug || 'baby_ginger',
+        crop1Facility: SEASON.crops?.radish?.facility || 'Woodland',
+        crop2Facility: SEASON.crops?.pepper?.facility || 'Farmland',
+        crop1CycleTime: SEASON.crops?.radish?.cycleTime ?? 1800,
+        crop2CycleTime: SEASON.crops?.pepper?.cycleTime ?? 1800,
+        crop1Yield: SEASON.crops?.radish?.yieldPerHarvest ?? 8,
+        crop2Yield: SEASON.crops?.pepper?.yieldPerHarvest ?? 8,
+        crop1SellValue: SEASON.crops?.radish?.sellValue ?? 82,
+        crop2SellValue: SEASON.crops?.pepper?.sellValue ?? 98,
+        crop1Points: SEASON.crops?.radish?.points ?? 1,
+        crop2Points: SEASON.crops?.pepper?.points ?? 1,
         crop1Environment: SEASON.crops?.radish?.environment || 'Adequate',
-        crop2Environment: SEASON.crops?.pepper?.environment || 'Adequate',
+        crop2Environment: SEASON.crops?.pepper?.environment || 'Warm',
         seasonName: SEASON.name,
         seasonNameVi: SEASON.nameVi,
         isSeasonUnverified: !SEASON.dataVerified,
@@ -2182,7 +1826,13 @@ export function normalizePlanFacilityCounts(plan, options = {}) {
  * Cân bằng chính xác giữa năng lực tiêu thụ của cơ sở chế biến và diện tích đất Farmland dành cho cây trồng giá trị cao (Nhân sâm).
  */
 export function calculateOptimalSeasonPlots(dishes, homeLevel) {
-    return calculateOptimalSeasonPlotsPolicy(dishes, prettyItem);
+    return calculateOptimalSeasonPlotsPolicy(dishes, prettyItem, {
+        crop1CycleTime: SEASON.crops?.radish?.cycleTime ?? 1800,
+        crop2CycleTime: SEASON.crops?.pepper?.cycleTime ?? 1800,
+        crop1Yield: SEASON.crops?.radish?.yieldPerHarvest ?? 8,
+        crop2Yield: SEASON.crops?.pepper?.yieldPerHarvest ?? 8,
+        currentSetup: simpleSetup(homeLevel || selectedHomeLevel()).facilities,
+    });
 }
 
 const seasonPlotsAdvisoryController = createSeasonPlotsAdvisoryController({
@@ -2199,6 +1849,12 @@ const seasonPlotsAdvisoryController = createSeasonPlotsAdvisoryController({
     saveInputsToStorage,
     runFindPlan,
     getLanguage: () => window.i18n && window.i18n.getLang() === 'vi' ? 'vi' : 'en',
+    crop1ShortVi: SEASON.crops?.radish?.shortVi || 'Lá Thông',
+    crop2ShortVi: SEASON.crops?.pepper?.shortVi || 'Gừng Non',
+    crop1ShortEn: SEASON.crops?.radish?.shortEn || 'Frostpine',
+    crop2ShortEn: SEASON.crops?.pepper?.shortEn || 'Baby Ginger',
+    crop1SellValue: SEASON.crops?.radish?.sellValue ?? 82,
+    crop2SellValue: SEASON.crops?.pepper?.sellValue ?? 98,
 });
 seasonPlotsAdvisoryController.attachGlobal();
 

@@ -16,6 +16,8 @@ export function createSeasonPlotsAdvisoryController({
     crop2ShortVi = 'Ớt',
     crop1ShortEn = 'Radish',
     crop2ShortEn = 'Pepper',
+    crop1SellValue = 82,
+    crop2SellValue = 98,
 }) {
     function evaluate(plan) {
         const bannerEl = document.getElementById('plots-optimization-banner');
@@ -41,8 +43,8 @@ export function createSeasonPlotsAdvisoryController({
                             <h4>${isVi ? 'Chưa chọn món chế biến Lễ hội' : 'No Festival Recipe Selected'}</h4>
                             <p>
                                 ${isVi
-                        ? `Hiện tại anh đang đặt <strong>${curR} ô ${crop1ShortVi} & ${curP} ô ${crop2ShortVi}</strong> nhưng chưa kích hoạt công thức chế biến nào. Nông sản thô chỉ bán được giá 74 coin, làm giảm hiệu suất đất trồng. Hãy chọn ít nhất 1 món ăn hoặc chuyển số ô về 0.`
-                        : `You currently have <strong>${curR} ${crop1ShortEn} & ${curP} ${crop2ShortEn} plots</strong> allocated without any active festival cooking recipe. Raw festival produce only sells for 74 coins. Consider selecting a festival recipe or setting plots to 0.`
+                        ? `Hiện tại anh đang đặt <strong>${curR} ô ${crop1ShortVi} & ${curP} ô ${crop2ShortVi}</strong> nhưng chưa kích hoạt công thức chế biến nào. Nông sản thô chỉ bán được giá ${crop1SellValue}–${crop2SellValue} coin, làm giảm hiệu suất đất trồng. Hãy chọn ít nhất 1 món ăn hoặc chuyển số ô về 0.`
+                        : `You currently have <strong>${curR} ${crop1ShortEn} & ${curP} ${crop2ShortEn} plots</strong> allocated without any active festival cooking recipe. Raw festival produce only sells for ${crop1SellValue}–${crop2SellValue} coins. Consider selecting a festival recipe or setting plots to 0.`
                     }
                             </p>
                         </div>
@@ -91,9 +93,9 @@ export function createSeasonPlotsAdvisoryController({
             gainPerHour = Math.round(overPlots * 3500);
             const estOptRate = curRatePerHour + gainPerHour;
             explanation = isVi
-                ? `Hiện tại anh đang chọn <strong>${curR} ô ${crop1ShortVi} & ${curP} ô ${crop2ShortVi}</strong> (Đạt <strong>${curRatePerHour.toLocaleString()} coin/h</strong>). Cơ sở chế biến <em>${dishListStr}</em> đã chạm trần công suất. Số ô nông sản dư thừa phải bán thô giá rẻ (74 coin), đồng thời chiếm dụng mất diện tích Farmland quý giá của Nhân sâm.<br>
+                ? `Hiện tại anh đang chọn <strong>${curR} ô ${crop1ShortVi} & ${curP} ô ${crop2ShortVi}</strong> (Đạt <strong>${curRatePerHour.toLocaleString()} coin/h</strong>). Cơ sở chế biến <em>${dishListStr}</em> đã chạm trần công suất. Số ô nông sản dư thừa phải bán thô giá rẻ (${crop1SellValue}–${crop2SellValue} coin), đồng thời chiếm dụng mất diện tích trồng cây giá trị cao.<br>
                    👉 Mức cân bằng tối ưu nhất: <strong>${optR} ô ${crop1ShortVi} & ${optP} ô ${crop2ShortVi}</strong> — Dự kiến tăng thêm <strong>+${gainPerHour.toLocaleString()} coin/h</strong> (đạt ~<strong>${estOptRate.toLocaleString()} coin/h</strong>).`
-                : `You currently have <strong>${curR} ${crop1ShortEn} & ${curP} ${crop2ShortEn} plots</strong> (${curRatePerHour.toLocaleString()} coins/h). Processing facilities for <em>${dishListStr}</em> are at maximum capacity. Excess harvest is sold raw at a discount (74 coins) while occupying valuable Farmland needed for Ginseng.<br>
+                : `You currently have <strong>${curR} ${crop1ShortEn} & ${curP} ${crop2ShortEn} plots</strong> (${curRatePerHour.toLocaleString()} coins/h). Processing facilities for <em>${dishListStr}</em> are at maximum capacity. Excess harvest is sold raw at a discount (${crop1SellValue}–${crop2SellValue} coins) while occupying valuable plots.<br>
                    👉 Optimal sweet spot: <strong>${optR} ${crop1ShortEn} & ${optP} ${crop2ShortEn} plots</strong> — Estimated gain: <strong>+${gainPerHour.toLocaleString()} coins/h</strong> (approx ~<strong>${estOptRate.toLocaleString()} coins/h</strong>).`;
         } else {
             // Chọn quá ít ô đất -> Cơ sở bị đói nguyên liệu

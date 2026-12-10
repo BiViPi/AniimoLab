@@ -29,7 +29,7 @@ export function migrateSavedConfig(data) {
         data['resource-detector-level'] = data['mineral-detector-level'];
     }
     // Season migration: detect season transition when season config exists
-    const currentSeasonId = 'magical_wonder_night';
+    const currentSeasonId = 'starfrost_ode';
     if (data.seasonId !== undefined || data['season-on'] !== undefined || data.seasonRadishPlots !== undefined) {
         if (data.seasonId !== currentSeasonId) {
             data.seasonId = currentSeasonId;

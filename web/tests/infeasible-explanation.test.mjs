@@ -35,11 +35,11 @@ test('builds specific seasonal contention, farmland and level-up causes with rem
         isLevelUp: true,
         ownedCounts: { 'Simmering Pot': 3 },
     }));
-    assert.match(html, /Tranh chấp Nồi hầm/);
-    assert.match(html, /Chiếm dụng Bếp lửa lớn/);
-    assert.match(html, /12\/30/);
+    assert.match(html, /Tranh chấp Nồi Hầm/);
+    assert.match(html, /Chiếm dụng Bếp Lò Rực Lửa/);
+    assert.match(html, /12 ô đất/);
     assert.match(html, /Xung đột mục tiêu Nâng cấp RV 13/);
-    assert.match(html, /Đĩa tiệc mùa màng/);
+    assert.match(html, /Nhà Bánh Gừng Lá Thông/);
     assert.match(html, /Bỏ chọn món đang gây tắc nghẽn/);
     assert.match(html, /Cân bằng lại số ô đất sự kiện/);
 });

@@ -141,3 +141,19 @@ test('defaults priorities when missing or invalid and leaves omitted optional st
         abilityNames: new Set(), priorityTargets: targets, personalityPairs: [],
     }), { priorities: [{ target: 'wood', on: false }, { target: 'food', on: false }] });
 });
+
+test('migrates magical_wonder_night saved config to starfrost_ode and resets stale dishes', () => {
+    const oldSaved = {
+        seasonId: 'magical_wonder_night',
+        'season-on': true,
+        seasonRadishPlots: 5,
+        seasonPepperPlots: 5,
+        selectedSeasonDishes: ['magic_pumpkin_cake'],
+    };
+    const migrated = migrateSavedConfig(oldSaved);
+    assert.equal(migrated.seasonId, 'starfrost_ode');
+    assert.equal(migrated['season-on'], false);
+    assert.equal(migrated.seasonRadishPlots, 2);
+    assert.equal(migrated.seasonPepperPlots, 2);
+    assert.equal('selectedSeasonDishes' in migrated, false);
+});

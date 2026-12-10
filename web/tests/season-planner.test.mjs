@@ -110,3 +110,68 @@ test('season plot calculation applies the sweet spot and clamps each crop to ten
     assert.equal(capped.radish, 10);
     assert.equal(capped.pepper, 0);
 });
+
+test('season planner caps throughput by utilityDemand and pairs water-limited dish with zero-water dish', () => {
+    const stocking = {
+        name: 'gingerbread_man_stocking',
+        facility: 'Joy Wheel Loom',
+        radish: 8,
+        pepper: 8,
+        sellValue: 5900,
+        points: 4,
+        cycleTime: 270,
+        secondaryRawCost: 1872,
+        utilityDemand: { Well: 34 },
+        facilityUsage: { 'Joy Wheel Loom': 2, 'Carousel Mill': 2, 'Well': 2 },
+    };
+    const house = {
+        name: 'pine_needle_gingerbread_house',
+        facility: 'Crafting Table',
+        radish: 8,
+        pepper: 8,
+        sellValue: 2990,
+        points: 12,
+        cycleTime: 162,
+        secondaryRawCost: 50,
+        facilityUsage: { 'Crafting Table': 1, 'Blazing Stove': 1, 'Carousel Mill': 1 },
+    };
+    const selected = selectOptimalSeasonDishes({
+        seasonActive: true,
+        radishPlots: 2,
+        pepperPlots: 2,
+        selectedRecipes: [{ name: 'gingerbread_man_stocking' }, { name: 'pine_needle_gingerbread_house' }],
+        dishData: { gingerbread_man_stocking: stocking, pine_needle_gingerbread_house: house },
+        getCurrentSetup: () => ({
+            'Joy Wheel Loom': [{ count: 2 }],
+            'Carousel Mill': [{ count: 3 }],
+            'Well': [{ count: 2, level: 3 }],
+            'Crafting Table': [{ count: 2 }],
+            'Blazing Stove': [{ count: 2 }],
+        }),
+        crop1SellValue: 82,
+        crop2SellValue: 98,
+        crop1CycleTime: 1800,
+        crop2CycleTime: 1800,
+    });
+    assert.deepEqual(selected.map(d => d.name), ['gingerbread_man_stocking', 'pine_needle_gingerbread_house']);
+    assert.ok(Math.abs(selected[0].maxUnits - (1 / 1800)) < 1e-9);
+});
+
+test('season plot calculation supports 1800s cycleTime and utility caps', () => {
+    const res = calculateOptimalSeasonPlots([
+        {
+            name: 'cedarwood_incense',
+            radish: 8,
+            pepper: 0,
+            cycleTime: 108,
+            utilityDemand: { 'Dewy House': 12 },
+            facilityUsage: { 'Phonolfactory Table': 1, 'Dewy House': 1 },
+        },
+    ], name => name, {
+        crop1CycleTime: 1800,
+        crop2CycleTime: 1800,
+        currentSetup: { 'Dewy House': [{ count: 1, level: 2 }] },
+    });
+    assert.equal(res.radish, 1);
+    assert.equal(res.pepper, 0);
+});

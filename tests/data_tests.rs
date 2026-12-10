@@ -112,7 +112,7 @@ fn load_items() -> Option<Vec<aniimax::models::ProductionItem>> {
     let data_dir = Path::new("data");
     data_dir.exists().then(|| {
         let mut items = load_all_data(data_dir).expect("Failed to load data");
-        for file in ["harvest_moon_festival.csv", "magical_wonder_night.csv"] {
+        for file in ["harvest_moon_festival.csv", "magical_wonder_night.csv", "starfrost_ode.csv"] {
             let season = std::fs::read_to_string(data_dir.join(file)).expect("season data");
             items.extend(aniimax::data::parse_season(&season).expect("season parses"));
         }

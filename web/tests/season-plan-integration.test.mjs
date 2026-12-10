@@ -108,3 +108,51 @@ test('season integration correctly creates Sunlamp Adequate assignment for Adequ
     assert.ok(sunlamp, 'Sunlamp Adequate assignment should be created');
     assert.equal(sunlamp.covered[0].count, 4);
 });
+
+test('season integration handles Woodland Adequate + Farmland Warm split and Starfrost Ode utilities', () => {
+    const dish = {
+        name: 'cedarwood_incense',
+        facility: 'Phonolfactory Table',
+        radish: 8,
+        pepper: 0,
+        sellValue: 2080,
+        points: 10,
+        cycleTime: 108,
+        utilityDemand: { 'Dewy House': 12 },
+        facilityUsage: { 'Phonolfactory Table': 1, 'Dewy House': 1 },
+        requiresAromathyst: true,
+    };
+    const result = integrateSeasonPlan({
+        success: true,
+        coin_items: [],
+        income_streams: [],
+        rate_per_second: 20,
+        environment_assignments: [],
+    }, makeDependencies({
+        crop1Slug: 'frostpine_needles',
+        crop2Slug: 'baby_ginger',
+        crop1Facility: 'Woodland',
+        crop2Facility: 'Farmland',
+        crop1CycleTime: 1800,
+        crop2CycleTime: 1800,
+        crop1SellValue: 82,
+        crop2SellValue: 98,
+        crop1Environment: 'Adequate',
+        crop2Environment: 'Warm',
+        getRadishPlots: () => 2,
+        getPepperPlots: () => 1,
+        selectOptimalSeasonDishes: () => [dish],
+        simpleSetup: () => ({ facilities: { 'Dewy House': [{ count: 1, level: 2 }] }, modules: { resource_detector: 3 } }),
+        isQuickRecipeUnlocked: item => item === 'aromathyst',
+    }));
+
+    const sunlamp = result.environment_assignments.find(a => a.building === 'Sunlamp' && a.mode === 'Adequate');
+    const furnace = result.environment_assignments.find(a => a.building === 'Heat Furnace' && a.mode === 'Warm');
+    assert.equal(sunlamp.covered[0].facility, 'Woodland');
+    assert.equal(sunlamp.covered[0].count, 2);
+    assert.equal(furnace.covered[0].facility, 'Farmland');
+    assert.equal(furnace.covered[0].count, 1);
+    assert.ok(result.coin_items.some(s => s.facility === 'Dewy House' && s.item_name === 'quick_aromathyst'));
+    assert.ok(result.income_streams.some(s => s.item_name === 'frostpine_needles' && s.facility === 'Woodland'));
+    assert.ok(result.income_streams.some(s => s.item_name === 'baby_ginger' && s.facility === 'Farmland'));
+});

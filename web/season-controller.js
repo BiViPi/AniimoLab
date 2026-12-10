@@ -5,14 +5,31 @@ export function createSeasonController(deps) {
         const summaryEl = deps.document.getElementById('season-plots-summary');
         if (!summaryEl) return;
         const plots = deps.getPlots();
-        const totalFarmland = deps.simpleSetup(deps.getHomeLevel()).facilities.Farmland?.[0]?.count || 32;
+        const setup = deps.simpleSetup(deps.getHomeLevel());
+        const crop1Fac = deps.crop1Facility || 'Farmland';
+        const crop2Fac = deps.crop2Facility || 'Farmland';
+        const c1Vi = deps.crop1ShortVi || 'Lá Thông';
+        const c2Vi = deps.crop2ShortVi || 'Gừng Non';
+        const c1En = deps.crop1ShortEn || 'Frostpine';
+        const c2En = deps.crop2ShortEn || 'Baby Ginger';
+        const sVi = deps.seasonNameVi || 'Khúc Ca Tinh Sương';
+
+        if (crop1Fac !== crop2Fac) {
+            const total1 = setup.facilities?.[crop1Fac]?.[0]?.count || 0;
+            const total2 = setup.facilities?.[crop2Fac]?.[0]?.count || 0;
+            const rem1 = Math.max(0, total1 - plots.radish);
+            const rem2 = Math.max(0, total2 - plots.pepper);
+            const f1Vi = crop1Fac === 'Woodland' ? 'Đất Rừng Cây' : 'Đất Nông Trại';
+            const f2Vi = crop2Fac === 'Woodland' ? 'Đất Rừng Cây' : 'Đất Nông Trại';
+            summaryEl.innerHTML = deps.getLanguage() === 'vi'
+                ? `Dành <strong>${plots.radish} ô ${f1Vi}</strong> (${c1Vi}) + <strong>${plots.pepper} ô ${f2Vi}</strong> (${c2Vi}) cho ${sVi}. Còn lại <strong>${rem1} ô ${f1Vi}</strong> &amp; <strong>${rem2} ô ${f2Vi}</strong> cho sản phẩm thường.`
+                : `Dedicated <strong>${plots.radish} ${crop1Fac}</strong> (${c1En}) + <strong>${plots.pepper} ${crop2Fac}</strong> (${c2En}) plots. Remaining: <strong>${rem1} ${crop1Fac}</strong> &amp; <strong>${rem2} ${crop2Fac}</strong> plots for standard crops.`;
+            return;
+        }
+
+        const totalFarmland = setup.facilities?.[crop1Fac]?.[0]?.count || 32;
         const used = plots.radish + plots.pepper;
         const remaining = Math.max(0, totalFarmland - used);
-        const c1Vi = deps.crop1ShortVi || 'Bí ngô';
-        const c2Vi = deps.crop2ShortVi || 'Đèn lồng';
-        const c1En = deps.crop1ShortEn || 'Pumpkin';
-        const c2En = deps.crop2ShortEn || 'Lanternfruit';
-        const sVi = deps.seasonNameVi || 'Sự kiện Đêm Kỳ Diệu';
         summaryEl.innerHTML = deps.getLanguage() === 'vi'
             ? `Dành <strong>${used} ô đất</strong> (${plots.radish} ${c1Vi} + ${plots.pepper} ${c2Vi}) cho ${sVi}. Còn lại <strong>${remaining} ô đất nông nghiệp</strong> cho nông sản thường.`
             : `Dedicated <strong>${used} plots</strong> (${plots.radish} ${c1En} + ${plots.pepper} ${c2En}) for the event. Remaining <strong>${remaining} farmland plots</strong> for standard agriculture.`;

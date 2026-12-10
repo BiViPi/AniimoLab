@@ -38,13 +38,30 @@ export function createPlanInputBuilder(deps) {
 
         if (deps.isSeasonActive()) {
             const optimalDishes = deps.selectOptimalSeasonDishes();
-            const needsRockCandy = optimalDishes.some(dish => dish.name === 'moondew_radish_slices' || dish.name === 'harvest_platter' || dish.name === 'candied_magic_pumpkin' || dish.name === 'wonder_night_platter' || dish.requiresRockCandy);
-            const sugarcanePlots = needsRockCandy ? 1 : 0;
-            const totalFarmland = facilities.Farmland?.[0]?.count || 0;
-            const dedicated = Math.min(totalFarmland, deps.getSeasonRadishPlots() + deps.getSeasonPepperPlots() + sugarcanePlots);
-            if (facilities.Farmland?.[0]) {
-                facilities.Farmland[0].count = Math.max(0, totalFarmland - dedicated);
+            const crop1Facility = deps.crop1Facility || 'Farmland';
+            const crop2Facility = deps.crop2Facility || 'Farmland';
+
+            const extraByItem = new Map();
+            for (const dish of optimalDishes) {
+                for (const extra of dish.extraFarmlandPlots || []) {
+                    extraByItem.set(extra.item, Math.max(extraByItem.get(extra.item) || 0, extra.count || 1));
+                }
+                if (!dish.extraFarmlandPlots && (dish.requiresRockCandy || dish.name === 'moondew_radish_slices' || dish.name === 'harvest_platter' || dish.name === 'candied_magic_pumpkin' || dish.name === 'wonder_night_platter')) {
+                    extraByItem.set('sugarcane', Math.max(extraByItem.get('sugarcane') || 0, 1));
+                }
             }
+            let extraFarmlandPlots = 0;
+            for (const count of extraByItem.values()) extraFarmlandPlots += count;
+
+            const deductPlots = (facilityName, plots) => {
+                if (plots <= 0 || !facilities[facilityName]?.[0]) return;
+                const avail = facilities[facilityName][0].count || 0;
+                facilities[facilityName][0].count = Math.max(0, avail - Math.min(avail, plots));
+            };
+
+            deductPlots(crop1Facility, deps.getSeasonRadishPlots());
+            deductPlots(crop2Facility, deps.getSeasonPepperPlots());
+            deductPlots('Farmland', extraFarmlandPlots);
 
             for (const [facility, count] of Object.entries(deps.getSeasonFacilityUsage())) {
                 if (facilities[facility]?.[0]) {

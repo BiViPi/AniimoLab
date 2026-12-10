@@ -40,7 +40,9 @@ export const FACILITY_ICONS = {
 const KNOWN_SLUGS = new Set(["advanced-gemstone-dust", "advanced-lemon-incense", "advanced-wind-chime", "agave", "agave-drink", "agave-syrup", "aniipod", "aniipod-maker", "aniipod-mega", "aniipod-pro", "apple", "apple-candy", "apple-juice", "apple-tart", "aromathyst", "artisanship-job", "bamboo", "bamboo-joss-stick", "bamboo-ware", "berry-chocolate-coconut-pudding", "blazing-stove", "bouncy-brew-keg-lv1-2", "bouncy-brew-keg-lv3-plus", "bouquet", "bread", "candied-orange-flower", "candied-strawberries", "caramel-nut-chips", "carousel-mill-lv1-3", "carousel-mill-lv4-plus", "cherry-blossom", "cherry-blossom-rice-ball", "cherry-incense", "chestnut", "chestnut-puree", "chimney-kiln", "cider-vinegar", "claw-game-cooker-lv1-4", "claw-game-cooker-lv5-plus", "clay", "coarse-sifted-ore", "cocoa", "cocoa-powder", "cocoa-spread", "coconut", "coconut-cocoa", "coconut-cookie", "coconut-cooler", "coconut-milk", "coconut-oil", "cooling-unit", "copper-ore", "cotton", "cotton-fabric", "cotton-thread", "crafting-table-lv1-4", "crafting-table-lv5-plus", "cranberry", "cranberry-chocolate", "cranberry-jam", "cranberry-juice", "creamy-potato-soup", "dance-pad-polisher", "dark-job", "deep-rock-spring-water", "densified-timber-component", "dewy-house", "doll", "dream-catcher", "dried-apple-slices", "dried-bean-curd", "dried-cherry-blossom", "dried-cranberries", "dried-flowers", "dried-ginseng", "dried-grapes", "dried-lemon-slices", "dried-strawberries", "dye", "dyed-cotton-fabric", "earth-job", "egg-incubator", "energetic-personality", "faithful-personality", "farmland-lv1-3", "farmland-lv4-plus", "fire-job", "floral-windmill", "flower-bread", "flowers-in-a-bottle", "fresh-water", "gem", "gemstone-dust", "ginseng", "ginseng-chestnut-cake", "ginseng-porridge", "ginseng-powder", "ginseng-water", "grape", "grape-candy", "grape-jam", "grape-juice", "grape-lemon-drink", "grass-job", "growth-bud", "growth-flower", "growth-fruit", "harvest-moon-market-stall-blueprint", "harvest-moon-moon-rabbit-blueprint", "harvest-moon-stew-pot-blueprint", "harvest-platter", "hauling-job", "heat-furnace", "herbal-ginseng-aroma", "home-coin", "hot-cocoa", "ice-job", "instinctive-personality", "jello", "joy-wheel-loom-lv1", "joy-wheel-loom-lv2-plus", "judicious-personality", "jukebox-dryer-lv1-3", "jukebox-dryer-lv4-plus", "laminated-beams", "lavender", "lavender-cookies", "lavender-incense", "lavender-powder", "lavender-sachet", "leisure-job", "lemon", "lemon-incense", "light-job", "lightning-job", "lotion", "malt-sugar", "maple-candy-apple-jam", "maple-candy-roasted-potatoes", "maple-candy-star", "maple-sugar-chunk", "maple-syrup", "microcrystalline-ore-plate", "milled-rice", "mine-lv1-3", "mine-lv4-plus", "mineral-sand", "mixed-perfume", "moondew-radish", "moondew-radish-slices", "moonray-wheat", "natural-mineral-spring-water", "natural-rubber", "nimble-personality", "nimbus-bed", "nuts", "orange-flower", "orange-flower-dew", "orange-flower-incense", "palm-bark", "palm-rope", "pearl", "pearl-necklace", "perfumery-job", "petals", "phonolfactory-table-lv1-2", "phonolfactory-table-lv3-plus", "pickling-jar", "plain-rice-porridge", "playful-personality", "porcelain", "potato", "potato-chips", "potato-kvass", "pottery", "practical-personality", "premium-berry-chocolate-coconut-pudding", "premium-bread", "premium-jello", "premium-mixed-perfume", "premium-potato-soup", "premium-river-washed-stones", "premium-rose-freshener", "premium-salted-lemon", "premium-soap", "premium-sweet-rice-wine", "premium-wheat", "quartz-ore", "refined-flour", "refined-ore", "rice", "rice-drink", "rice-vinegar", "rich-grape-compote", "river-washed-stones", "roasted-soybeans", "roasted-waxing-moon-pepper", "rock", "rock-candy", "rose", "rose-concentrate", "rose-freshener", "rose-incense", "rose-shortbread", "rough-lumber", "rubber-duck", "salted-cherry-blossom", "salted-lemon", "scales", "sea-salt", "shell", "shell-ornament", "shredded-coconut", "simmering-pot", "sintered-ore-brick", "soap", "soy-sauce", "soy-sauce-fried-rice", "soy-sauce-tofu", "soybean", "standard-planks", "star", "star-wish-lantern", "starfall-hammock", "steamed-vermicelli-roll", "storage-unit", "strawberry", "strawberry-candy", "strawberry-cream-puff", "strawberry-jam", "strawberry-juice", "sugar-roasted-chestnuts", "sugarcane", "sugarcane-juice", "sunlamp", "sweet-rice-drink", "tanghulu", "tenacious-personality", "tidewhisper-sandcastle", "toasted-rice-green-tea", "tofu", "umbral-hot-pot", "umbral-pickle", "umbral-sweet-spicy-sauce", "walnut", "walnut-cake", "walnut-milk", "water-job", "waxing-moon-pepper", "well", "well-water", "wheat", "wheat-tea", "wheatmeal", "willow-wood", "wind-chime", "wind-job", "wood-block", "wood-sculpture", "woodland-lv1-2", "woodland-lv3-plus", "woodworking-bench", "wool", "wool-fabric", "woolen-yarn", "woven-toy",
     "magic-pumpkin", "memory-lanternfruit", "sea-salt-roasted-pumpkin", "magic-pumpkin-lantern", "magic-pumpkin-cake", "golden-lantern-pumpkin-soup", "honey-glazed-pumpkin-cup", "candied-lanternfruit", "memory-lantern", "sparkling-fruit-juice", "glowing-lantern-set", "magic-pumpkin-seed",
     "candied-magic-pumpkin", "gleam-fruit-nectar", "glowfruit-lantern-set", "salt-roasted-pumpkin",
-    "premium-potato", "sorghum", "silver-ore", "snowmelt-cold-spring", "sweet-cone", "gold-speck-cap", "pearl-powder", "sorghum-flour", "gold-dust", "bright-silver-powder", "dried-orange-flower", "agave-fiber", "coconut-milk-lotion", "orange-flower-skin-balm", "gold-dust-sachet", "potato-starch", "sorghum-porridge", "orange-flower-syrup", "shredded-coconut-cake", "cranberry-soft-cake", "orange-flower-rice-drink", "red-sorghum-rice-drink", "cocoa-sweet-cone", "sugar-core-sweet-cone", "sorghum-fermented-mash", "star-diamond", "pearl-face-cream", "quicksilver-springstone", "glitter-powder", "sisal-plush-mat", "orange-flower-scented-mat", "premium-quicksilver-springstone"]);
+    "premium-potato", "sorghum", "silver-ore", "snowmelt-cold-spring", "sweet-cone", "gold-speck-cap", "pearl-powder", "sorghum-flour", "gold-dust", "bright-silver-powder", "dried-orange-flower", "agave-fiber", "coconut-milk-lotion", "orange-flower-skin-balm", "gold-dust-sachet", "potato-starch", "sorghum-porridge", "orange-flower-syrup", "shredded-coconut-cake", "cranberry-soft-cake", "orange-flower-rice-drink", "red-sorghum-rice-drink", "cocoa-sweet-cone", "sugar-core-sweet-cone", "sorghum-fermented-mash", "star-diamond", "pearl-face-cream", "quicksilver-springstone", "glitter-powder", "sisal-plush-mat", "orange-flower-scented-mat", "premium-quicksilver-springstone",
+    "frostpine-seeds", "baby-ginger-seeds", "frostpine-needles", "baby-ginger", "frostbell-fruit", "starfrost-crystal",
+    "pine-needle-dye", "ginger-dye", "gingerbread-base", "cedarwood-incense", "pine-needle-wreath", "pine-needle-ginger-tea", "pine-needle-ginger-candy", "pine-needle-gingerbread-house", "gingerbread-man", "pine-needle-coaster", "ginger-yellow-scarf", "gingerbread-man-stocking"]);
 
 export const LOCAL_HOMELAND_ITEMS = new Set([
     'magic-pumpkin',
@@ -86,7 +88,25 @@ export const LOCAL_HOMELAND_ITEMS = new Set([
     'glitter-powder',
     'sisal-plush-mat',
     'orange-flower-scented-mat',
-    'premium-quicksilver-springstone'
+    'premium-quicksilver-springstone',
+    'frostpine-seeds',
+    'baby-ginger-seeds',
+    'frostpine-needles',
+    'baby-ginger',
+    'frostbell-fruit',
+    'starfrost-crystal',
+    'pine-needle-dye',
+    'ginger-dye',
+    'gingerbread-base',
+    'cedarwood-incense',
+    'pine-needle-wreath',
+    'pine-needle-ginger-tea',
+    'pine-needle-ginger-candy',
+    'pine-needle-gingerbread-house',
+    'gingerbread-man',
+    'pine-needle-coaster',
+    'ginger-yellow-scarf',
+    'gingerbread-man-stocking'
 ]);
 
 /**
@@ -169,6 +189,7 @@ export function getFacilityIconUrl(facilityName, level = 1) {
         "Mỏ khoáng": "Mine",
         "Giếng Nước": "Well",
         "Giếng nước": "Well",
+        "Bếp Lò Rực Lửa": "Blazing Stove",
         "Bếp Lò Rực Rửa": "Blazing Stove",
         "Bếp lửa Blazing": "Blazing Stove",
         "Bếp Kẹp Gắp Thú": "Claw Game Cooker",

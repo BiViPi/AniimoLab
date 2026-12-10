@@ -91,3 +91,23 @@ test('plan input builder returns fresh facility state for each invocation', () =
     assert.equal(setupCalls, 2);
     assert.equal(second.facilities.Farmland[0].count, 2);
 });
+
+test('plan input builder deducts Woodland for crop 1 and Farmland for crop 2 plus extraFarmlandPlots', () => {
+    const builder = createPlanInputBuilder(makeDependencies({
+        crop1Facility: 'Woodland',
+        crop2Facility: 'Farmland',
+        getSeasonRadishPlots: () => 2,
+        getSeasonPepperPlots: () => 3,
+        selectOptimalSeasonDishes: () => [{
+            name: 'gingerbread_man',
+            extraFarmlandPlots: [
+                { item: 'wheat', count: 1, environment: null },
+                { item: 'sugarcane', count: 1, environment: 'Scorching' },
+            ],
+        }],
+        getSeasonFacilityUsage: () => ({ 'Claw Game Cooker': 1 }),
+    }));
+    const input = builder();
+    assert.equal(input.facilities.Woodland[0].count, 1);
+    assert.equal(input.facilities.Farmland[0].count, 7);
+});

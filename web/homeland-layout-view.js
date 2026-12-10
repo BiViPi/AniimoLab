@@ -298,7 +298,7 @@ export function createHomelandPiecesBuilder(deps) {
             const item = stepOrRow.item_name || '';
             if (typeof item === 'string') {
                 if (item.includes('__electric') || item.includes('Siêu Tốc') || item.includes('Chế độ điện')) return true;
-                if (baseFacility === 'Well' && (item.startsWith('quick_') || item.includes('Nước Sạch'))) return true;
+                if (baseFacility === 'Well' && (item.startsWith('quick_') || item.includes('Nước Ngọt') || item.includes('Nước Sạch'))) return true;
                 if (baseFacility === 'Simmering Pot' && (item.includes('ginseng_porridge') || item.includes('Cháo Nhân Sâm'))) {
                     const currentLevel = deps.isSimpleMode() ? deps.getHomeLevel() : (input.home_level || 14);
                     if (currentLevel >= 12) return true;

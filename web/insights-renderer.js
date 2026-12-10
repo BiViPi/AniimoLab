@@ -5,7 +5,7 @@ export const RECIPE_RIVAL_INSIGHTS = {
         rivalNameVi: 'Bánh Su Kem Dâu Tây',
         rivalNameEn: 'Strawberry Cream Puff',
         facility: 'Blazing Stove',
-        facilityVi: 'Bếp Lò Rực Rửa',
+        facilityVi: 'Bếp Lò Rực Lửa',
         reasonVi: (ctx) => {
             if (ctx.allocated < ctx.total) {
                 return `${ctx.facName} (sở hữu ${ctx.total} cơ sở): Solver chỉ sử dụng <strong>${ctx.allocated} cơ sở</strong> cho <strong>Sô-cô-la Nam Việt Quất</strong> (${ctx.idle} cơ sở để trống). Do quỹ đất Nông trại và Vườn ươm dồn tối đa cho cây lấy gỗ ép nâng cấp RV 19 và Cacao, nguồn nguyên liệu chỉ đủ vận hành ${ctx.allocated} lò. Solver không dùng lò còn lại làm Bánh Su Kem Dâu Tây vì việc gánh thêm 16 Dâu tây + Bột mì tinh chế + Dầu dừa sẽ làm phân mảnh đất và làm chậm tiến độ nâng cấp.`;
@@ -24,7 +24,7 @@ export const RECIPE_RIVAL_INSIGHTS = {
         rivalNameVi: 'Sô-cô-la Nam Việt Quất',
         rivalNameEn: 'Cranberry Chocolate',
         facility: 'Blazing Stove',
-        facilityVi: 'Bếp Lò Rực Rửa',
+        facilityVi: 'Bếp Lò Rực Lửa',
         reasonVi: (ctx) => `${ctx.facName} có ${ctx.total}/${ctx.total} cơ sở. Solver chọn phân bổ cho <strong>Bánh Su Kem Dâu Tây</strong> vì nhịp độ cung ứng Dâu tây và Bột mì phù hợp với cấu hình đất nông nghiệp hiện tại, không đòi hỏi chuỗi Cacao phức tạp.`,
         reasonEn: (ctx) => `The ${ctx.facNameEn} has ${ctx.total}/${ctx.total} units available. Strawberry Cream Puff is selected because the strawberry and flour supply rhythm matches current farmland allocations without requiring complex cocoa chains.`
     },
@@ -33,7 +33,7 @@ export const RECIPE_RIVAL_INSIGHTS = {
         rivalNameVi: 'Mứt Nho Đậm Đà / Thạch Rau Câu',
         rivalNameEn: 'Rich Grape Compote / Jello',
         facility: 'Blazing Stove',
-        facilityVi: 'Bếp Lò Rực Rửa',
+        facilityVi: 'Bếp Lò Rực Lửa',
         reasonVi: (ctx) => `${ctx.facName} (${ctx.facCountTextVi}) ưu tiên tối đa cho <strong>Kẹo Dâu Tây</strong> (giá 6.840 coin) đem lại tỷ suất lợi nhuận ròng trên thời gian nướng cao nhất cấp 4, vượt trội hơn so với Mứt nho (5.050 coin) hay Thạch rau câu.`,
         reasonEn: (ctx) => `The ${ctx.facNameEn} (${ctx.facCountTextEn}) prioritizes <strong>Strawberry Candy</strong> (6,840 coins), yielding the highest net profit per baking second at Tier 4, far surpassing Grape Compote (5,050 coins) and Jello.`
     },
@@ -42,7 +42,7 @@ export const RECIPE_RIVAL_INSIGHTS = {
         rivalNameVi: 'Bánh Óc Chó / Hạt Dẻ Rang Đường',
         rivalNameEn: 'Walnut Cake / Sugar Roasted Chestnuts',
         facility: 'Blazing Stove',
-        facilityVi: 'Bếp Lò Rực Rửa',
+        facilityVi: 'Bếp Lò Rực Lửa',
         reasonVi: (ctx) => `${ctx.facName} (${ctx.facCountTextVi}) chọn <strong>Bánh Hạt Dẻ Nhân Sâm</strong> nhờ tạo sự cộng hưởng hoàn hảo giữa Nhân Sâm (Nông trại) và Hạt Dẻ (Vườn ươm Cấp 4 đang trồng lấy 47 vụn gỗ lên RV 14). Bánh óc chó đòi hỏi Nước gạo làm quá tải Cối Xay và Nồi Hầm mà không tối ưu được phụ phẩm Hạt dẻ sẵn có.`,
         reasonEn: (ctx) => `The ${ctx.facNameEn} (${ctx.facCountTextEn}) selects <strong>Ginseng Chestnut Cake</strong> by perfectly pairing Farmland Ginseng with Woodland Chestnuts (harvested from Tier 4 trees for 47 Wood Blocks to reach RV 14). Walnut Cake requires Rice Drink, overburdening Mills without leveraging available chestnut byproducts.`
     },
@@ -51,7 +51,7 @@ export const RECIPE_RIVAL_INSIGHTS = {
         rivalNameVi: 'Kẹo Hồ Lô Dâu Tây',
         rivalNameEn: 'Tanghulu',
         facility: 'Blazing Stove',
-        facilityVi: 'Bếp Lò Rực Rửa',
+        facilityVi: 'Bếp Lò Rực Lửa',
         reasonVi: (ctx) => `${ctx.facName} (${ctx.facCountTextVi}) chọn <strong>Hạt Dẻ Rang Đường</strong> (2.470 coin) thay vì Kẹo hồ lô (2.260 coin) vì tận dụng trực tiếp Hạt Dẻ thu hoạch từ Vườn ươm Cấp 4 (nguồn cung cấp vụn gỗ nâng cấp), giảm tải nhu cầu chiếm đất của Dâu tây tại Nông trại.`,
         reasonEn: (ctx) => `The ${ctx.facNameEn} (${ctx.facCountTextEn}) picks <strong>Sugar Roasted Chestnuts</strong> (2,470 coins) over Tanghulu (2,260 coins) to directly absorb Chestnuts from Tier 4 Woodland (the wood block driver), sparing Farmland plots.`
     },

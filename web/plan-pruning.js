@@ -7,17 +7,25 @@ const RAW_ANIIMO_MATERIALS = new Set([
 ]);
 
 const SEASON_PROTECTED_ITEMS = new Map([
+    // Season 3: Starfrost Ode
+    ['pine_needle_dye', ['fresh_water', 'quick_fresh_water']],
+    ['ginger_dye', ['fresh_water', 'quick_fresh_water']],
+    ['gingerbread_base', ['wheatmeal', 'wheat', 'quick_wheat']],
+    ['cedarwood_incense', ['aromathyst', 'quick_aromathyst']],
+    ['pine_needle_wreath', ['rose']],
+    ['pine_needle_ginger_tea', ['fresh_water', 'quick_fresh_water']],
+    ['pine_needle_ginger_candy', ['rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water']],
+    ['pine_needle_gingerbread_house', ['gingerbread_base', 'wheatmeal', 'wheat', 'quick_wheat']],
+    ['gingerbread_man', ['gingerbread_base', 'wheatmeal', 'wheat', 'quick_wheat', 'rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water']],
+    ['pine_needle_coaster', ['pine_needle_dye', 'fresh_water', 'quick_fresh_water', 'cotton_thread', 'cotton']],
+    ['ginger_yellow_scarf', ['ginger_dye', 'fresh_water', 'quick_fresh_water', 'woolen_yarn', 'wool', 'quick_wool']],
+    ['gingerbread_man_stocking', ['pine_needle_dye', 'ginger_dye', 'fresh_water', 'quick_fresh_water', 'cotton_fabric', 'cotton_thread', 'cotton']],
+    // Legacy Season 1 & 2
     ['roasted_waxing_moon_pepper', ['sea_salt', 'quick_sea_salt']],
     ['harvest_platter', ['sea_salt', 'quick_sea_salt', 'rock_candy', 'quick_rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water']],
     ['umbral_sweet_and_spicy_sauce', ['sea_salt', 'quick_sea_salt']],
     ['moondew_radish_slices', ['rock_candy', 'quick_rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water']],
     ['umbral_hot_pot', ['fresh_water', 'quick_fresh_water']],
-    ['roasted_lanternfruit', ['sea_salt', 'quick_sea_salt']],
-    ['wonder_night_platter', ['sea_salt', 'quick_sea_salt', 'rock_candy', 'quick_rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water']],
-    ['wonder_sweet_and_spicy_sauce', ['sea_salt', 'quick_sea_salt']],
-    ['candied_magic_pumpkin', ['rock_candy', 'quick_rock_candy', 'sugarcane', 'fresh_water', 'quick_fresh_water']],
-    ['wonder_pumpkin_pot', ['fresh_water', 'quick_fresh_water']],
-    ['wonder_pickled_platter', ['cider_vinegar', 'apple', 'quick_apple']],
 ]);
 
 export function createPlanPruningPolicy({

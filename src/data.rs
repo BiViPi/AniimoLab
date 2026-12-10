@@ -114,6 +114,15 @@ struct SeasonRow {
     #[serde(rename = "yield")]
     yield_amount: u32,
     facility_level: u32,
+    /// Optional environment requirement (e.g., "Adequate", "Warm").
+    #[serde(default)]
+    environment: Option<String>,
+    /// Optional byproduct yield (e.g., Wood Blocks for Woodland season crops).
+    #[serde(default)]
+    byproduct_yield: Option<u32>,
+    /// Optional food energy for edible seasonal dishes.
+    #[serde(default)]
+    energy: Option<f64>,
 }
 
 /// Parses a season's recipes (columns `name, facility, raw_materials, required_amount, seed_cost,
@@ -131,6 +140,7 @@ pub fn parse_season(csv_text: &str) -> Result<Vec<ProductionItem>, Box<dyn Error
             (None, Some(time)) => time,
             (None, None) => return Err(format!("{} has neither a workload nor a grow time", row.name).into()),
         };
+        let is_woodland = row.facility == "Woodland";
         items.push(ProductionItem {
             name: row.name,
             facility: row.facility,
@@ -141,13 +151,17 @@ pub fn parse_season(csv_text: &str) -> Result<Vec<ProductionItem>, Box<dyn Error
             sell_value: row.sell_value,
             production_time,
             yield_amount: row.yield_amount,
-            energy: None,
+            energy: row.energy,
             facility_level: row.facility_level,
             module_requirement: None,
             workload: row.workload,
             emode_base_time: row.emode_base_time,
-            byproduct: None,
-            environment: None,
+            byproduct: if is_woodland {
+                row.byproduct_yield.map(|amt| ("Wood Blocks".to_string(), amt))
+            } else {
+                None
+            },
+            environment: row.environment.filter(|s| !s.is_empty()),
             season: Some(crate::models::SeasonTerms {
                 points: row.points,
                 seed_cost: row.seed_cost.unwrap_or(0.0),
@@ -764,10 +778,11 @@ pub fn embedded_items() -> Vec<ProductionItem> {
     all_items
 }
 
-/// Returns the embedded Harvest Moon Festival recipes with watering applied.
+/// Returns the embedded current season (Starfrost Ode) recipes with uncovered variants and watering applied.
 pub fn embedded_season_items() -> Vec<ProductionItem> {
-    let mut season = parse_season(include_str!("../data/magical_wonder_night.csv"))
-        .expect("embedded magical_wonder_night.csv is valid");
+    let mut season = parse_season(include_str!("../data/starfrost_ode.csv"))
+        .expect("embedded starfrost_ode.csv is valid");
+    crate::models::add_uncovered_variants(&mut season);
     crate::models::apply_watering(&mut season);
     season
 }
